@@ -43,7 +43,8 @@ jobs:
 
       - name: Install Apache Jena CLI (riot)
         run: |
-          curl -fsSL "https://archive.apache.org/dist/jena/binaries/apache-jena-${JENA_VERSION}.tar.gz" -o /tmp/jena.tar.gz
+          curl -fsSL --connect-timeout 15 --max-time 90 --retry 2 "https://dlcdn.apache.org/jena/binaries/apache-jena-${JENA_VERSION}.tar.gz" -o /tmp/jena.tar.gz \
+            || curl -fsSL --connect-timeout 15 --max-time 180 --retry 3 --retry-delay 5 "https://archive.apache.org/dist/jena/binaries/apache-jena-${JENA_VERSION}.tar.gz" -o /tmp/jena.tar.gz
           tar -xzf /tmp/jena.tar.gz -C /opt
           echo "/opt/apache-jena-${JENA_VERSION}/bin" >> "$GITHUB_PATH"
 
