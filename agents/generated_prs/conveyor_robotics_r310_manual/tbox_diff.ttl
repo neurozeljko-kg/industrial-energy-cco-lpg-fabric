@@ -1,0 +1,34 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:source a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+ind:LubricationDegradationEvent a owl:Class ;
+    rdfs:label "Lubrication Degradation Event"@en ;
+    dcterms:source "DOC-R310" ;
+    rdfs:comment "Thermal or oxidation-induced viscosity loss inside actuator gearbox lubrication."@en ;
+    rdfs:subClassOf ind:FaultEvent .
+
+ind:ServoTorqueDeratingEvent a owl:Class ;
+    rdfs:label "Servo Torque Derating Event"@en ;
+    dcterms:source "DOC-R310" ;
+    rdfs:comment "Automatic firmware reduction of maximum permissible servo actuator torque."@en ;
+    rdfs:subClassOf ind:FaultEvent .
+
+ind:servoTorqueLimitNm a owl:DatatypeProperty ;
+    rdfs:label "Active maximum torque ceiling for conveyor servo drive expressed in Nm."@en ;
+    dcterms:source "DOC-R310" ;
+    rdfs:domain ind:ConveyorSystem ;
+    rdfs:range xsd:decimal .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/proposals/conveyor-robotics-r310-manual/tbox> a owl:Ontology ;
+    rdfs:label "Proposed TBox Extension from conveyor_robotics_r310_manual.md"@en ;
+    dcterms:source "DOC-R310" ;
+    owl:imports <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin>,
+        <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy> .
+

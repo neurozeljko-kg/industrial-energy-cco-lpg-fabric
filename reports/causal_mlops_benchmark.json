@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "causal_verification": {
+    "target_fault": "FLT-005",
+    "causal_chains": 2,
+    "baseline_prob": 0.700206,
+    "do_flt002_prob": 0.402814,
+    "do_flt002_rel_reduction_pct": 42.47,
+    "do_flt002_flt003_prob": 0.0
+  },
+  "extraction_comparison": {
+    "corpus_size": 12,
+    "bilingual_skos_extractor": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "naive_english_keyword_baseline": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 14,
+      "precision": 1.0,
+      "recall": 0.125,
+      "f1": 0.2222
+    },
+    "note": "Measured on curated synthetic @en/@de maintenance corpus."
+  },
+  "mlops_latency_throughput": {
+    "causal_inference": {
+      "iterations": 200,
+      "p50_ms": 0.0813,
+      "p95_ms": 0.0898,
+      "throughput_rps": 11991.4
+    },
+    "batch_skos_extraction_12_notes": {
+      "iterations": 100,
+      "p50_ms": 0.1219,
+      "p95_ms": 0.127,
+      "throughput_batches_per_sec": 7748.2
+    }
+  },
+  "illustrative_cost_model_per_1k_requests": {
+    "deterministic_kg_skos_pipeline": {
+      "tokens": 0,
+      "estimated_usd": 0.02
+    },
+    "llm_only_fallback_reference": {
+      "estimated_tokens": 1200000,
+      "estimated_usd": 3.6
+    },
+    "note": "Illustrative compute/API cost estimate comparing local deterministic KG execution vs typical cloud LLM calls."
+  }
+}

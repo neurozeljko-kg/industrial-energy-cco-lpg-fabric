@@ -1,0 +1,575 @@
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix iof: <https://spec.industrialontologies.org/ontology/core/Core/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:DOC_T900 a esg:SourceDocument ;
+    rdfs:label "Gas Turbine T-900 Safety & Overhaul Guide v4.0"@en .
+
+ex:FLT_001 a ind:FaultEvent,
+        ind:VibrationSpikeEvent ;
+    rdfs:label "Pump P-401 Vibration Spike (>7.1 mm/s RMS)"@en ;
+    ind:affectsAsset ex:AST_DE_401 ;
+    ind:causalProbability 0.91 ;
+    ind:directlyCauses ex:FLT_002 ;
+    ind:hasDataClassification ind:InternalClass ;
+    esg:hasCitation ex:CIT_FLT_001 .
+
+ex:LCA_P401_2026 a esg:LCAImpactAssessment ;
+    rdfs:label "Pump P-401 Cradle-to-Gate LCA"@en ;
+    esg:lcaGwp100KgCo2e 1825.5 .
+
+ex:LCA_R310_2026 a esg:LCAImpactAssessment ;
+    rdfs:label "Conveyor Cell R-310 Cradle-to-Gate LCA"@en ;
+    esg:lcaGwp100KgCo2e 4910.2 .
+
+ex:OBS_CN_310_01 a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:AST_CN_310 ;
+    sosa:hasResult ex:RES_OBS_CN_310_01 ;
+    sosa:madeBySensor ex:SNS_TMP_310 ;
+    sosa:observedProperty esg:BearingTemperature ;
+    sosa:resultTime "2026-12-29T08:00:00+00:00"^^xsd:dateTime .
+
+ex:OBS_CN_311_01 a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:AST_CN_311 ;
+    sosa:hasResult ex:RES_OBS_CN_311_01 ;
+    sosa:madeBySensor ex:SNS_PWR_311 ;
+    sosa:observedProperty esg:PowerConsumption ;
+    sosa:resultTime "2026-12-29T08:00:00+00:00"^^xsd:dateTime .
+
+ex:OBS_CZ_900_01 a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:AST_CZ_900 ;
+    sosa:hasResult ex:RES_OBS_CZ_900_01 ;
+    sosa:madeBySensor ex:SNS_VIB_900 ;
+    sosa:observedProperty esg:VibrationRMS ;
+    sosa:resultTime "2026-12-29T08:00:00+00:00"^^xsd:dateTime .
+
+ex:OBS_CZ_901_01 a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:AST_CZ_901 ;
+    sosa:hasResult ex:RES_OBS_CZ_901_01 ;
+    sosa:madeBySensor ex:SNS_TMP_901 ;
+    sosa:observedProperty esg:BearingTemperature ;
+    sosa:resultTime "2026-12-29T08:00:00+00:00"^^xsd:dateTime .
+
+ex:OBS_DE_401_01 a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:AST_DE_401 ;
+    sosa:hasResult ex:RES_OBS_DE_401_01 ;
+    sosa:madeBySensor ex:SNS_VIB_401 ;
+    sosa:observedProperty esg:VibrationRMS ;
+    sosa:resultTime "2026-12-29T08:00:00+00:00"^^xsd:dateTime .
+
+ex:OBS_DE_402_01 a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:AST_DE_402 ;
+    sosa:hasResult ex:RES_OBS_DE_402_01 ;
+    sosa:madeBySensor ex:SNS_CUR_402 ;
+    sosa:observedProperty esg:MotorCurrent ;
+    sosa:resultTime "2026-12-29T08:00:00+00:00"^^xsd:dateTime .
+
+ex:WO_1001 a ind:MaintenanceWorkOrder ;
+    rdfs:label "Replace SKF-6205 bearing on Pump P-401"@en ;
+    ind:targetsAsset ex:AST_DE_401 ;
+    ind:triggeredByFault ex:FLT_002 ;
+    ind:workOrderId "WO-1001" .
+
+ex:WO_1002 a ind:MaintenanceWorkOrder ;
+    rdfs:label "Inspect thermal drift on Conveyor Cell R-310"@en ;
+    ind:targetsAsset ex:AST_CN_310 ;
+    ind:triggeredByFault ex:FLT_003 ;
+    ind:workOrderId "WO-1002" .
+
+ex:WO_1003 a ind:MaintenanceWorkOrder ;
+    rdfs:label "Scheduled Turbine T-900 Blade Compliance Check"@en ;
+    ind:targetsAsset ex:AST_CZ_900 ;
+    ind:workOrderId "WO-1003" .
+
+ex:AST_CN_311 a ind:IndustrialEquipment,
+        ind:PowerSupplyUnit ;
+    rdfs:label "DIN-Rail Power Supply PSU-311"@en ;
+    ind:belongsToLine ex:LINE_CN_R1 ;
+    ind:cadModelId "CAD-PSU311-REV1" ;
+    ind:canonicalAssetId "AST-CN-311" ;
+    ind:criticalityScore 0.52 ;
+    ind:erpBomCode "BOM-PSU311-A" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasCriticalityBand ind:StandardBand ;
+    ind:hasDataClassification ind:PublicClass ;
+    ind:hasLifecyclePhase ind:OperatePhase ;
+    ind:hasPart ex:CMP_CAP_311 ;
+    ind:hasSensor ex:SNS_PWR_311 ;
+    ind:installationYear 2024 ;
+    ind:locatedAtFacility ex:SITE_CN_01 ;
+    ind:mtbfHours 8500.0 ;
+    ind:mttrHours 1.5 ;
+    ind:scadaTagId "SCADA-SZH-PSU311" ;
+    ind:schemaVersion "1.1.0" .
+
+ex:AST_CZ_901 a ind:DriveUnit,
+        ind:IndustrialEquipment ;
+    rdfs:label "Gearbox Drive Unit DRV-901"@en ;
+    ind:belongsToLine ex:LINE_CZ_E1 ;
+    ind:cadModelId "CAD-DRV901-REV2" ;
+    ind:canonicalAssetId "AST-CZ-901" ;
+    ind:criticalityScore 0.78 ;
+    ind:erpBomCode "BOM-DRV901-A" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasCriticalityBand ind:HighBand ;
+    ind:hasDataClassification ind:PartnerClass ;
+    ind:hasLifecyclePhase ind:OperatePhase ;
+    ind:hasPart ex:CMP_BRG_901 ;
+    ind:hasSensor ex:SNS_TMP_901 ;
+    ind:installationYear 2022 ;
+    ind:locatedAtFacility ex:SITE_CZ_01 ;
+    ind:mtbfHours 1850.0 ;
+    ind:mttrHours 7.0 ;
+    ind:scadaTagId "SCADA-BRN-DRV901" ;
+    ind:schemaVersion "1.1.0" .
+
+ex:AST_DE_402 a ind:ElectricMotor,
+        ind:IndustrialEquipment ;
+    rdfs:label "Electric Drive Motor M-402"@en ;
+    ind:belongsToLine ex:LINE_DE_A ;
+    ind:cadModelId "CAD-M402-REV2" ;
+    ind:canonicalAssetId "AST-DE-402" ;
+    ind:criticalityScore 0.81 ;
+    ind:erpBomCode "BOM-M402-A" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasCriticalityBand ind:HighBand ;
+    ind:hasDataClassification ind:InternalClass ;
+    ind:hasLifecyclePhase ind:OperatePhase ;
+    ind:hasPart ex:CMP_BRG_402 ;
+    ind:hasSensor ex:SNS_CUR_402 ;
+    ind:installationYear 2021 ;
+    ind:locatedAtFacility ex:SITE_DE_01 ;
+    ind:mtbfHours 2100.0 ;
+    ind:mttrHours 5.0 ;
+    ind:scadaTagId "SCADA-MUC-M402" ;
+    ind:schemaVersion "1.1.0" .
+
+ex:CIT_EM_CN_S2_2026Q4 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_ESG_2026 ;
+    esg:confidenceScore 0.92 ;
+    esg:evidenceTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ghg-ledger-v1" ;
+    esg:sourceSpan "Verified Scope2 total 890.75 tCO2e for SITE-CN-01." .
+
+ex:CIT_EM_CN_S3_2026Q4 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_ESG_2026 ;
+    esg:confidenceScore 0.87 ;
+    esg:evidenceTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ghg-ledger-v1" ;
+    esg:sourceSpan "Verified Scope3 total 1245.3 tCO2e for SITE-CN-01." .
+
+ex:CIT_EM_CZ_S1_2026Q4 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_ESG_2026 ;
+    esg:confidenceScore 0.94 ;
+    esg:evidenceTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ghg-ledger-v1" ;
+    esg:sourceSpan "Verified Scope1 total 612.8 tCO2e for SITE-CZ-01." .
+
+ex:CIT_EM_CZ_S3_2026Q4 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_ESG_2026 ;
+    esg:confidenceScore 0.89 ;
+    esg:evidenceTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ghg-ledger-v1" ;
+    esg:sourceSpan "Verified Scope3 total 488.6 tCO2e for SITE-CZ-01." .
+
+ex:CIT_EM_DE_S1_2026Q4 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_ESG_2026 ;
+    esg:confidenceScore 0.96 ;
+    esg:evidenceTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ghg-ledger-v1" ;
+    esg:sourceSpan "Verified Scope1 total 118.4 tCO2e for SITE-DE-01." .
+
+ex:CIT_EM_DE_S2_2026Q4 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_ESG_2026 ;
+    esg:confidenceScore 0.95 ;
+    esg:evidenceTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ghg-ledger-v1" ;
+    esg:sourceSpan "Verified Scope2 total 342.1 tCO2e for SITE-DE-01." .
+
+ex:CIT_FLT_001 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_P401 ;
+    esg:confidenceScore 0.95 ;
+    esg:evidenceTimestamp "2026-12-28T06:15:00+00:00"^^xsd:dateTime ;
+    esg:extractionModel "causal-rule-extractor-v1" ;
+    esg:sourceSpan "Sustained tri-axial vibration above 7.1 mm/s RMS signals incipient bearing race wear." .
+
+ex:CIT_FLT_002 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_P401 ;
+    esg:confidenceScore 0.91 ;
+    esg:evidenceTimestamp "2026-12-28T09:40:00+00:00"^^xsd:dateTime ;
+    esg:extractionModel "causal-rule-extractor-v1" ;
+    esg:sourceSpan "Elevated bearing spalling increases hydraulic shaft drag and upstream drive load." .
+
+ex:CIT_FLT_003 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_R310 ;
+    esg:confidenceScore 0.88 ;
+    esg:evidenceTimestamp "2026-12-28T11:20:00+00:00"^^xsd:dateTime ;
+    esg:extractionModel "causal-rule-extractor-v1" ;
+    esg:sourceSpan "Sustained bearing temperature over 80 degC derates conveyor servo torque margin." .
+
+ex:CIT_FLT_004 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_R310 ;
+    esg:confidenceScore 0.9 ;
+    esg:evidenceTimestamp "2026-12-28T13:05:00+00:00"^^xsd:dateTime ;
+    esg:extractionModel "causal-rule-extractor-v1" ;
+    esg:sourceSpan "Combined mechanical drag and thermal derating triggers conveyor drive overcurrent trip." .
+
+ex:CIT_FLT_005 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_R310 ;
+    esg:confidenceScore 0.93 ;
+    esg:evidenceTimestamp "2026-12-28T13:12:00+00:00"^^xsd:dateTime ;
+    esg:extractionModel "causal-rule-extractor-v1" ;
+    esg:sourceSpan "Unhandled drive fault latches safety interlock and halts automated line R1." .
+
+ex:CMP_ACT_310 a iof:MaterialArtifact ;
+    rdfs:label "Servo Linear Actuator SA-310"@en ;
+    ind:erpBomCode "BOM-ACT-310" ;
+    ind:hasDataClassification ind:PartnerClass ;
+    ind:suppliedBy ex:SUP_CN_01 .
+
+ex:CMP_BLD_900 a iof:MaterialArtifact ;
+    rdfs:label "Turbine Blade Set TB-900"@en ;
+    ind:erpBomCode "BOM-BLD-900" ;
+    ind:hasDataClassification ind:ClassifiedClass ;
+    ind:suppliedBy ex:SUP_CZ_01 .
+
+ex:CMP_BRG_401 a ind:BearingComponent,
+        iof:MaterialArtifact ;
+    rdfs:label "Rolling-Element Bearing SKF-6205"@en ;
+    ind:erpBomCode "BOM-BRG-6205" ;
+    ind:hasDataClassification ind:PartnerClass ;
+    ind:suppliedBy ex:SUP_DE_01 .
+
+ex:CMP_BRG_402 a ind:BearingComponent,
+        iof:MaterialArtifact ;
+    rdfs:label "Motor Bearing SKF-6308"@en ;
+    ind:erpBomCode "BOM-BRG-6308" ;
+    ind:hasDataClassification ind:PartnerClass ;
+    ind:suppliedBy ex:SUP_DE_01 .
+
+ex:CMP_BRG_901 a ind:BearingComponent,
+        iof:MaterialArtifact ;
+    rdfs:label "Helical Gearbox Bearing HB-901"@en ;
+    ind:erpBomCode "BOM-BRG-901" ;
+    ind:hasDataClassification ind:PartnerClass ;
+    ind:suppliedBy ex:SUP_DE_01 .
+
+ex:CMP_CAP_311 a iof:MaterialArtifact ;
+    rdfs:label "Primary Capacitor Bank CB-24V"@en ;
+    ind:erpBomCode "BOM-CAP-24V" ;
+    ind:hasDataClassification ind:PublicClass ;
+    ind:suppliedBy ex:SUP_CN_01 .
+
+ex:CMP_SEL_401 a iof:MaterialArtifact ;
+    rdfs:label "Mechanical Shaft Seal S-12"@en ;
+    ind:erpBomCode "BOM-SEL-12" ;
+    ind:hasDataClassification ind:PublicClass ;
+    ind:suppliedBy ex:SUP_DE_02 .
+
+ex:EM_CN_S2_2026Q4 a esg:EmissionRecord,
+        esg:Scope2EmissionRecord ;
+    esg:co2eTonnes 890.75 ;
+    esg:hasCitation ex:CIT_EM_CN_S2_2026Q4 ;
+    esg:reportingPeriod "2026-Q4" .
+
+ex:EM_CN_S3_2026Q4 a esg:EmissionRecord,
+        esg:Scope3EmissionRecord ;
+    esg:co2eTonnes 1245.3 ;
+    esg:hasCitation ex:CIT_EM_CN_S3_2026Q4 ;
+    esg:reportingPeriod "2026-Q4" .
+
+ex:EM_CZ_S1_2026Q4 a esg:EmissionRecord,
+        esg:Scope1EmissionRecord ;
+    esg:co2eTonnes 612.8 ;
+    esg:hasCitation ex:CIT_EM_CZ_S1_2026Q4 ;
+    esg:reportingPeriod "2026-Q4" .
+
+ex:EM_CZ_S3_2026Q4 a esg:EmissionRecord,
+        esg:Scope3EmissionRecord ;
+    esg:co2eTonnes 488.6 ;
+    esg:hasCitation ex:CIT_EM_CZ_S3_2026Q4 ;
+    esg:reportingPeriod "2026-Q4" .
+
+ex:EM_DE_S1_2026Q4 a esg:EmissionRecord,
+        esg:Scope1EmissionRecord ;
+    esg:co2eTonnes 118.4 ;
+    esg:hasCitation ex:CIT_EM_DE_S1_2026Q4 ;
+    esg:reportingPeriod "2026-Q4" .
+
+ex:EM_DE_S2_2026Q4 a esg:EmissionRecord,
+        esg:Scope2EmissionRecord ;
+    esg:co2eTonnes 342.1 ;
+    esg:hasCitation ex:CIT_EM_DE_S2_2026Q4 ;
+    esg:reportingPeriod "2026-Q4" .
+
+ex:EN_SITE_CN_01_2026Q4 a esg:EnergyConsumptionRecord ;
+    esg:energyMwh 2860.0 .
+
+ex:EN_SITE_CZ_01_2026Q4 a esg:EnergyConsumptionRecord ;
+    esg:energyMwh 1980.25 .
+
+ex:EN_SITE_DE_01_2026Q4 a esg:EnergyConsumptionRecord ;
+    esg:energyMwh 1420.5 .
+
+ex:FLT_005 a ind:FaultEvent,
+        ind:LineStoppageEvent ;
+    rdfs:label "Unplanned Fulfillment Line Stoppage"@en ;
+    ind:affectsAsset ex:AST_CN_310 ;
+    ind:causalProbability 0.69 ;
+    ind:hasDataClassification ind:InternalClass ;
+    esg:hasCitation ex:CIT_FLT_005 .
+
+ex:HAZ_CN_HTW_01 a esg:GeoHazardZone,
+        esg:HeatwaveHazardZone ;
+    rdfs:comment "Copernicus Climate Change Service"@en ;
+    esg:hazardRiskLevel "HIGH" .
+
+ex:HAZ_CZ_SEI_01 a esg:GeoHazardZone,
+        esg:SeismicHazardZone ;
+    rdfs:comment "Copernicus Land Monitoring Service"@en ;
+    esg:hazardRiskLevel "LOW" .
+
+ex:HAZ_DE_FLD_01 a esg:FloodHazardZone,
+        esg:GeoHazardZone ;
+    rdfs:comment "Copernicus Emergency Management Service"@en ;
+    esg:hazardRiskLevel "MEDIUM" .
+
+ex:INT_001 a ind:CounterfactualIntervention ;
+    rdfs:label "Preventive Bearing Replacement on P-401 (SKF-6205)"@en ;
+    ind:expectedDowntimeAvoidedHrs 18.5 ;
+    ind:interventionCostUsd 1450.0 ;
+    ind:mitigatesFault ex:FLT_002 .
+
+ex:INT_002 a ind:CounterfactualIntervention ;
+    rdfs:label "Active Thermal Cooling & Lubrication Flush on R-310"@en ;
+    ind:expectedDowntimeAvoidedHrs 11.0 ;
+    ind:interventionCostUsd 980.0 ;
+    ind:mitigatesFault ex:FLT_003 .
+
+ex:RES_OBS_CN_310_01 a qudt:QuantityValue,
+        sosa:Result ;
+    qudt:numericValue 84.3 ;
+    qudt:unit unit:DEG_C .
+
+ex:RES_OBS_CN_311_01 a qudt:QuantityValue,
+        sosa:Result ;
+    qudt:numericValue 14.2 ;
+    qudt:unit unit:KiloW-HR .
+
+ex:RES_OBS_CZ_900_01 a qudt:QuantityValue,
+        sosa:Result ;
+    qudt:numericValue 3.15 ;
+    qudt:unit unit:MilliM-PER-SEC .
+
+ex:RES_OBS_CZ_901_01 a qudt:QuantityValue,
+        sosa:Result ;
+    qudt:numericValue 61.7 ;
+    qudt:unit unit:DEG_C .
+
+ex:RES_OBS_DE_401_01 a qudt:QuantityValue,
+        sosa:Result ;
+    qudt:numericValue 7.84 ;
+    qudt:unit unit:MilliM-PER-SEC .
+
+ex:RES_OBS_DE_402_01 a qudt:QuantityValue,
+        sosa:Result ;
+    qudt:numericValue 42.6 ;
+    qudt:unit unit:A .
+
+ex:SUP_CZ_01 a esg:SupplierEntity ;
+    rdfs:label "Moravia Alloy Components s.r.o."@en ;
+    ind:hasDataClassification ind:ClassifiedClass ;
+    esg:hasLEI "3157002J7P9K4R8M6N35" .
+
+ex:SUP_DE_02 a esg:SupplierEntity ;
+    rdfs:label "Rhine Industrial Seals AG"@en ;
+    ind:hasDataClassification ind:PublicClass ;
+    esg:hasLEI "529900HNOAA1KXQJUQ27" .
+
+ex:AST_CZ_900 a ind:IndustrialEquipment,
+        ind:TurbineAsset ;
+    rdfs:label "Gas Energy Turbine T-900"@en ;
+    ind:belongsToLine ex:LINE_CZ_E1 ;
+    ind:cadModelId "CAD-T900-REV5" ;
+    ind:canonicalAssetId "AST-CZ-900" ;
+    ind:criticalityScore 0.97 ;
+    ind:erpBomCode "BOM-T900-C" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasCriticalityBand ind:CriticalBand ;
+    ind:hasDataClassification ind:ClassifiedClass ;
+    ind:hasLifecyclePhase ind:ProtectPhase ;
+    ind:hasPart ex:CMP_BLD_900 ;
+    ind:hasSensor ex:SNS_VIB_900 ;
+    ind:installationYear 2020 ;
+    ind:locatedAtFacility ex:SITE_CZ_01 ;
+    ind:mtbfHours 3200.0 ;
+    ind:mttrHours 14.0 ;
+    ind:scadaTagId "SCADA-BRN-T900" ;
+    ind:schemaVersion "1.1.0" .
+
+ex:DOC_P401 a esg:SourceDocument ;
+    rdfs:label "Hydraulic Pump P-401 Reliability Manual v3.2"@en .
+
+ex:FLT_003 a ind:FaultEvent,
+        ind:ThermalAnomalyEvent ;
+    rdfs:label "Cell R-310 Bearing Thermal Spike (84.3 degC)"@en ;
+    ind:affectsAsset ex:AST_CN_310 ;
+    ind:causalProbability 0.73 ;
+    ind:directlyCauses ex:FLT_004 ;
+    ind:hasCounterfactualAction ex:INT_002 ;
+    ind:hasDataClassification ind:PartnerClass ;
+    esg:hasCitation ex:CIT_FLT_003 .
+
+ex:FLT_004 a ind:ConveyorDriveFaultEvent,
+        ind:FaultEvent ;
+    rdfs:label "Conveyor Robotics Drive Overcurrent Fault"@en ;
+    ind:affectsAsset ex:AST_CN_310 ;
+    ind:causalProbability 0.77 ;
+    ind:directlyCauses ex:FLT_005 ;
+    ind:hasDataClassification ind:PartnerClass ;
+    esg:hasCitation ex:CIT_FLT_004 .
+
+ex:LINE_CN_R1 a ind:ProductionLine ;
+    rdfs:label "Suzhou Automated Conveyor Robotics Line R1"@en ;
+    ind:hasDataClassification ind:PartnerClass .
+
+ex:LINE_CZ_E1 a ind:ProductionLine ;
+    rdfs:label "Brno Energy Generation Line E1"@en ;
+    ind:hasDataClassification ind:ClassifiedClass .
+
+ex:LINE_DE_A a ind:ProductionLine ;
+    rdfs:label "Munich Precision Hydraulic Line A"@en ;
+    ind:hasDataClassification ind:InternalClass .
+
+ex:SITE_CN_01 a ind:FacilitySite ;
+    rdfs:label "Suzhou Robotics Fulfillment Hub"@en ;
+    ind:countryIso "CN" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasDataClassification ind:PartnerClass ;
+    ind:siteCode "SITE-CN-01" ;
+    esg:hasEmissionRecord ex:EM_CN_S2_2026Q4,
+        ex:EM_CN_S3_2026Q4 ;
+    esg:hasEnergyRecord ex:EN_SITE_CN_01_2026Q4 ;
+    esg:inGeoHazardZone ex:HAZ_CN_HTW_01 .
+
+ex:SITE_CZ_01 a ind:FacilitySite ;
+    rdfs:label "Brno Energy & Drive Plant"@en ;
+    ind:countryIso "CZ" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasDataClassification ind:ClassifiedClass ;
+    ind:siteCode "SITE-CZ-01" ;
+    esg:hasEmissionRecord ex:EM_CZ_S1_2026Q4,
+        ex:EM_CZ_S3_2026Q4 ;
+    esg:hasEnergyRecord ex:EN_SITE_CZ_01_2026Q4 ;
+    esg:inGeoHazardZone ex:HAZ_CZ_SEI_01 .
+
+ex:SITE_DE_01 a ind:FacilitySite ;
+    rdfs:label "Munich Automated Assembly Plant"@en ;
+    ind:countryIso "DE" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasDataClassification ind:InternalClass ;
+    ind:siteCode "SITE-DE-01" ;
+    esg:hasEmissionRecord ex:EM_DE_S1_2026Q4,
+        ex:EM_DE_S2_2026Q4 ;
+    esg:hasEnergyRecord ex:EN_SITE_DE_01_2026Q4 ;
+    esg:inGeoHazardZone ex:HAZ_DE_FLD_01 .
+
+ex:SNS_CUR_402 a sosa:Sensor,
+        ind:SensorDevice ;
+    rdfs:label "SNS-CUR-402 (MotorCurrent)"@en .
+
+ex:SNS_PWR_311 a sosa:Sensor,
+        ind:SensorDevice ;
+    rdfs:label "SNS-PWR-311 (PowerConsumption)"@en .
+
+ex:SNS_TMP_310 a sosa:Sensor,
+        ind:SensorDevice ;
+    rdfs:label "SNS-TMP-310 (BearingTemperature)"@en .
+
+ex:SNS_TMP_901 a sosa:Sensor,
+        ind:SensorDevice ;
+    rdfs:label "SNS-TMP-901 (BearingTemperature)"@en .
+
+ex:SNS_VIB_401 a sosa:Sensor,
+        ind:SensorDevice ;
+    rdfs:label "SNS-VIB-401 (VibrationRMS)"@en .
+
+ex:SNS_VIB_900 a sosa:Sensor,
+        ind:SensorDevice ;
+    rdfs:label "SNS-VIB-900 (VibrationRMS)"@en .
+
+ex:SUP_CN_01 a esg:SupplierEntity ;
+    rdfs:label "Yangtze Mechatronics Ltd"@en ;
+    ind:hasDataClassification ind:PartnerClass ;
+    esg:hasLEI "300300G1X9M4L2Q8K142" .
+
+ex:DOC_R310 a esg:SourceDocument ;
+    rdfs:label "Conveyor Robotics Cell R-310 Service Manual v2.4"@en .
+
+ex:FLT_002 a ind:BearingWearEvent,
+        ind:FaultEvent ;
+    rdfs:label "Bearing SKF-6205 Accelerated Race Wear"@en ;
+    ind:affectsAsset ex:AST_DE_401 ;
+    ind:causalProbability 0.84 ;
+    ind:directlyCauses ex:FLT_004 ;
+    ind:hasCounterfactualAction ex:INT_001 ;
+    ind:hasDataClassification ind:InternalClass ;
+    esg:hasCitation ex:CIT_FLT_002 .
+
+ex:SUP_DE_01 a esg:SupplierEntity ;
+    rdfs:label "Bavaria Precision Bearings GmbH"@en ;
+    ind:hasDataClassification ind:PartnerClass ;
+    esg:hasLEI "529900T8BM49AURSDO55" .
+
+ex:AST_DE_401 a ind:IndustrialEquipment,
+        ind:PumpAsset ;
+    rdfs:label "Hydraulic Feed Pump P-401"@en ;
+    ind:belongsToLine ex:LINE_DE_A ;
+    ind:cadModelId "CAD-P401-REV3" ;
+    ind:canonicalAssetId "AST-DE-401" ;
+    ind:criticalityScore 0.94 ;
+    ind:erpBomCode "BOM-P401-A" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasCriticalityBand ind:CriticalBand ;
+    ind:hasDataClassification ind:InternalClass ;
+    ind:hasLifecyclePhase ind:OperatePhase ;
+    ind:hasPart ex:CMP_BRG_401,
+        ex:CMP_SEL_401 ;
+    ind:hasSensor ex:SNS_VIB_401 ;
+    ind:installationYear 2022 ;
+    ind:locatedAtFacility ex:SITE_DE_01 ;
+    ind:mtbfHours 1450.0 ;
+    ind:mttrHours 6.5 ;
+    ind:scadaTagId "SCADA-MUC-P401" ;
+    ind:schemaVersion "1.1.0" .
+
+ex:AST_CN_310 a ind:ConveyorSystem,
+        ind:IndustrialEquipment ;
+    rdfs:label "Conveyor Robotics Cell R-310"@en ;
+    ind:belongsToLine ex:LINE_CN_R1 ;
+    ind:cadModelId "CAD-R310-REV4" ;
+    ind:canonicalAssetId "AST-CN-310" ;
+    ind:criticalityScore 0.91 ;
+    ind:erpBomCode "BOM-R310-B" ;
+    ind:freshnessTimestamp "2026-12-29T16:17:45+00:00"^^xsd:dateTime ;
+    ind:hasCriticalityBand ind:CriticalBand ;
+    ind:hasDataClassification ind:PartnerClass ;
+    ind:hasLifecyclePhase ind:OperatePhase ;
+    ind:hasPart ex:CMP_ACT_310 ;
+    ind:hasSensor ex:SNS_TMP_310 ;
+    ind:installationYear 2023 ;
+    ind:locatedAtFacility ex:SITE_CN_01 ;
+    ind:mtbfHours 1200.0 ;
+    ind:mttrHours 8.0 ;
+    ind:scadaTagId "SCADA-SZH-R310" ;
+    ind:schemaVersion "1.1.0" .
+
+ex:DOC_ESG_2026 a esg:SourceDocument ;
+    rdfs:label "2026 Q4 GHG Protocol & LCA Verification Dossier"@en .
+

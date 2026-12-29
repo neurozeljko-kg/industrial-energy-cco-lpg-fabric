@@ -1,0 +1,30 @@
+@prefix ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix iof:  <https://spec.industrialontologies.org/ontology/core/Core/> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:SITE_DE_01 a ind:FacilitySite ;
+    ind:siteCode "SITE-DE-01" ;
+    ind:countryIso "DE" ;
+    rdfs:label "Munich Automated Assembly Plant"@en .
+
+ex:BRG_P401_01 a iof:MaterialArtifact , ind:BearingComponent ;
+    rdfs:label "SKF 6205 Rolling Bearing"@en .
+
+ex:AST_DE_401 a ind:IndustrialEquipment , ind:PumpAsset ;
+    rdfs:label "Hydraulic Feed Pump P-401"@en ;
+    ind:canonicalAssetId "AST-DE-401" ;
+    ind:erpBomCode "BOM-P401-A" ;
+    ind:scadaTagId "SCADA-MUC-P401" ;
+    ind:cadModelId "CAD-P401-REV3" ;
+    ind:hasLifecyclePhase ind:OperatePhase ;
+    ind:hasCriticalityBand ind:CriticalBand ;
+    ind:criticalityScore 0.92 ;
+    ind:mtbfHours 1450.0 ;
+    ind:mttrHours 6.5 ;
+    ind:installationYear 2022 ;
+    ind:hasDataClassification ind:InternalClass ;
+    ind:freshnessTimestamp "2026-12-28T09:00:00Z"^^xsd:dateTime ;
+    ind:locatedAtFacility ex:SITE_DE_01 ;
+    ind:hasPart ex:BRG_P401_01 .

@@ -1,0 +1,250 @@
+@prefix esgtax:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/maintenance_esg_taxonomy#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/maintenance_esg_taxonomy>
+    a owl:Ontology ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:title "Bilingual Industrial Maintenance, Robotics & ESG SKOS Taxonomy (@en/@de)"@en ;
+    dcterms:license <https://opensource.org/licenses/MIT> .
+
+# ==============================================================================
+# Explicit OWL 2 DL Declarations for SKOS & Dublin Core Vocabulary
+# ==============================================================================
+dcterms:title a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+skos:prefLabel a owl:AnnotationProperty .
+skos:altLabel a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:notation a owl:AnnotationProperty .
+skos:ConceptScheme a owl:Class .
+skos:Concept a owl:Class .
+skos:hasTopConcept a owl:ObjectProperty .
+skos:inScheme a owl:ObjectProperty .
+skos:broader a owl:ObjectProperty .
+
+# ==============================================================================
+# Concept Schemes (4)
+# ==============================================================================
+esgtax:EquipmentScheme a owl:NamedIndividual , skos:ConceptScheme ;
+    skos:prefLabel "Equipment & Robotics Taxonomy"@en , "Anlagen- und Robotik-Taxonomie"@de ;
+    skos:hasTopConcept esgtax:RotatingAsset , esgtax:MaterialHandling , esgtax:ElectricalPower , esgtax:SensingDevice .
+
+esgtax:FaultModeScheme a owl:NamedIndividual , skos:ConceptScheme ;
+    skos:prefLabel "Fault Mode Taxonomy"@en , "Fehlermodus-Taxonomie"@de ;
+    skos:hasTopConcept esgtax:MechanicalFault , esgtax:ThermalFault , esgtax:SystemDowntime .
+
+esgtax:WorkOrderScheme a owl:NamedIndividual , skos:ConceptScheme ;
+    skos:prefLabel "Maintenance Work Order Scheme"@en , "Instandhaltungsauftrags-Schema"@de ;
+    skos:hasTopConcept esgtax:PlannedMaintenance , esgtax:ReactiveMaintenance , esgtax:ComplianceActivity .
+
+esgtax:EmissionScopeScheme a owl:NamedIndividual , skos:ConceptScheme ;
+    skos:prefLabel "ESG Emission & Hazard Scheme"@en , "ESG-Emissions- und Gefahrenschema"@de ;
+    skos:hasTopConcept esgtax:GHGEmission , esgtax:GeoHazard .
+
+# ==============================================================================
+# Equipment & Robotics Concepts (12)
+# ==============================================================================
+esgtax:RotatingAsset a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:notation "EQ-ROT" ;
+    skos:prefLabel "Rotating Equipment"@en , "Rotierende Anlage"@de ;
+    skos:definition "Assets operating with rotational mechanical motion."@en .
+
+esgtax:Pump a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:broader esgtax:RotatingAsset ;
+    skos:notation "EQ-ROT-PUMP" ;
+    skos:prefLabel "Industrial Pump"@en , "Industriepumpe"@de ;
+    skos:altLabel "Centrifugal Pump"@en , "Kreiselpumpe"@de .
+
+esgtax:Turbine a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:broader esgtax:RotatingAsset ;
+    skos:notation "EQ-ROT-TURB" ;
+    skos:prefLabel "Energy Turbine"@en , "Energieturbine"@de .
+
+esgtax:ElectricMotorConcept a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:broader esgtax:RotatingAsset ;
+    skos:notation "EQ-ROT-MTR" ;
+    skos:prefLabel "Electric Motor"@en , "Elektromotor"@de .
+
+esgtax:Bearing a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:broader esgtax:RotatingAsset ;
+    skos:notation "EQ-ROT-BRG" ;
+    skos:prefLabel "Rolling Bearing"@en , "Waelzlager"@de .
+
+esgtax:MaterialHandling a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:notation "EQ-MH" ;
+    skos:prefLabel "Material Handling & Robotics"@en , "Foerdertechnik und Robotik"@de .
+
+esgtax:Conveyor a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:broader esgtax:MaterialHandling ;
+    skos:notation "EQ-MH-CNV" ;
+    skos:prefLabel "Conveyor System"@en , "Foerdersystem"@de .
+
+esgtax:RoboticCellActuator a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:broader esgtax:MaterialHandling ;
+    skos:notation "EQ-MH-ROB" ;
+    skos:prefLabel "Robotic Actuator"@en , "Roboteraktuator"@de .
+
+esgtax:DriveGearbox a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:broader esgtax:MaterialHandling ;
+    skos:notation "EQ-MH-DRV" ;
+    skos:prefLabel "Drive Unit / Gearbox"@en , "Antriebseinheit / Getriebe"@de .
+
+esgtax:ElectricalPower a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:notation "EQ-PWR" ;
+    skos:prefLabel "Power Distribution"@en , "Energieversorgung"@de .
+
+esgtax:DINPowerSupply a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:broader esgtax:ElectricalPower ;
+    skos:notation "EQ-PWR-DIN" ;
+    skos:prefLabel "DIN-Rail Power Supply"@en , "Hutschienen-Netzteil"@de .
+
+esgtax:SensingDevice a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EquipmentScheme ;
+    skos:notation "EQ-SNS" ;
+    skos:prefLabel "SCADA / IIoT Sensor"@en , "SCADA- / IIoT-Sensor"@de .
+
+# ==============================================================================
+# Fault Mode Concepts (8)
+# ==============================================================================
+esgtax:MechanicalFault a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:FaultModeScheme ;
+    skos:notation "FM-MECH" ;
+    skos:prefLabel "Mechanical Fault"@en , "Mechanischer Fehler"@de .
+
+esgtax:VibrationSpike a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:FaultModeScheme ;
+    skos:broader esgtax:MechanicalFault ;
+    skos:notation "FM-MECH-VIB" ;
+    skos:prefLabel "Vibration Spike"@en , "Schwingungsspitze"@de .
+
+esgtax:BearingWear a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:FaultModeScheme ;
+    skos:broader esgtax:MechanicalFault ;
+    skos:notation "FM-MECH-BRG" ;
+    skos:prefLabel "Bearing Wear"@en , "Lagerverschleiss"@de .
+
+esgtax:ConveyorDriveFault a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:FaultModeScheme ;
+    skos:broader esgtax:MechanicalFault ;
+    skos:notation "FM-MECH-CNV" ;
+    skos:prefLabel "Conveyor Drive Fault"@en , "Foerderantriebsstoerung"@de .
+
+esgtax:ThermalFault a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:FaultModeScheme ;
+    skos:notation "FM-THRM" ;
+    skos:prefLabel "Thermal Anomaly"@en , "Thermische Anomalie"@de .
+
+esgtax:Overheating a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:FaultModeScheme ;
+    skos:broader esgtax:ThermalFault ;
+    skos:notation "FM-THRM-OVH" ;
+    skos:prefLabel "Bearing Overheating"@en , "Lagerueberhitzung"@de .
+
+esgtax:SystemDowntime a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:FaultModeScheme ;
+    skos:notation "FM-DWN" ;
+    skos:prefLabel "System Downtime"@en , "Anlagenstillstand"@de .
+
+esgtax:LineStoppage a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:FaultModeScheme ;
+    skos:broader esgtax:SystemDowntime ;
+    skos:notation "FM-DWN-STOP" ;
+    skos:prefLabel "Unplanned Line Stoppage"@en , "Ungeplanter Linienstopp"@de .
+
+# ==============================================================================
+# Work Order Concepts (6)
+# ==============================================================================
+esgtax:PlannedMaintenance a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:WorkOrderScheme ;
+    skos:notation "WO-PLN" ;
+    skos:prefLabel "Planned Maintenance"@en , "Geplante Instandhaltung"@de .
+
+esgtax:PreventiveOrder a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:WorkOrderScheme ;
+    skos:broader esgtax:PlannedMaintenance ;
+    skos:notation "WO-PLN-PM" ;
+    skos:prefLabel "Preventive Replacement"@en , "Praeventiver Austausch"@de .
+
+esgtax:PredictiveOrder a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:WorkOrderScheme ;
+    skos:broader esgtax:PlannedMaintenance ;
+    skos:notation "WO-PLN-PDM" ;
+    skos:prefLabel "Condition-Based / Predictive Order"@en , "Zustandsorientierter Auftrag"@de .
+
+esgtax:ReactiveMaintenance a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:WorkOrderScheme ;
+    skos:notation "WO-RCT" ;
+    skos:prefLabel "Reactive Maintenance"@en , "Reaktive Instandhaltung"@de .
+
+esgtax:EmergencyRepair a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:WorkOrderScheme ;
+    skos:broader esgtax:ReactiveMaintenance ;
+    skos:notation "WO-RCT-EMG" ;
+    skos:prefLabel "Emergency Repair"@en , "Notfallreparatur"@de .
+
+esgtax:ComplianceActivity a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:WorkOrderScheme ;
+    skos:notation "WO-CMP" ;
+    skos:prefLabel "Safety & Compliance Inspection"@en , "Sicherheits- und Compliance-Pruefung"@de .
+
+# ==============================================================================
+# Emission & Geo-Hazard Concepts (8)
+# ==============================================================================
+esgtax:GHGEmission a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EmissionScopeScheme ;
+    skos:notation "ESG-GHG" ;
+    skos:prefLabel "GHG Protocol Emission"@en , "THG-Protokoll-Emission"@de .
+
+esgtax:Scope1 a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EmissionScopeScheme ;
+    skos:broader esgtax:GHGEmission ;
+    skos:notation "ESG-GHG-S1" ;
+    skos:prefLabel "Scope 1 Direct Emission"@en , "Scope 1 Direkte Emission"@de .
+
+esgtax:Scope2 a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EmissionScopeScheme ;
+    skos:broader esgtax:GHGEmission ;
+    skos:notation "ESG-GHG-S2" ;
+    skos:prefLabel "Scope 2 Indirect Energy Emission"@en , "Scope 2 Energiebedingte Emission"@de .
+
+esgtax:Scope3 a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EmissionScopeScheme ;
+    skos:broader esgtax:GHGEmission ;
+    skos:notation "ESG-GHG-S3" ;
+    skos:prefLabel "Scope 3 Value-Chain Emission"@en , "Scope 3 Wertschoepfungskette"@de .
+
+esgtax:LCACradleToGate a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EmissionScopeScheme ;
+    skos:broader esgtax:GHGEmission ;
+    skos:notation "ESG-LCA-CTG" ;
+    skos:prefLabel "LCA Cradle-to-Gate"@en , "Oekobilanz Cradle-to-Gate"@de .
+
+esgtax:GeoHazard a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EmissionScopeScheme ;
+    skos:notation "ESG-GEO" ;
+    skos:prefLabel "Copernicus Geo-Hazard"@en , "Copernicus-Naturgefahr"@de .
+
+esgtax:FloodRisk a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EmissionScopeScheme ;
+    skos:broader esgtax:GeoHazard ;
+    skos:notation "ESG-GEO-FLD" ;
+    skos:prefLabel "Flood Risk Zone"@en , "Hochwasser-Risikozone"@de .
+
+esgtax:HeatwaveRisk a owl:NamedIndividual , skos:Concept ;
+    skos:inScheme esgtax:EmissionScopeScheme ;
+    skos:broader esgtax:GeoHazard ;
+    skos:notation "ESG-GEO-HTW" ;
+    skos:prefLabel "Heatwave Risk Zone"@en , "Hitzewellen-Risikozone"@de .

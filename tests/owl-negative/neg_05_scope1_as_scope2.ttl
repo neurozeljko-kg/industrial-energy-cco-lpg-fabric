@@ -1,0 +1,9 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix neg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/tests/neg_05#> .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/tests/neg_05>
+    a owl:Ontology ;
+    owl:imports <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy> .
+
+neg:BadEmission a owl:NamedIndividual , esg:Scope1EmissionRecord , esg:Scope2EmissionRecord .

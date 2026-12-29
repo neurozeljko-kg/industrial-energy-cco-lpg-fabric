@@ -1,0 +1,67 @@
+{
+  "manual_file": "conveyor_robotics_r310_manual.md",
+  "doc_id": "DOC-R310",
+  "doc_title": "Conveyor Robotics Cell R-310 Service Manual v2.4",
+  "asset_id": "AST-CN-310",
+  "site_code": "SITE-CN-01",
+  "data_classification": "PARTNER",
+  "proposed_classes": [
+    {
+      "curie": "ind:LubricationDegradationEvent",
+      "local_name": "LubricationDegradationEvent",
+      "parent_curie": "ind:FaultEvent",
+      "label_en": "Lubrication Degradation Event",
+      "comment": "Thermal or oxidation-induced viscosity loss inside actuator gearbox lubrication."
+    },
+    {
+      "curie": "ind:ServoTorqueDeratingEvent",
+      "local_name": "ServoTorqueDeratingEvent",
+      "parent_curie": "ind:FaultEvent",
+      "label_en": "Servo Torque Derating Event",
+      "comment": "Automatic firmware reduction of maximum permissible servo actuator torque."
+    }
+  ],
+  "proposed_properties": [
+    {
+      "curie": "ind:servoTorqueLimitNm",
+      "local_name": "servoTorqueLimitNm",
+      "domain_curie": "ind:ConveyorSystem",
+      "range_xsd": "xsd:decimal",
+      "label_en": "Active maximum torque ceiling for conveyor servo drive expressed in Nm."
+    }
+  ],
+  "extracted_faults": [
+    {
+      "fault_id": "FLT-AG-R310-01",
+      "fault_type": "LubricationDegradationEvent",
+      "causal_probability": 0.78,
+      "severity": "MEDIUM",
+      "confidence_score": 0.89,
+      "source_span": "Grease viscosity drops sharply during prolonged bearing housing temperatures over 80 degC."
+    },
+    {
+      "fault_id": "FLT-AG-R310-02",
+      "fault_type": "ServoTorqueDeratingEvent",
+      "causal_probability": 0.74,
+      "severity": "HIGH",
+      "confidence_score": 0.9,
+      "source_span": "Controller reduces servo torque limit by 18 percent to prevent winding burnout."
+    }
+  ],
+  "extracted_causal_edges": [
+    {
+      "source": "FLT-AG-R310-01",
+      "target": "FLT-AG-R310-02",
+      "weight": 0.76,
+      "mechanism": "Increased gearbox friction raises continuous current and invokes thermal torque derating."
+    }
+  ],
+  "maintenance_rules": [
+    {
+      "rule_id": "ROB-LUBE-01",
+      "summary": "Schedule synthetic grease flush after 40 cumulative hours above 80 degC.",
+      "threshold": "80.0",
+      "unit": "degC"
+    }
+  ]
+}

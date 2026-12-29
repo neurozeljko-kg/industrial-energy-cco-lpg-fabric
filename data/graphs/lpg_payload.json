@@ -1,0 +1,1370 @@
+{
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-29T16:17:45Z",
+  "node_count": 54,
+  "relationship_count": 60,
+  "nodes": [
+    {
+      "label": "FacilitySite",
+      "pk_key": "siteCode",
+      "pk_val": "SITE-DE-01",
+      "props": {
+        "siteCode": "SITE-DE-01",
+        "label": "Munich Automated Assembly Plant",
+        "countryIso": "DE",
+        "dataClassification": "INTERNAL",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "energyMwh": 1420.5
+      }
+    },
+    {
+      "label": "ProductionLine",
+      "pk_key": "lineId",
+      "pk_val": "LINE-DE-A",
+      "props": {
+        "lineId": "LINE-DE-A",
+        "label": "Munich Precision Hydraulic Line A",
+        "siteCode": "SITE-DE-01",
+        "dataClassification": "INTERNAL"
+      }
+    },
+    {
+      "label": "GeoHazardZone",
+      "pk_key": "zoneId",
+      "pk_val": "HAZ-DE-FLD-01",
+      "props": {
+        "zoneId": "HAZ-DE-FLD-01",
+        "hazardType": "FloodHazardZone",
+        "hazardRiskLevel": "MEDIUM",
+        "sourceSystem": "Copernicus Emergency Management Service"
+      }
+    },
+    {
+      "label": "FacilitySite",
+      "pk_key": "siteCode",
+      "pk_val": "SITE-CN-01",
+      "props": {
+        "siteCode": "SITE-CN-01",
+        "label": "Suzhou Robotics Fulfillment Hub",
+        "countryIso": "CN",
+        "dataClassification": "PARTNER",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "energyMwh": 2860.0
+      }
+    },
+    {
+      "label": "ProductionLine",
+      "pk_key": "lineId",
+      "pk_val": "LINE-CN-R1",
+      "props": {
+        "lineId": "LINE-CN-R1",
+        "label": "Suzhou Automated Conveyor Robotics Line R1",
+        "siteCode": "SITE-CN-01",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "GeoHazardZone",
+      "pk_key": "zoneId",
+      "pk_val": "HAZ-CN-HTW-01",
+      "props": {
+        "zoneId": "HAZ-CN-HTW-01",
+        "hazardType": "HeatwaveHazardZone",
+        "hazardRiskLevel": "HIGH",
+        "sourceSystem": "Copernicus Climate Change Service"
+      }
+    },
+    {
+      "label": "FacilitySite",
+      "pk_key": "siteCode",
+      "pk_val": "SITE-CZ-01",
+      "props": {
+        "siteCode": "SITE-CZ-01",
+        "label": "Brno Energy & Drive Plant",
+        "countryIso": "CZ",
+        "dataClassification": "CLASSIFIED",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "energyMwh": 1980.25
+      }
+    },
+    {
+      "label": "ProductionLine",
+      "pk_key": "lineId",
+      "pk_val": "LINE-CZ-E1",
+      "props": {
+        "lineId": "LINE-CZ-E1",
+        "label": "Brno Energy Generation Line E1",
+        "siteCode": "SITE-CZ-01",
+        "dataClassification": "CLASSIFIED"
+      }
+    },
+    {
+      "label": "GeoHazardZone",
+      "pk_key": "zoneId",
+      "pk_val": "HAZ-CZ-SEI-01",
+      "props": {
+        "zoneId": "HAZ-CZ-SEI-01",
+        "hazardType": "SeismicHazardZone",
+        "hazardRiskLevel": "LOW",
+        "sourceSystem": "Copernicus Land Monitoring Service"
+      }
+    },
+    {
+      "label": "Supplier",
+      "pk_key": "supplierId",
+      "pk_val": "SUP-DE-01",
+      "props": {
+        "supplierId": "SUP-DE-01",
+        "label": "Bavaria Precision Bearings GmbH",
+        "lei": "529900T8BM49AURSDO55",
+        "countryIso": "DE",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "Supplier",
+      "pk_key": "supplierId",
+      "pk_val": "SUP-DE-02",
+      "props": {
+        "supplierId": "SUP-DE-02",
+        "label": "Rhine Industrial Seals AG",
+        "lei": "529900HNOAA1KXQJUQ27",
+        "countryIso": "DE",
+        "dataClassification": "PUBLIC"
+      }
+    },
+    {
+      "label": "Supplier",
+      "pk_key": "supplierId",
+      "pk_val": "SUP-CN-01",
+      "props": {
+        "supplierId": "SUP-CN-01",
+        "label": "Yangtze Mechatronics Ltd",
+        "lei": "300300G1X9M4L2Q8K142",
+        "countryIso": "CN",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "Supplier",
+      "pk_key": "supplierId",
+      "pk_val": "SUP-CZ-01",
+      "props": {
+        "supplierId": "SUP-CZ-01",
+        "label": "Moravia Alloy Components s.r.o.",
+        "lei": "3157002J7P9K4R8M6N35",
+        "countryIso": "CZ",
+        "dataClassification": "CLASSIFIED"
+      }
+    },
+    {
+      "label": "Asset",
+      "pk_key": "canonicalAssetId",
+      "pk_val": "AST-DE-401",
+      "props": {
+        "canonicalAssetId": "AST-DE-401",
+        "assetClass": "PumpAsset",
+        "label": "Hydraulic Feed Pump P-401",
+        "erpBomCode": "BOM-P401-A",
+        "scadaTagId": "SCADA-MUC-P401",
+        "cadModelId": "CAD-P401-REV3",
+        "lifecyclePhase": "Operate",
+        "criticalityBand": "Critical",
+        "criticalityScore": 0.94,
+        "mtbfHours": 1450.0,
+        "mttrHours": 6.5,
+        "installationYear": 2022,
+        "dataClassification": "INTERNAL",
+        "ownerEmail": "m.weber@industrial-fabric.example.org",
+        "internalCostUsd": 48500.0,
+        "classifiedNote": "",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "schemaVersion": "1.1.0"
+      }
+    },
+    {
+      "label": "Sensor",
+      "pk_key": "sensorId",
+      "pk_val": "SNS-VIB-401",
+      "props": {
+        "sensorId": "SNS-VIB-401",
+        "label": "SNS-VIB-401 (VibrationRMS)",
+        "observableProperty": "VibrationRMS",
+        "unit": "mm/s",
+        "scadaTagId": "SCADA-MUC-P401",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z"
+      }
+    },
+    {
+      "label": "Observation",
+      "pk_key": "obsId",
+      "pk_val": "OBS-DE-401-01",
+      "props": {
+        "obsId": "OBS-DE-401-01",
+        "observableProperty": "VibrationRMS",
+        "numericValue": 7.84,
+        "unit": "mm/s",
+        "resultTime": "2026-12-29T08:00:00Z",
+        "sourceChannel": "scada_csv"
+      }
+    },
+    {
+      "label": "Asset",
+      "pk_key": "canonicalAssetId",
+      "pk_val": "AST-DE-402",
+      "props": {
+        "canonicalAssetId": "AST-DE-402",
+        "assetClass": "ElectricMotor",
+        "label": "Electric Drive Motor M-402",
+        "erpBomCode": "BOM-M402-A",
+        "scadaTagId": "SCADA-MUC-M402",
+        "cadModelId": "CAD-M402-REV2",
+        "lifecyclePhase": "Operate",
+        "criticalityBand": "High",
+        "criticalityScore": 0.81,
+        "mtbfHours": 2100.0,
+        "mttrHours": 5.0,
+        "installationYear": 2021,
+        "dataClassification": "INTERNAL",
+        "ownerEmail": "m.weber@industrial-fabric.example.org",
+        "internalCostUsd": 22000.0,
+        "classifiedNote": "",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "schemaVersion": "1.1.0"
+      }
+    },
+    {
+      "label": "Sensor",
+      "pk_key": "sensorId",
+      "pk_val": "SNS-CUR-402",
+      "props": {
+        "sensorId": "SNS-CUR-402",
+        "label": "SNS-CUR-402 (MotorCurrent)",
+        "observableProperty": "MotorCurrent",
+        "unit": "A",
+        "scadaTagId": "SCADA-MUC-M402",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z"
+      }
+    },
+    {
+      "label": "Observation",
+      "pk_key": "obsId",
+      "pk_val": "OBS-DE-402-01",
+      "props": {
+        "obsId": "OBS-DE-402-01",
+        "observableProperty": "MotorCurrent",
+        "numericValue": 42.6,
+        "unit": "A",
+        "resultTime": "2026-12-29T08:00:00Z",
+        "sourceChannel": "scada_csv"
+      }
+    },
+    {
+      "label": "Asset",
+      "pk_key": "canonicalAssetId",
+      "pk_val": "AST-CN-310",
+      "props": {
+        "canonicalAssetId": "AST-CN-310",
+        "assetClass": "ConveyorSystem",
+        "label": "Conveyor Robotics Cell R-310",
+        "erpBomCode": "BOM-R310-B",
+        "scadaTagId": "SCADA-SZH-R310",
+        "cadModelId": "CAD-R310-REV4",
+        "lifecyclePhase": "Operate",
+        "criticalityBand": "Critical",
+        "criticalityScore": 0.91,
+        "mtbfHours": 1200.0,
+        "mttrHours": 8.0,
+        "installationYear": 2023,
+        "dataClassification": "PARTNER",
+        "ownerEmail": "l.chen@industrial-fabric.example.org",
+        "internalCostUsd": 135000.0,
+        "classifiedNote": "",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "schemaVersion": "1.1.0"
+      }
+    },
+    {
+      "label": "Sensor",
+      "pk_key": "sensorId",
+      "pk_val": "SNS-TMP-310",
+      "props": {
+        "sensorId": "SNS-TMP-310",
+        "label": "SNS-TMP-310 (BearingTemperature)",
+        "observableProperty": "BearingTemperature",
+        "unit": "degC",
+        "scadaTagId": "SCADA-SZH-R310",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z"
+      }
+    },
+    {
+      "label": "Observation",
+      "pk_key": "obsId",
+      "pk_val": "OBS-CN-310-01",
+      "props": {
+        "obsId": "OBS-CN-310-01",
+        "observableProperty": "BearingTemperature",
+        "numericValue": 84.3,
+        "unit": "degC",
+        "resultTime": "2026-12-29T08:00:00Z",
+        "sourceChannel": "scada_csv"
+      }
+    },
+    {
+      "label": "Asset",
+      "pk_key": "canonicalAssetId",
+      "pk_val": "AST-CN-311",
+      "props": {
+        "canonicalAssetId": "AST-CN-311",
+        "assetClass": "PowerSupplyUnit",
+        "label": "DIN-Rail Power Supply PSU-311",
+        "erpBomCode": "BOM-PSU311-A",
+        "scadaTagId": "SCADA-SZH-PSU311",
+        "cadModelId": "CAD-PSU311-REV1",
+        "lifecyclePhase": "Operate",
+        "criticalityBand": "Standard",
+        "criticalityScore": 0.52,
+        "mtbfHours": 8500.0,
+        "mttrHours": 1.5,
+        "installationYear": 2024,
+        "dataClassification": "PUBLIC",
+        "ownerEmail": "l.chen@industrial-fabric.example.org",
+        "internalCostUsd": 640.0,
+        "classifiedNote": "",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "schemaVersion": "1.1.0"
+      }
+    },
+    {
+      "label": "Sensor",
+      "pk_key": "sensorId",
+      "pk_val": "SNS-PWR-311",
+      "props": {
+        "sensorId": "SNS-PWR-311",
+        "label": "SNS-PWR-311 (PowerConsumption)",
+        "observableProperty": "PowerConsumption",
+        "unit": "kWh",
+        "scadaTagId": "SCADA-SZH-PSU311",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z"
+      }
+    },
+    {
+      "label": "Observation",
+      "pk_key": "obsId",
+      "pk_val": "OBS-CN-311-01",
+      "props": {
+        "obsId": "OBS-CN-311-01",
+        "observableProperty": "PowerConsumption",
+        "numericValue": 14.2,
+        "unit": "kWh",
+        "resultTime": "2026-12-29T08:00:00Z",
+        "sourceChannel": "scada_csv"
+      }
+    },
+    {
+      "label": "Asset",
+      "pk_key": "canonicalAssetId",
+      "pk_val": "AST-CZ-900",
+      "props": {
+        "canonicalAssetId": "AST-CZ-900",
+        "assetClass": "TurbineAsset",
+        "label": "Gas Energy Turbine T-900",
+        "erpBomCode": "BOM-T900-C",
+        "scadaTagId": "SCADA-BRN-T900",
+        "cadModelId": "CAD-T900-REV5",
+        "lifecyclePhase": "Protect",
+        "criticalityBand": "Critical",
+        "criticalityScore": 0.97,
+        "mtbfHours": 3200.0,
+        "mttrHours": 14.0,
+        "installationYear": 2020,
+        "dataClassification": "CLASSIFIED",
+        "ownerEmail": "p.novak@industrial-fabric.example.org",
+        "internalCostUsd": 920000.0,
+        "classifiedNote": "Dual-use high-output turbine control curve \u2014 do not export.",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "schemaVersion": "1.1.0"
+      }
+    },
+    {
+      "label": "Sensor",
+      "pk_key": "sensorId",
+      "pk_val": "SNS-VIB-900",
+      "props": {
+        "sensorId": "SNS-VIB-900",
+        "label": "SNS-VIB-900 (VibrationRMS)",
+        "observableProperty": "VibrationRMS",
+        "unit": "mm/s",
+        "scadaTagId": "SCADA-BRN-T900",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z"
+      }
+    },
+    {
+      "label": "Observation",
+      "pk_key": "obsId",
+      "pk_val": "OBS-CZ-900-01",
+      "props": {
+        "obsId": "OBS-CZ-900-01",
+        "observableProperty": "VibrationRMS",
+        "numericValue": 3.15,
+        "unit": "mm/s",
+        "resultTime": "2026-12-29T08:00:00Z",
+        "sourceChannel": "scada_csv"
+      }
+    },
+    {
+      "label": "Asset",
+      "pk_key": "canonicalAssetId",
+      "pk_val": "AST-CZ-901",
+      "props": {
+        "canonicalAssetId": "AST-CZ-901",
+        "assetClass": "DriveUnit",
+        "label": "Gearbox Drive Unit DRV-901",
+        "erpBomCode": "BOM-DRV901-A",
+        "scadaTagId": "SCADA-BRN-DRV901",
+        "cadModelId": "CAD-DRV901-REV2",
+        "lifecyclePhase": "Operate",
+        "criticalityBand": "High",
+        "criticalityScore": 0.78,
+        "mtbfHours": 1850.0,
+        "mttrHours": 7.0,
+        "installationYear": 2022,
+        "dataClassification": "PARTNER",
+        "ownerEmail": "p.novak@industrial-fabric.example.org",
+        "internalCostUsd": 31000.0,
+        "classifiedNote": "",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "schemaVersion": "1.1.0"
+      }
+    },
+    {
+      "label": "Sensor",
+      "pk_key": "sensorId",
+      "pk_val": "SNS-TMP-901",
+      "props": {
+        "sensorId": "SNS-TMP-901",
+        "label": "SNS-TMP-901 (BearingTemperature)",
+        "observableProperty": "BearingTemperature",
+        "unit": "degC",
+        "scadaTagId": "SCADA-BRN-DRV901",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z"
+      }
+    },
+    {
+      "label": "Observation",
+      "pk_key": "obsId",
+      "pk_val": "OBS-CZ-901-01",
+      "props": {
+        "obsId": "OBS-CZ-901-01",
+        "observableProperty": "BearingTemperature",
+        "numericValue": 61.7,
+        "unit": "degC",
+        "resultTime": "2026-12-29T08:00:00Z",
+        "sourceChannel": "scada_csv"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-BRG-401",
+      "props": {
+        "componentId": "CMP-BRG-401",
+        "label": "Rolling-Element Bearing SKF-6205",
+        "componentType": "BearingComponent",
+        "erpBomCode": "BOM-BRG-6205",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-SEL-401",
+      "props": {
+        "componentId": "CMP-SEL-401",
+        "label": "Mechanical Shaft Seal S-12",
+        "componentType": "MaterialArtifact",
+        "erpBomCode": "BOM-SEL-12",
+        "dataClassification": "PUBLIC"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-BRG-402",
+      "props": {
+        "componentId": "CMP-BRG-402",
+        "label": "Motor Bearing SKF-6308",
+        "componentType": "BearingComponent",
+        "erpBomCode": "BOM-BRG-6308",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-ACT-310",
+      "props": {
+        "componentId": "CMP-ACT-310",
+        "label": "Servo Linear Actuator SA-310",
+        "componentType": "MaterialArtifact",
+        "erpBomCode": "BOM-ACT-310",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-CAP-311",
+      "props": {
+        "componentId": "CMP-CAP-311",
+        "label": "Primary Capacitor Bank CB-24V",
+        "componentType": "MaterialArtifact",
+        "erpBomCode": "BOM-CAP-24V",
+        "dataClassification": "PUBLIC"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-BLD-900",
+      "props": {
+        "componentId": "CMP-BLD-900",
+        "label": "Turbine Blade Set TB-900",
+        "componentType": "MaterialArtifact",
+        "erpBomCode": "BOM-BLD-900",
+        "dataClassification": "CLASSIFIED"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-BRG-901",
+      "props": {
+        "componentId": "CMP-BRG-901",
+        "label": "Helical Gearbox Bearing HB-901",
+        "componentType": "BearingComponent",
+        "erpBomCode": "BOM-BRG-901",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "EmissionRecord",
+      "pk_key": "emissionId",
+      "pk_val": "EM-DE-S1-2026Q4",
+      "props": {
+        "emissionId": "EM-DE-S1-2026Q4",
+        "scope": "Scope1",
+        "co2eTonnes": 118.4,
+        "reportingPeriod": "2026-Q4",
+        "citationConfidence": 0.96
+      }
+    },
+    {
+      "label": "EmissionRecord",
+      "pk_key": "emissionId",
+      "pk_val": "EM-DE-S2-2026Q4",
+      "props": {
+        "emissionId": "EM-DE-S2-2026Q4",
+        "scope": "Scope2",
+        "co2eTonnes": 342.1,
+        "reportingPeriod": "2026-Q4",
+        "citationConfidence": 0.95
+      }
+    },
+    {
+      "label": "EmissionRecord",
+      "pk_key": "emissionId",
+      "pk_val": "EM-CN-S2-2026Q4",
+      "props": {
+        "emissionId": "EM-CN-S2-2026Q4",
+        "scope": "Scope2",
+        "co2eTonnes": 890.75,
+        "reportingPeriod": "2026-Q4",
+        "citationConfidence": 0.92
+      }
+    },
+    {
+      "label": "EmissionRecord",
+      "pk_key": "emissionId",
+      "pk_val": "EM-CN-S3-2026Q4",
+      "props": {
+        "emissionId": "EM-CN-S3-2026Q4",
+        "scope": "Scope3",
+        "co2eTonnes": 1245.3,
+        "reportingPeriod": "2026-Q4",
+        "citationConfidence": 0.87
+      }
+    },
+    {
+      "label": "EmissionRecord",
+      "pk_key": "emissionId",
+      "pk_val": "EM-CZ-S1-2026Q4",
+      "props": {
+        "emissionId": "EM-CZ-S1-2026Q4",
+        "scope": "Scope1",
+        "co2eTonnes": 612.8,
+        "reportingPeriod": "2026-Q4",
+        "citationConfidence": 0.94
+      }
+    },
+    {
+      "label": "EmissionRecord",
+      "pk_key": "emissionId",
+      "pk_val": "EM-CZ-S3-2026Q4",
+      "props": {
+        "emissionId": "EM-CZ-S3-2026Q4",
+        "scope": "Scope3",
+        "co2eTonnes": 488.6,
+        "reportingPeriod": "2026-Q4",
+        "citationConfidence": 0.89
+      }
+    },
+    {
+      "label": "FaultEvent",
+      "pk_key": "faultId",
+      "pk_val": "FLT-001",
+      "props": {
+        "faultId": "FLT-001",
+        "faultType": "VibrationSpikeEvent",
+        "label": "Pump P-401 Vibration Spike (>7.1 mm/s RMS)",
+        "causalProbability": 0.91,
+        "severity": "HIGH",
+        "occurredAt": "2026-12-28T06:15:00Z",
+        "dataClassification": "INTERNAL"
+      }
+    },
+    {
+      "label": "FaultEvent",
+      "pk_key": "faultId",
+      "pk_val": "FLT-002",
+      "props": {
+        "faultId": "FLT-002",
+        "faultType": "BearingWearEvent",
+        "label": "Bearing SKF-6205 Accelerated Race Wear",
+        "causalProbability": 0.84,
+        "severity": "HIGH",
+        "occurredAt": "2026-12-28T09:40:00Z",
+        "dataClassification": "INTERNAL"
+      }
+    },
+    {
+      "label": "FaultEvent",
+      "pk_key": "faultId",
+      "pk_val": "FLT-003",
+      "props": {
+        "faultId": "FLT-003",
+        "faultType": "ThermalAnomalyEvent",
+        "label": "Cell R-310 Bearing Thermal Spike (84.3 degC)",
+        "causalProbability": 0.73,
+        "severity": "MEDIUM",
+        "occurredAt": "2026-12-28T11:20:00Z",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "FaultEvent",
+      "pk_key": "faultId",
+      "pk_val": "FLT-004",
+      "props": {
+        "faultId": "FLT-004",
+        "faultType": "ConveyorDriveFaultEvent",
+        "label": "Conveyor Robotics Drive Overcurrent Fault",
+        "causalProbability": 0.77,
+        "severity": "CRITICAL",
+        "occurredAt": "2026-12-28T13:05:00Z",
+        "dataClassification": "PARTNER"
+      }
+    },
+    {
+      "label": "FaultEvent",
+      "pk_key": "faultId",
+      "pk_val": "FLT-005",
+      "props": {
+        "faultId": "FLT-005",
+        "faultType": "LineStoppageEvent",
+        "label": "Unplanned Fulfillment Line Stoppage",
+        "causalProbability": 0.69,
+        "severity": "CRITICAL",
+        "occurredAt": "2026-12-28T13:12:00Z",
+        "dataClassification": "INTERNAL"
+      }
+    },
+    {
+      "label": "CounterfactualIntervention",
+      "pk_key": "interventionId",
+      "pk_val": "INT-001",
+      "props": {
+        "interventionId": "INT-001",
+        "label": "Preventive Bearing Replacement on P-401 (SKF-6205)",
+        "interventionCostUsd": 1450.0,
+        "expectedDowntimeAvoidedHrs": 18.5,
+        "targetComponent": "CMP-BRG-401"
+      }
+    },
+    {
+      "label": "CounterfactualIntervention",
+      "pk_key": "interventionId",
+      "pk_val": "INT-002",
+      "props": {
+        "interventionId": "INT-002",
+        "label": "Active Thermal Cooling & Lubrication Flush on R-310",
+        "interventionCostUsd": 980.0,
+        "expectedDowntimeAvoidedHrs": 11.0,
+        "targetComponent": "CMP-ACT-310"
+      }
+    },
+    {
+      "label": "WorkOrder",
+      "pk_key": "workOrderId",
+      "pk_val": "WO-1001",
+      "props": {
+        "workOrderId": "WO-1001",
+        "label": "Replace SKF-6205 bearing on Pump P-401",
+        "status": "OPEN",
+        "priority": "HIGH",
+        "bpmnStepId": "TASK-INSPECT-P401",
+        "scheduledFor": "2026-12-30T07:00:00Z"
+      }
+    },
+    {
+      "label": "WorkOrder",
+      "pk_key": "workOrderId",
+      "pk_val": "WO-1002",
+      "props": {
+        "workOrderId": "WO-1002",
+        "label": "Inspect thermal drift on Conveyor Cell R-310",
+        "status": "IN_PROGRESS",
+        "priority": "CRITICAL",
+        "bpmnStepId": "TASK-THERMAL-R310",
+        "scheduledFor": "2026-12-29T15:00:00Z"
+      }
+    },
+    {
+      "label": "WorkOrder",
+      "pk_key": "workOrderId",
+      "pk_val": "WO-1003",
+      "props": {
+        "workOrderId": "WO-1003",
+        "label": "Scheduled Turbine T-900 Blade Compliance Check",
+        "status": "OPEN",
+        "priority": "HIGH",
+        "bpmnStepId": "TASK-AUDIT-T900",
+        "scheduledFor": "2027-01-05T08:00:00Z"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "IN_HAZARD_ZONE",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-DE-01",
+      "to_label": "GeoHazardZone",
+      "to_key": "zoneId",
+      "to_val": "HAZ-DE-FLD-01",
+      "props": {}
+    },
+    {
+      "type": "IN_HAZARD_ZONE",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-CN-01",
+      "to_label": "GeoHazardZone",
+      "to_key": "zoneId",
+      "to_val": "HAZ-CN-HTW-01",
+      "props": {}
+    },
+    {
+      "type": "IN_HAZARD_ZONE",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-CZ-01",
+      "to_label": "GeoHazardZone",
+      "to_key": "zoneId",
+      "to_val": "HAZ-CZ-SEI-01",
+      "props": {}
+    },
+    {
+      "type": "LOCATED_AT",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-401",
+      "to_label": "FacilitySite",
+      "to_key": "siteCode",
+      "to_val": "SITE-DE-01",
+      "props": {}
+    },
+    {
+      "type": "BELONGS_TO_LINE",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-401",
+      "to_label": "ProductionLine",
+      "to_key": "lineId",
+      "to_val": "LINE-DE-A",
+      "props": {}
+    },
+    {
+      "type": "MONITORED_BY",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-401",
+      "to_label": "Sensor",
+      "to_key": "sensorId",
+      "to_val": "SNS-VIB-401",
+      "props": {}
+    },
+    {
+      "type": "PRODUCED_OBSERVATION",
+      "from_label": "Sensor",
+      "from_key": "sensorId",
+      "from_val": "SNS-VIB-401",
+      "to_label": "Observation",
+      "to_key": "obsId",
+      "to_val": "OBS-DE-401-01",
+      "props": {}
+    },
+    {
+      "type": "LOCATED_AT",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-402",
+      "to_label": "FacilitySite",
+      "to_key": "siteCode",
+      "to_val": "SITE-DE-01",
+      "props": {}
+    },
+    {
+      "type": "BELONGS_TO_LINE",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-402",
+      "to_label": "ProductionLine",
+      "to_key": "lineId",
+      "to_val": "LINE-DE-A",
+      "props": {}
+    },
+    {
+      "type": "MONITORED_BY",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-402",
+      "to_label": "Sensor",
+      "to_key": "sensorId",
+      "to_val": "SNS-CUR-402",
+      "props": {}
+    },
+    {
+      "type": "PRODUCED_OBSERVATION",
+      "from_label": "Sensor",
+      "from_key": "sensorId",
+      "from_val": "SNS-CUR-402",
+      "to_label": "Observation",
+      "to_key": "obsId",
+      "to_val": "OBS-DE-402-01",
+      "props": {}
+    },
+    {
+      "type": "LOCATED_AT",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-310",
+      "to_label": "FacilitySite",
+      "to_key": "siteCode",
+      "to_val": "SITE-CN-01",
+      "props": {}
+    },
+    {
+      "type": "BELONGS_TO_LINE",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-310",
+      "to_label": "ProductionLine",
+      "to_key": "lineId",
+      "to_val": "LINE-CN-R1",
+      "props": {}
+    },
+    {
+      "type": "MONITORED_BY",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-310",
+      "to_label": "Sensor",
+      "to_key": "sensorId",
+      "to_val": "SNS-TMP-310",
+      "props": {}
+    },
+    {
+      "type": "PRODUCED_OBSERVATION",
+      "from_label": "Sensor",
+      "from_key": "sensorId",
+      "from_val": "SNS-TMP-310",
+      "to_label": "Observation",
+      "to_key": "obsId",
+      "to_val": "OBS-CN-310-01",
+      "props": {}
+    },
+    {
+      "type": "LOCATED_AT",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-311",
+      "to_label": "FacilitySite",
+      "to_key": "siteCode",
+      "to_val": "SITE-CN-01",
+      "props": {}
+    },
+    {
+      "type": "BELONGS_TO_LINE",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-311",
+      "to_label": "ProductionLine",
+      "to_key": "lineId",
+      "to_val": "LINE-CN-R1",
+      "props": {}
+    },
+    {
+      "type": "MONITORED_BY",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-311",
+      "to_label": "Sensor",
+      "to_key": "sensorId",
+      "to_val": "SNS-PWR-311",
+      "props": {}
+    },
+    {
+      "type": "PRODUCED_OBSERVATION",
+      "from_label": "Sensor",
+      "from_key": "sensorId",
+      "from_val": "SNS-PWR-311",
+      "to_label": "Observation",
+      "to_key": "obsId",
+      "to_val": "OBS-CN-311-01",
+      "props": {}
+    },
+    {
+      "type": "LOCATED_AT",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CZ-900",
+      "to_label": "FacilitySite",
+      "to_key": "siteCode",
+      "to_val": "SITE-CZ-01",
+      "props": {}
+    },
+    {
+      "type": "BELONGS_TO_LINE",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CZ-900",
+      "to_label": "ProductionLine",
+      "to_key": "lineId",
+      "to_val": "LINE-CZ-E1",
+      "props": {}
+    },
+    {
+      "type": "MONITORED_BY",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CZ-900",
+      "to_label": "Sensor",
+      "to_key": "sensorId",
+      "to_val": "SNS-VIB-900",
+      "props": {}
+    },
+    {
+      "type": "PRODUCED_OBSERVATION",
+      "from_label": "Sensor",
+      "from_key": "sensorId",
+      "from_val": "SNS-VIB-900",
+      "to_label": "Observation",
+      "to_key": "obsId",
+      "to_val": "OBS-CZ-900-01",
+      "props": {}
+    },
+    {
+      "type": "LOCATED_AT",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CZ-901",
+      "to_label": "FacilitySite",
+      "to_key": "siteCode",
+      "to_val": "SITE-CZ-01",
+      "props": {}
+    },
+    {
+      "type": "BELONGS_TO_LINE",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CZ-901",
+      "to_label": "ProductionLine",
+      "to_key": "lineId",
+      "to_val": "LINE-CZ-E1",
+      "props": {}
+    },
+    {
+      "type": "MONITORED_BY",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CZ-901",
+      "to_label": "Sensor",
+      "to_key": "sensorId",
+      "to_val": "SNS-TMP-901",
+      "props": {}
+    },
+    {
+      "type": "PRODUCED_OBSERVATION",
+      "from_label": "Sensor",
+      "from_key": "sensorId",
+      "from_val": "SNS-TMP-901",
+      "to_label": "Observation",
+      "to_key": "obsId",
+      "to_val": "OBS-CZ-901-01",
+      "props": {}
+    },
+    {
+      "type": "HAS_PART",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-401",
+      "to_label": "Component",
+      "to_key": "componentId",
+      "to_val": "CMP-BRG-401",
+      "props": {}
+    },
+    {
+      "type": "SUPPLIED_BY",
+      "from_label": "Component",
+      "from_key": "componentId",
+      "from_val": "CMP-BRG-401",
+      "to_label": "Supplier",
+      "to_key": "supplierId",
+      "to_val": "SUP-DE-01",
+      "props": {}
+    },
+    {
+      "type": "HAS_PART",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-401",
+      "to_label": "Component",
+      "to_key": "componentId",
+      "to_val": "CMP-SEL-401",
+      "props": {}
+    },
+    {
+      "type": "SUPPLIED_BY",
+      "from_label": "Component",
+      "from_key": "componentId",
+      "from_val": "CMP-SEL-401",
+      "to_label": "Supplier",
+      "to_key": "supplierId",
+      "to_val": "SUP-DE-02",
+      "props": {}
+    },
+    {
+      "type": "HAS_PART",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-DE-402",
+      "to_label": "Component",
+      "to_key": "componentId",
+      "to_val": "CMP-BRG-402",
+      "props": {}
+    },
+    {
+      "type": "SUPPLIED_BY",
+      "from_label": "Component",
+      "from_key": "componentId",
+      "from_val": "CMP-BRG-402",
+      "to_label": "Supplier",
+      "to_key": "supplierId",
+      "to_val": "SUP-DE-01",
+      "props": {}
+    },
+    {
+      "type": "HAS_PART",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-310",
+      "to_label": "Component",
+      "to_key": "componentId",
+      "to_val": "CMP-ACT-310",
+      "props": {}
+    },
+    {
+      "type": "SUPPLIED_BY",
+      "from_label": "Component",
+      "from_key": "componentId",
+      "from_val": "CMP-ACT-310",
+      "to_label": "Supplier",
+      "to_key": "supplierId",
+      "to_val": "SUP-CN-01",
+      "props": {}
+    },
+    {
+      "type": "HAS_PART",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-311",
+      "to_label": "Component",
+      "to_key": "componentId",
+      "to_val": "CMP-CAP-311",
+      "props": {}
+    },
+    {
+      "type": "SUPPLIED_BY",
+      "from_label": "Component",
+      "from_key": "componentId",
+      "from_val": "CMP-CAP-311",
+      "to_label": "Supplier",
+      "to_key": "supplierId",
+      "to_val": "SUP-CN-01",
+      "props": {}
+    },
+    {
+      "type": "HAS_PART",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CZ-900",
+      "to_label": "Component",
+      "to_key": "componentId",
+      "to_val": "CMP-BLD-900",
+      "props": {}
+    },
+    {
+      "type": "SUPPLIED_BY",
+      "from_label": "Component",
+      "from_key": "componentId",
+      "from_val": "CMP-BLD-900",
+      "to_label": "Supplier",
+      "to_key": "supplierId",
+      "to_val": "SUP-CZ-01",
+      "props": {}
+    },
+    {
+      "type": "HAS_PART",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CZ-901",
+      "to_label": "Component",
+      "to_key": "componentId",
+      "to_val": "CMP-BRG-901",
+      "props": {}
+    },
+    {
+      "type": "SUPPLIED_BY",
+      "from_label": "Component",
+      "from_key": "componentId",
+      "from_val": "CMP-BRG-901",
+      "to_label": "Supplier",
+      "to_key": "supplierId",
+      "to_val": "SUP-DE-01",
+      "props": {}
+    },
+    {
+      "type": "HAS_EMISSION",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-DE-01",
+      "to_label": "EmissionRecord",
+      "to_key": "emissionId",
+      "to_val": "EM-DE-S1-2026Q4",
+      "props": {}
+    },
+    {
+      "type": "HAS_EMISSION",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-DE-01",
+      "to_label": "EmissionRecord",
+      "to_key": "emissionId",
+      "to_val": "EM-DE-S2-2026Q4",
+      "props": {}
+    },
+    {
+      "type": "HAS_EMISSION",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-CN-01",
+      "to_label": "EmissionRecord",
+      "to_key": "emissionId",
+      "to_val": "EM-CN-S2-2026Q4",
+      "props": {}
+    },
+    {
+      "type": "HAS_EMISSION",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-CN-01",
+      "to_label": "EmissionRecord",
+      "to_key": "emissionId",
+      "to_val": "EM-CN-S3-2026Q4",
+      "props": {}
+    },
+    {
+      "type": "HAS_EMISSION",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-CZ-01",
+      "to_label": "EmissionRecord",
+      "to_key": "emissionId",
+      "to_val": "EM-CZ-S1-2026Q4",
+      "props": {}
+    },
+    {
+      "type": "HAS_EMISSION",
+      "from_label": "FacilitySite",
+      "from_key": "siteCode",
+      "from_val": "SITE-CZ-01",
+      "to_label": "EmissionRecord",
+      "to_key": "emissionId",
+      "to_val": "EM-CZ-S3-2026Q4",
+      "props": {}
+    },
+    {
+      "type": "AFFECTS_ASSET",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-001",
+      "to_label": "Asset",
+      "to_key": "canonicalAssetId",
+      "to_val": "AST-DE-401",
+      "props": {}
+    },
+    {
+      "type": "AFFECTS_ASSET",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-002",
+      "to_label": "Asset",
+      "to_key": "canonicalAssetId",
+      "to_val": "AST-DE-401",
+      "props": {}
+    },
+    {
+      "type": "AFFECTS_ASSET",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-003",
+      "to_label": "Asset",
+      "to_key": "canonicalAssetId",
+      "to_val": "AST-CN-310",
+      "props": {}
+    },
+    {
+      "type": "AFFECTS_ASSET",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-004",
+      "to_label": "Asset",
+      "to_key": "canonicalAssetId",
+      "to_val": "AST-CN-310",
+      "props": {}
+    },
+    {
+      "type": "AFFECTS_ASSET",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-005",
+      "to_label": "Asset",
+      "to_key": "canonicalAssetId",
+      "to_val": "AST-CN-310",
+      "props": {}
+    },
+    {
+      "type": "DIRECTLY_CAUSES",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-001",
+      "to_label": "FaultEvent",
+      "to_key": "faultId",
+      "to_val": "FLT-002",
+      "props": {
+        "causalWeight": 0.86,
+        "mechanism": "Cyclic radial load induces race fatigue and spalling."
+      }
+    },
+    {
+      "type": "DIRECTLY_CAUSES",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-002",
+      "to_label": "FaultEvent",
+      "to_key": "faultId",
+      "to_val": "FLT-004",
+      "props": {
+        "causalWeight": 0.78,
+        "mechanism": "Increased upstream resistance raises downstream conveyor drive load."
+      }
+    },
+    {
+      "type": "DIRECTLY_CAUSES",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-003",
+      "to_label": "FaultEvent",
+      "to_key": "faultId",
+      "to_val": "FLT-004",
+      "props": {
+        "causalWeight": 0.62,
+        "mechanism": "Thermal derating lowers drive current trip margin."
+      }
+    },
+    {
+      "type": "DIRECTLY_CAUSES",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-004",
+      "to_label": "FaultEvent",
+      "to_key": "faultId",
+      "to_val": "FLT-005",
+      "props": {
+        "causalWeight": 0.89,
+        "mechanism": "Repeated overcurrent trips engage emergency line interlock."
+      }
+    },
+    {
+      "type": "MITIGATED_BY",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-002",
+      "to_label": "CounterfactualIntervention",
+      "to_key": "interventionId",
+      "to_val": "INT-001",
+      "props": {}
+    },
+    {
+      "type": "MITIGATED_BY",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-003",
+      "to_label": "CounterfactualIntervention",
+      "to_key": "interventionId",
+      "to_val": "INT-002",
+      "props": {}
+    },
+    {
+      "type": "TRIGGERED_WORK_ORDER",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-002",
+      "to_label": "WorkOrder",
+      "to_key": "workOrderId",
+      "to_val": "WO-1001",
+      "props": {}
+    },
+    {
+      "type": "TRIGGERED_WORK_ORDER",
+      "from_label": "FaultEvent",
+      "from_key": "faultId",
+      "from_val": "FLT-003",
+      "to_label": "WorkOrder",
+      "to_key": "workOrderId",
+      "to_val": "WO-1002",
+      "props": {}
+    }
+  ]
+}

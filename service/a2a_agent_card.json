@@ -1,0 +1,55 @@
+{
+  "name": "Industrial Energy & C-RME Knowledge Fabric Agent",
+  "description": "Neuro-symbolic digital twin, causal fault-tree root-cause analysis, ESG GHG Scope 1/2/3 reporting, Multi-Spec compilation, and zero-leak partner export agent grounded in BFO 2020, CCO, IOF Core, SSN/SOSA, and SHACL.",
+  "url": "http://localhost:8000",
+  "version": "1.1.0",
+  "protocolVersion": "0.2.5",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "authentication": {
+    "schemes": ["bearer"],
+    "bearerFormat": "JWT"
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json", "application/ld+json"],
+  "skills": [
+    {
+      "id": "causal-fault-diagnose",
+      "name": "Causal Fault Root-Cause & Counterfactual Diagnosis",
+      "description": "Traces root causes across the fault DAG, runs do(X=0) counterfactual risk reduction, and emits PROV-O JSON-LD.",
+      "endpoint": "/v1/causal-diagnose",
+      "requiredRoles": ["Viewer", "Engineer", "Auditor", "Admin"]
+    },
+    {
+      "id": "asset-lineage-lookup",
+      "name": "Canonical Asset Digital Twin Lineage",
+      "description": "Returns cross-product ERP + 3D CAD + SCADA lineage, sensors, components, suppliers, and active faults for an asset ID.",
+      "endpoint": "/v1/asset-lineage",
+      "requiredRoles": ["Viewer", "Engineer", "Auditor", "Admin"]
+    },
+    {
+      "id": "maintenance-plan-sync",
+      "name": "Maintenance Plan & Counterfactual ROI",
+      "description": "Produces prioritized maintenance recommendations and BPMN work-order sync dry-run preview.",
+      "endpoint": "/v1/maintenance-plan",
+      "requiredRoles": ["Engineer", "Auditor", "Admin"]
+    },
+    {
+      "id": "multi-spec-compiler",
+      "name": "Multi-Spec Canonical Schema Compiler",
+      "description": "Compiles OData v4, OpenAPI 3.1, AsyncAPI 3.0, and ArchiMate XML into OWL, JSON-LD, SHACL, Neo4j DDL, and Gremlin schema maps.",
+      "endpoint": "/v1/schema-compile",
+      "requiredRoles": ["Engineer", "Admin"]
+    },
+    {
+      "id": "partner-safe-export",
+      "name": "Zero-Leak Partner/Public Graph Export",
+      "description": "Exports classification-filtered, pseudonymized LPG subgraphs with automated zero-leak verification.",
+      "endpoint": "/v1/partner-export",
+      "requiredRoles": ["Auditor", "Admin"]
+    }
+  ]
+}

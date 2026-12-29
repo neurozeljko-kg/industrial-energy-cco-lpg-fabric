@@ -1,0 +1,9 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix neg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/tests/neg_01#> .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/tests/neg_01>
+    a owl:Ontology ;
+    owl:imports <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin> .
+
+neg:BadEntity a owl:NamedIndividual , bfo:BFO_0000002 , bfo:BFO_0000003 .

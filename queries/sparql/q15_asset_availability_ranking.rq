@@ -1,0 +1,11 @@
+PREFIX ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+
+SELECT ?assetId ?mtbf ?mttr ?availability
+WHERE {
+  ?a a ind:IndustrialEquipment ;
+     ind:canonicalAssetId ?assetId ;
+     ind:mtbfHours ?mtbf ;
+     ind:mttrHours ?mttr .
+  BIND (?mtbf / (?mtbf + ?mttr) AS ?availability)
+}
+ORDER BY DESC(?availability)

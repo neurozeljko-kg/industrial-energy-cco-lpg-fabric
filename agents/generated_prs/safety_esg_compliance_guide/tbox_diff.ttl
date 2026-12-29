@@ -1,0 +1,36 @@
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:source a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+ind:LockoutTagoutAct a owl:Class ;
+    rdfs:label "Lockout-Tagout Safety Act"@en ;
+    dcterms:source "DOC-ESG-2026" ;
+    rdfs:comment "Formal energy-isolation procedure performed before servicing energized assets."@en ;
+    rdfs:subClassOf ind:SafetyInspectionProcess .
+
+esg:maxCo2ePerMwh a owl:DatatypeProperty ;
+    rdfs:label "Maximum allowed emissions intensity in tonnes CO2e per MWh."@en ;
+    dcterms:source "DOC-ESG-2026" ;
+    rdfs:domain esg:CarbonIntensityThreshold ;
+    rdfs:range xsd:decimal .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/proposals/safety-esg-compliance-guide/tbox> a owl:Ontology ;
+    rdfs:label "Proposed TBox Extension from safety_esg_compliance_guide.md"@en ;
+    dcterms:source "DOC-ESG-2026" ;
+    owl:imports <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin>,
+        <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy> .
+
+esg:CarbonIntensityThreshold a owl:Class ;
+    rdfs:label "Carbon Intensity Threshold"@en ;
+    dcterms:source "DOC-ESG-2026" ;
+    rdfs:comment "Policy ceiling specifying maximum permitted tCO2e per MWh of energy used."@en ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity .
+

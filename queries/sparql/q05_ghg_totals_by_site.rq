@@ -1,0 +1,12 @@
+PREFIX ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#>
+
+SELECT ?siteCode (SUM(?co2e) AS ?totalCo2eTonnes)
+WHERE {
+  ?s a ind:FacilitySite ;
+     ind:siteCode ?siteCode ;
+     esg:hasEmissionRecord ?em .
+  ?em esg:co2eTonnes ?co2e .
+}
+GROUP BY ?siteCode
+ORDER BY DESC(?totalCo2eTonnes)

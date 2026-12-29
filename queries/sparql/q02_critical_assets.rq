@@ -1,0 +1,14 @@
+PREFIX ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?assetId ?label ?score ?siteCode
+WHERE {
+  ?a a ind:IndustrialEquipment ;
+     ind:canonicalAssetId ?assetId ;
+     rdfs:label ?label ;
+     ind:criticalityScore ?score ;
+     ind:hasCriticalityBand ind:CriticalBand ;
+     ind:locatedAtFacility ?s .
+  ?s ind:siteCode ?siteCode .
+}
+ORDER BY DESC(?score)

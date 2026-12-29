@@ -1,0 +1,9 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix neg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/tests/neg_02#> .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/tests/neg_02>
+    a owl:Ontology ;
+    owl:imports <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin> .
+
+neg:BadSensorFacility a owl:NamedIndividual , ind:SensorDevice , ind:FacilitySite .

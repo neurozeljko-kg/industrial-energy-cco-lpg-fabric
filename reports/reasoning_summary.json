@@ -1,0 +1,84 @@
+{
+  "project": "industrial-energy-cco-lpg-fabric",
+  "version": "1.1.0",
+  "status": "FAIL",
+  "phase_statuses": {
+    "phase1": "PASS",
+    "phase2": "PASS",
+    "phase3": "PASS",
+    "phase4": "PASS",
+    "phase5": "PASS",
+    "phase6": "FAIL"
+  },
+  "ontology_and_validation": {
+    "phase1_files": 18,
+    "skos_schemes": 4,
+    "skos_concepts": 34,
+    "owl_negative_proofs": 5,
+    "compiler_entities": 15,
+    "shacl_shapes": 12,
+    "shacl_valid_pass": 3,
+    "shacl_invalid_isolated": 12,
+    "java_owlapi": {
+      "available": false,
+      "status": "skipped_mvn_not_installed"
+    }
+  },
+  "data_and_security": {
+    "er_resolved_assets": 6,
+    "rdf_triples": 485,
+    "rdfstar_statements": 4,
+    "lpg_nodes": 54,
+    "lpg_relationships": 60,
+    "shacl_kg_conforms": true,
+    "partner_export_nodes": 27,
+    "partner_redacted_nodes": 27,
+    "public_export_nodes": 6,
+    "public_redacted_nodes": 48,
+    "zero_leak_partner": true,
+    "zero_leak_public": true
+  },
+  "reasoning_sync_pipelines_agents": {
+    "flt005_baseline_prob": 0.700206,
+    "flt005_after_do_flt002_prob": 0.402814,
+    "flt005_rel_risk_reduction_pct": 42.47,
+    "skos_extraction_f1": 1.0,
+    "naive_keyword_f1": 0.2222,
+    "sync_pass1_changes": 7,
+    "sync_pass2_changes": 0,
+    "kafka_accepted": 4,
+    "kafka_quarantined": 3,
+    "mongo_docs_mapped": 2,
+    "mongo_rdf_triples": 54,
+    "airflow_tasks": 10,
+    "agent_manuals_approved": 4,
+    "agent_manuals_total": 4,
+    "agent_negative_rejected": true
+  },
+  "queries_graphrag_ops": {
+    "nx_louvain_communities": 7,
+    "nx_louvain_modularity": 0.6637,
+    "graphrag_hybrid_recall": 1.0,
+    "graphrag_vector_only_recall": 0.4167,
+    "sparql_queries_passing": 15,
+    "cypher_queries_count": 15,
+    "gremlin_queries_read_only": true,
+    "typescript_client": {
+      "available": true,
+      "typecheck_passed": true,
+      "tests_passed": true,
+      "status": "PASS"
+    },
+    "iac": {
+      "helm": "static_ok",
+      "bicep": true,
+      "terraform": "static_ok"
+    },
+    "adrs_count": 6,
+    "ci_stages_count": 6,
+    "readme_mermaid_diagrams": 0
+  },
+  "errors": [
+    "README/LICENSE issue (mermaid=0, license=True)"
+  ]
+}

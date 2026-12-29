@@ -1,0 +1,110 @@
+asyncapi: 3.0.0
+info:
+  title: SCADA Telemetry & Causal Fault Event Stream
+  version: 1.1.0
+  description: Kafka event contracts for vibration, bearing thermal observations, and detected causal fault events aligned with W3C SSN/SOSA and QUDT.
+defaultContentType: application/json
+channels:
+  vibrationTelemetry:
+    address: "plant.{siteCode}.asset.{assetId}.vibration"
+    messages:
+      vibrationReading:
+        $ref: "#/components/messages/VibrationReading"
+  thermalTelemetry:
+    address: "plant.{siteCode}.asset.{assetId}.temperature"
+    messages:
+      thermalReading:
+        $ref: "#/components/messages/ThermalReading"
+  causalFaultAlerts:
+    address: "plant.{siteCode}.fault.detected"
+    messages:
+      faultDetected:
+        $ref: "#/components/messages/FaultDetected"
+operations:
+  consumeVibration:
+    action: receive
+    channel:
+      $ref: "#/channels/vibrationTelemetry"
+  consumeThermal:
+    action: receive
+    channel:
+      $ref: "#/channels/thermalTelemetry"
+  consumeFaultAlert:
+    action: receive
+    channel:
+      $ref: "#/channels/causalFaultAlerts"
+components:
+  messages:
+    VibrationReading:
+      name: VibrationReading
+      payload:
+        $ref: "#/components/schemas/TelemetryObservation"
+    ThermalReading:
+      name: ThermalReading
+      payload:
+        $ref: "#/components/schemas/TelemetryObservation"
+    FaultDetected:
+      name: FaultDetected
+      payload:
+        $ref: "#/components/schemas/CausalFaultEvent"
+  schemas:
+    TelemetryObservation:
+      type: object
+      required:
+        - obsId
+        - sensorId
+        - canonicalAssetId
+        - observableProperty
+        - numericValue
+        - unit
+        - resultTime
+      properties:
+        obsId:
+          type: string
+        sensorId:
+          type: string
+        canonicalAssetId:
+          type: string
+        observableProperty:
+          type: string
+          enum: [VibrationRMS, BearingTemperature, MotorCurrent, PowerConsumption, CO2eIntensity]
+        numericValue:
+          type: number
+        unit:
+          type: string
+          enum: ["mm/s", "degC", "A", "kWh", "kgCO2e", "tCO2e"]
+        resultTime:
+          type: string
+          format: date-time
+        sourceChannel:
+          type: string
+    CausalFaultEvent:
+      type: object
+      required:
+        - faultId
+        - faultType
+        - canonicalAssetId
+        - causalProbability
+        - severity
+        - occurredAt
+      properties:
+        faultId:
+          type: string
+        faultType:
+          type: string
+          enum: [VibrationSpikeEvent, ThermalAnomalyEvent, BearingWearEvent, ConveyorDriveFaultEvent, LineStoppageEvent]
+        canonicalAssetId:
+          type: string
+        causalProbability:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+        severity:
+          type: string
+          enum: [LOW, MEDIUM, HIGH, CRITICAL]
+        occurredAt:
+          type: string
+          format: date-time
+        dataClassification:
+          type: string
+          enum: [PUBLIC, INTERNAL, PARTNER, CLASSIFIED]

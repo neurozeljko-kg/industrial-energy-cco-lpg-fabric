@@ -1,0 +1,12 @@
+PREFIX ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?intervention ?label ?costUsd ?avoidedHrs ?targetFault
+WHERE {
+  ?intervention a ind:CounterfactualIntervention ;
+                rdfs:label ?label ;
+                ind:interventionCostUsd ?costUsd ;
+                ind:expectedDowntimeAvoidedHrs ?avoidedHrs ;
+                ind:mitigatesFault ?targetFault .
+}
+ORDER BY DESC(?avoidedHrs)

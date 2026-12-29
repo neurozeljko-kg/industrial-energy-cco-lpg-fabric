@@ -1,0 +1,70 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix rml:  <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql:   <http://semweb.mmlab.be/ns/ql#> .
+@prefix ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<#ErpAssetsMapping> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "ingestion/cross_product_er/attune_erp_assets.json" ;
+        rml:referenceFormulation ql:JSONPath ;
+        rml:iterator "$[*]" ;
+    ] ;
+    rr:subjectMap [
+        rr:template "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#{erp_asset_no}" ;
+        rr:class ind:IndustrialEquipment ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "label" ; rr:language "en" ] ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ind:canonicalAssetId ;
+        rr:objectMap [ rml:reference "erp_asset_no" ; rr:datatype xsd:string ] ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ind:erpBomCode ;
+        rr:objectMap [ rml:reference "erp_bom_code" ; rr:datatype xsd:string ] ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ind:scadaTagId ;
+        rr:objectMap [ rml:reference "scada_tag_id" ; rr:datatype xsd:string ] ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ind:criticalityScore ;
+        rr:objectMap [ rml:reference "criticality_score" ; rr:datatype xsd:decimal ] ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ind:mtbfHours ;
+        rr:objectMap [ rml:reference "mtbf_hours" ; rr:datatype xsd:decimal ] ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ind:mttrHours ;
+        rr:objectMap [ rml:reference "mttr_hours" ; rr:datatype xsd:decimal ] ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ind:locatedAtFacility ;
+        rr:objectMap [ rr:template "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#{site_code}" ] ;
+    ] .
+
+<#ScadaTelemetryMapping> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "ingestion/cross_product_er/sequence_scada_tags.csv" ;
+        rml:referenceFormulation ql:CSV ;
+    ] ;
+    rr:subjectMap [
+        rr:template "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#{sensor_id}" ;
+        rr:class sosa:Sensor , ind:SensorDevice ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "display_label" ; rr:language "en" ] ;
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ind:scadaTagId ;
+        rr:objectMap [ rml:reference "scada_tag_id" ; rr:datatype xsd:string ] ;
+    ] .

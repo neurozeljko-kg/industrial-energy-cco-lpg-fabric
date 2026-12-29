@@ -1,0 +1,7 @@
+industrial_duckdb:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: industrial_kg_dev.duckdb
+      threads: 4

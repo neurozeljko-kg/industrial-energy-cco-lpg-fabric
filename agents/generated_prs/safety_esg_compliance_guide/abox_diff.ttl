@@ -1,0 +1,24 @@
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:FLT_AG_ESG_01 a ind:FaultEvent,
+        ind:LineStoppageEvent ;
+    rdfs:label "LineStoppageEvent (FLT-AG-ESG-01)"@en ;
+    ind:affectsAsset ex:AST_CN_311 ;
+    ind:causalProbability 0.64 ;
+    ind:hasDataClassification ind:PublicClass ;
+    esg:hasCitation ex:CIT_FLT_AG_ESG_01 .
+
+ex:CIT_FLT_AG_ESG_01 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_ESG_2026 ;
+    esg:confidenceScore 0.88 ;
+    esg:evidenceTimestamp "2026-12-29T16:11:28+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ontology-author-agent-v1"^^xsd:string ;
+    esg:sourceSpan "Automated ESG safety gate pauses shift restart if energy-isolation interlock remains open."^^xsd:string .
+
+ex:DOC_ESG_2026 a esg:SourceDocument ;
+    rdfs:label "2026 Q4 GHG Protocol, Lockout-Tagout & ESG Compliance Guide"@en .
+

@@ -1,0 +1,8 @@
+// All industrial facility sites with country code and energy consumption (MWh)
+g.V().hasLabel('FacilitySite')
+  .order().by('siteCode', asc)
+  .project('siteCode', 'label', 'countryIso', 'energyMwh')
+    .by('siteCode')
+    .by('label')
+    .by('countryIso')
+    .by('energyMwh')

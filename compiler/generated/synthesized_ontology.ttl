@@ -1,0 +1,387 @@
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix iof: <https://spec.industrialontologies.org/ontology/core/Core/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix syn: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/synthesized#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/synthesized> a owl:Ontology ;
+    rdfs:label "Synthesized Multi-Spec Canonical Ontology"@en ;
+    owl:versionInfo "1.0.0" .
+
+syn:InventoryStock a owl:Class ;
+    rdfs:label "InventoryStock"@en ;
+    rdfs:comment "Synthesized from specs: openapi_3_1"@en .
+
+syn:SupplierProfile a owl:Class ;
+    rdfs:label "SupplierProfile"@en ;
+    rdfs:comment "Synthesized from specs: openapi_3_1"@en ;
+    rdfs:subClassOf esg:SupplierEntity .
+
+syn:TelemetryObservation a owl:Class ;
+    rdfs:label "TelemetryObservation"@en ;
+    rdfs:comment "Synthesized from specs: asyncapi_3_0"@en ;
+    rdfs:subClassOf sosa:Observation .
+
+syn:affectsAsset a owl:ObjectProperty ;
+    rdfs:label "affectsAsset"@en ;
+    rdfs:domain syn:CausalFaultEvent ;
+    rdfs:range syn:EquipmentAsset ;
+    rdfs:seeAlso "ind:affectsAsset" .
+
+syn:assetClass a owl:DatatypeProperty ;
+    rdfs:label "assetClass"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:assets a owl:ObjectProperty ;
+    rdfs:label "Assets"@en ;
+    rdfs:domain syn:FacilityPlant ;
+    rdfs:range syn:EquipmentAsset .
+
+syn:bomLineId a owl:DatatypeProperty ;
+    rdfs:label "bomLineId"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:bpmnStepId a owl:DatatypeProperty ;
+    rdfs:label "bpmnStepId"@en ;
+    rdfs:comment "Sources: odata_v4, openapi_3_1"@en ;
+    rdfs:range xsd:string .
+
+syn:cadModelId a owl:DatatypeProperty ;
+    rdfs:label "cadModelId"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:canonicalAssetId a owl:DatatypeProperty ;
+    rdfs:label "canonicalAssetId"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:causalProbability a owl:DatatypeProperty ;
+    rdfs:label "causalProbability"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:decimal .
+
+syn:componentId a owl:DatatypeProperty ;
+    rdfs:label "componentId"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:componentType a owl:DatatypeProperty ;
+    rdfs:label "componentType"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:containsProductionLine a owl:ObjectProperty ;
+    rdfs:label "containsProductionLine"@en ;
+    rdfs:domain syn:FacilitySite ;
+    rdfs:range syn:ProductionLine ;
+    rdfs:seeAlso "ind:hasPart" .
+
+syn:containsWorkCell a owl:ObjectProperty ;
+    rdfs:label "containsWorkCell"@en ;
+    rdfs:domain syn:ProductionLine ;
+    rdfs:range syn:WorkCell ;
+    rdfs:seeAlso "ind:hasPart" .
+
+syn:countryIso a owl:DatatypeProperty ;
+    rdfs:label "countryIso"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:criticalityScore a owl:DatatypeProperty ;
+    rdfs:label "criticalityScore"@en ;
+    rdfs:comment "Sources: odata_v4, openapi_3_1"@en ;
+    rdfs:range xsd:decimal .
+
+syn:dataClassification a owl:DatatypeProperty ;
+    rdfs:label "dataClassification"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:erpBomCode a owl:DatatypeProperty ;
+    rdfs:label "erpBomCode"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:faultId a owl:DatatypeProperty ;
+    rdfs:label "faultId"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:faultType a owl:DatatypeProperty ;
+    rdfs:label "faultType"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:freshnessTimestamp a owl:DatatypeProperty ;
+    rdfs:label "freshnessTimestamp"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:dateTime .
+
+syn:hasBomLine a owl:ObjectProperty ;
+    rdfs:label "HasBomLine"@en ;
+    rdfs:domain syn:EquipmentAsset ;
+    rdfs:range syn:BillOfMaterialLine .
+
+syn:hasComponentPart a owl:ObjectProperty ;
+    rdfs:label "hasComponentPart"@en ;
+    rdfs:domain syn:EquipmentAsset ;
+    rdfs:range syn:ComponentPart ;
+    rdfs:seeAlso "ind:hasPart" .
+
+syn:hasPart a owl:ObjectProperty ;
+    rdfs:label "HasPart"@en ;
+    rdfs:domain syn:EquipmentAsset ;
+    rdfs:range syn:ComponentPart .
+
+syn:installationYear a owl:DatatypeProperty ;
+    rdfs:label "installationYear"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:integer .
+
+syn:label a owl:DatatypeProperty ;
+    rdfs:label "label"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:leadTimeDays a owl:DatatypeProperty ;
+    rdfs:label "leadTimeDays"@en ;
+    rdfs:comment "Sources: openapi_3_1"@en ;
+    rdfs:range xsd:integer .
+
+syn:lei a owl:DatatypeProperty ;
+    rdfs:label "lei"@en ;
+    rdfs:comment "Sources: openapi_3_1"@en ;
+    rdfs:range xsd:string .
+
+syn:lifecyclePhase a owl:DatatypeProperty ;
+    rdfs:label "lifecyclePhase"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:locatedAtFacility a owl:ObjectProperty ;
+    rdfs:label "LocatedAtFacility"@en,
+        "locatedAtFacility"@en ;
+    rdfs:domain syn:EquipmentAsset ;
+    rdfs:range syn:FacilityPlant,
+        syn:FacilitySite ;
+    rdfs:seeAlso "ind:locatedAtFacility" .
+
+syn:monitoredBySensor a owl:ObjectProperty ;
+    rdfs:label "monitoredBySensor"@en ;
+    rdfs:domain syn:EquipmentAsset ;
+    rdfs:range syn:SensorDevice ;
+    rdfs:seeAlso "ind:hasSensor" .
+
+syn:mtbfHours a owl:DatatypeProperty ;
+    rdfs:label "mtbfHours"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:decimal .
+
+syn:mttrHours a owl:DatatypeProperty ;
+    rdfs:label "mttrHours"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:decimal .
+
+syn:numericValue a owl:DatatypeProperty ;
+    rdfs:label "numericValue"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:decimal .
+
+syn:obsId a owl:DatatypeProperty ;
+    rdfs:label "obsId"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:observableProperty a owl:DatatypeProperty ;
+    rdfs:label "observableProperty"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:occurredAt a owl:DatatypeProperty ;
+    rdfs:label "occurredAt"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:dateTime .
+
+syn:onHandQty a owl:DatatypeProperty ;
+    rdfs:label "onHandQty"@en ;
+    rdfs:comment "Sources: openapi_3_1"@en ;
+    rdfs:range xsd:integer .
+
+syn:priority a owl:DatatypeProperty ;
+    rdfs:label "priority"@en ;
+    rdfs:comment "Sources: odata_v4, openapi_3_1"@en ;
+    rdfs:range xsd:string .
+
+syn:quantity a owl:DatatypeProperty ;
+    rdfs:label "quantity"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:decimal .
+
+syn:referencesComponent a owl:ObjectProperty ;
+    rdfs:label "ReferencesComponent"@en ;
+    rdfs:domain syn:BillOfMaterialLine ;
+    rdfs:range syn:ComponentPart .
+
+syn:reorderPoint a owl:DatatypeProperty ;
+    rdfs:label "reorderPoint"@en ;
+    rdfs:comment "Sources: openapi_3_1"@en ;
+    rdfs:range xsd:integer .
+
+syn:resultTime a owl:DatatypeProperty ;
+    rdfs:label "resultTime"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:dateTime .
+
+syn:scadaTagId a owl:DatatypeProperty ;
+    rdfs:label "scadaTagId"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:scheduledFor a owl:DatatypeProperty ;
+    rdfs:label "scheduledFor"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:dateTime .
+
+syn:schemaVersion a owl:DatatypeProperty ;
+    rdfs:label "schemaVersion"@en ;
+    rdfs:comment "Sources: openapi_3_1"@en ;
+    rdfs:range xsd:string .
+
+syn:scope3IntensityKgPerUnit a owl:DatatypeProperty ;
+    rdfs:label "scope3IntensityKgPerUnit"@en ;
+    rdfs:comment "Sources: openapi_3_1"@en ;
+    rdfs:range xsd:decimal .
+
+syn:sensorId a owl:DatatypeProperty ;
+    rdfs:label "sensorId"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:severity a owl:DatatypeProperty ;
+    rdfs:label "severity"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:siteCode a owl:DatatypeProperty ;
+    rdfs:label "siteCode"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:situatedInGeoHazardZone a owl:ObjectProperty ;
+    rdfs:label "situatedInGeoHazardZone"@en ;
+    rdfs:domain syn:FacilitySite ;
+    rdfs:range syn:GeoHazardZone ;
+    rdfs:seeAlso "esg:inGeoHazardZone" .
+
+syn:skuCode a owl:DatatypeProperty ;
+    rdfs:label "skuCode"@en ;
+    rdfs:comment "Sources: openapi_3_1"@en ;
+    rdfs:range xsd:string .
+
+syn:sourceChannel a owl:DatatypeProperty ;
+    rdfs:label "sourceChannel"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "Sources: odata_v4, openapi_3_1"@en ;
+    rdfs:range xsd:string .
+
+syn:supplierId a owl:DatatypeProperty ;
+    rdfs:label "supplierId"@en ;
+    rdfs:comment "Sources: openapi_3_1"@en ;
+    rdfs:range xsd:string .
+
+syn:targetsAsset a owl:ObjectProperty ;
+    rdfs:label "TargetsAsset"@en ;
+    rdfs:domain syn:MaintenanceOrder ;
+    rdfs:range syn:EquipmentAsset .
+
+syn:triggersSafetyInspection a owl:ObjectProperty ;
+    rdfs:label "triggersSafetyInspection"@en ;
+    rdfs:domain syn:CausalFaultEvent ;
+    rdfs:range syn:SafetyInspectionProcess ;
+    rdfs:seeAlso "ind:triggeredByFault" .
+
+syn:unit a owl:DatatypeProperty ;
+    rdfs:label "unit"@en ;
+    rdfs:comment "Sources: asyncapi_3_0"@en ;
+    rdfs:range xsd:string .
+
+syn:unitOfMeasure a owl:DatatypeProperty ;
+    rdfs:label "unitOfMeasure"@en ;
+    rdfs:comment "Sources: odata_v4"@en ;
+    rdfs:range xsd:string .
+
+syn:workOrderId a owl:DatatypeProperty ;
+    rdfs:label "workOrderId"@en ;
+    rdfs:comment "Sources: odata_v4, openapi_3_1"@en ;
+    rdfs:range xsd:string .
+
+syn:GeoHazardZone a owl:Class ;
+    rdfs:label "GeoHazardZone"@en ;
+    rdfs:comment "Copernicus flood, heatwave, or seismic hazard zone intersecting plant sites."@en ;
+    rdfs:subClassOf esg:GeoHazardZone .
+
+syn:MaintenanceOrder a owl:Class ;
+    rdfs:label "MaintenanceOrder"@en ;
+    rdfs:comment "Synthesized from specs: odata_v4, openapi_3_1"@en ;
+    rdfs:subClassOf ind:MaintenanceWorkOrder .
+
+syn:SafetyInspectionProcess a owl:Class ;
+    rdfs:label "SafetyInspectionProcess"@en ;
+    rdfs:comment "BPMN safety and compliance inspection workflow synced with work orders."@en ;
+    rdfs:subClassOf ind:SafetyInspectionProcess .
+
+syn:SensorDevice a owl:Class ;
+    rdfs:label "SensorDevice"@en ;
+    rdfs:comment "SCADA or IIoT sensor observing vibration, temperature, or active power."@en ;
+    rdfs:subClassOf sosa:Sensor .
+
+syn:WorkCell a owl:Class ;
+    rdfs:label "WorkCell"@en ;
+    rdfs:comment "Robotics manipulation and inspection cell."@en ;
+    rdfs:subClassOf ind:WorkCell .
+
+syn:BillOfMaterialLine a owl:Class ;
+    rdfs:label "BillOfMaterialLine"@en ;
+    rdfs:comment "Synthesized from specs: odata_v4"@en ;
+    rdfs:subClassOf ind:BOMLineItem .
+
+syn:CausalFaultEvent a owl:Class ;
+    rdfs:label "CausalFaultEvent"@en ;
+    rdfs:comment "Detected equipment fault node participating in causal fault-tree propagation."@en ;
+    rdfs:subClassOf ind:FaultEvent .
+
+syn:FacilityPlant a owl:Class ;
+    rdfs:label "FacilityPlant"@en ;
+    rdfs:comment "Synthesized from specs: odata_v4"@en ;
+    rdfs:subClassOf ind:FacilitySite .
+
+syn:ProductionLine a owl:Class ;
+    rdfs:label "ProductionLine"@en ;
+    rdfs:comment "Automated assembly or fulfillment conveyor line inside a plant."@en ;
+    rdfs:subClassOf ind:ProductionLine .
+
+syn:ComponentPart a owl:Class ;
+    rdfs:label "ComponentPart"@en ;
+    rdfs:comment "Replaceable sub-assembly such as rolling bearing or gearbox drive."@en ;
+    rdfs:subClassOf iof:MaterialArtifact .
+
+syn:FacilitySite a owl:Class ;
+    rdfs:label "FacilitySite"@en ;
+    rdfs:comment "Multi-site industrial manufacturing or fulfillment plant (DE, CN, CZ)."@en ;
+    rdfs:subClassOf ind:FacilitySite .
+
+syn:EquipmentAsset a owl:Class ;
+    rdfs:label "EquipmentAsset"@en ;
+    rdfs:comment "Canonical physical equipment asset (pump, turbine, motor, conveyor, robot, PSU)."@en ;
+    rdfs:subClassOf ind:IndustrialEquipment .
+

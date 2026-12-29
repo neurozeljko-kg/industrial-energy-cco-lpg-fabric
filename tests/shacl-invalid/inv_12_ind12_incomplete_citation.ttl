@@ -1,0 +1,13 @@
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:DOC_12 a esg:SourceDocument ;
+    rdfs:label "Turbine T-900 Maintenance Log"@en .
+
+ex:BAD_CIT_12 a esg:ClaimCitation ;
+    esg:confidenceScore 1.25 ;
+    esg:sourceSpan "Thermal spike exceeded nominal ceiling." ;
+    esg:citesDocument ex:DOC_12 ;
+    esg:extractionModel "manual-extractor-v1" .

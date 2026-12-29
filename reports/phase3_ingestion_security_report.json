@@ -1,0 +1,107 @@
+{
+  "phase": 3,
+  "status": "PASS",
+  "build_summary": {
+    "status": "PASS",
+    "freshness_timestamp": "2026-12-29T16:17:45Z",
+    "rdf_triples": 485,
+    "rdfstar_statements": 4,
+    "lpg_nodes": 54,
+    "lpg_relationships": 60,
+    "er_resolved": 6,
+    "delta_version": 14,
+    "shacl_conforms": true
+  },
+  "vkg_obda_rml": {
+    "pgvector": true,
+    "obda": true,
+    "rml_triples": 65
+  },
+  "anonymizer_audit": {
+    "status": "PASS",
+    "source_nodes": 54,
+    "source_relationships": 60,
+    "partner_tier": {
+      "nodes": 27,
+      "relationships": 27,
+      "redacted_nodes": 27,
+      "redacted_relationships": 33,
+      "zero_leak_audit": {
+        "passed": true,
+        "leak_count": 0,
+        "leaks": []
+      }
+    },
+    "public_tier": {
+      "nodes": 6,
+      "relationships": 4,
+      "redacted_nodes": 48,
+      "redacted_relationships": 56,
+      "zero_leak_audit": {
+        "passed": true,
+        "leak_count": 0,
+        "leaks": []
+      }
+    }
+  },
+  "neo4j_loader": {
+    "mode": "live_neo4j",
+    "status": "PASS",
+    "database": "aura_redacted",
+    "uri_scheme": "neo4j+s",
+    "validation": {
+      "valid": true,
+      "schema_version": "1.1.0",
+      "freshness_sla_hours": 24,
+      "node_count": 54,
+      "relationship_count": 60,
+      "bad_labels": [],
+      "bad_rels": [],
+      "stale_assets": [],
+      "constraints_count": 6
+    },
+    "live_node_count": 54,
+    "live_relationship_count": 60,
+    "label_counts": {
+      "Asset": 6,
+      "Component": 7,
+      "CounterfactualIntervention": 2,
+      "EmissionRecord": 6,
+      "FacilitySite": 3,
+      "FaultEvent": 5,
+      "GeoHazardZone": 3,
+      "Observation": 6,
+      "ProductionLine": 3,
+      "Sensor": 6,
+      "Supplier": 4,
+      "WorkOrder": 3
+    },
+    "relationship_counts": {
+      "AFFECTS_ASSET": 5,
+      "BELONGS_TO_LINE": 6,
+      "DIRECTLY_CAUSES": 4,
+      "HAS_EMISSION": 6,
+      "HAS_PART": 7,
+      "IN_HAZARD_ZONE": 3,
+      "LOCATED_AT": 6,
+      "MITIGATED_BY": 2,
+      "MONITORED_BY": 6,
+      "PRODUCED_OBSERVATION": 6,
+      "SUPPLIED_BY": 7,
+      "TRIGGERED_WORK_ORDER": 2
+    }
+  },
+  "fuseki_loader": {
+    "mode": "offline_dry_run",
+    "status": "PASS",
+    "local_counts": {
+      "ontology/bfo_cco_iof_digital_twin.ttl": 444,
+      "ontology/ssn_sosa_esg_energy.ttl": 236,
+      "ontology/maintenance_esg_taxonomy.skos.ttl": 272,
+      "data/graphs/industrial_kg.ttl": 485,
+      "data/graphs/industrial_kg_rdfstar.ttls": 4
+    },
+    "note": "Set FUSEKI_URL (e.g. http://localhost:3030) for live Apache Jena Fuseki upload."
+  },
+  "errors": []
+}

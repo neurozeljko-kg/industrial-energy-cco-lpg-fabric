@@ -1,0 +1,75 @@
+{
+  "phase": 5,
+  "status": "PASS",
+  "networkx": {
+    "nodes": 54,
+    "edges": 60,
+    "louvain_communities": 7,
+    "louvain_modularity": 0.6637
+  },
+  "graphrag_benchmark": {
+    "corpus_questions": 3,
+    "required_facts_total": 12,
+    "vector_only_recall": 0.4167,
+    "hybrid_graphrag_recall": 1.0,
+    "qdrant_mode": "qdrant_in_memory",
+    "note": "Measured over curated synthetic multi-hop manuals + LPG graph."
+  },
+  "nl2query": {
+    "valid_intent": "site_emissions",
+    "injection_blocked": true
+  },
+  "queries": {
+    "sparql_15_row_counts": {
+      "q01_all_sites_and_energy.rq": 3,
+      "q02_critical_assets.rq": 3,
+      "q03_asset_component_supplier_lei.rq": 7,
+      "q04_sensors_and_qudt_readings.rq": 6,
+      "q05_ghg_totals_by_site.rq": 3,
+      "q06_ghg_totals_by_scope.rq": 3,
+      "q07_copernicus_geo_hazard_sites.rq": 3,
+      "q08_direct_causal_edges.rq": 4,
+      "q09_transitive_causal_ancestors_flt005.rq": 4,
+      "q10_counterfactual_interventions.rq": 2,
+      "q11_work_orders_and_fault_links.rq": 3,
+      "q12_high_confidence_citations.rq": 8,
+      "q13_classified_assets_and_components.rq": 5,
+      "q14_lca_gwp100_assessments.rq": 2,
+      "q15_asset_availability_ranking.rq": 6
+    },
+    "cypher_15_status": {
+      "mode": "live_neo4j",
+      "executed": 15,
+      "row_counts": {
+        "q01_all_sites_and_energy.cypher": 3,
+        "q02_critical_assets.cypher": 3,
+        "q03_asset_component_supplier_lei.cypher": 7,
+        "q04_sensors_and_qudt_readings.cypher": 6,
+        "q05_ghg_totals_by_site.cypher": 3,
+        "q06_ghg_totals_by_scope.cypher": 3,
+        "q07_copernicus_geo_hazard_sites.cypher": 3,
+        "q08_direct_causal_edges.cypher": 4,
+        "q09_transitive_causal_ancestors_flt005.cypher": 4,
+        "q10_counterfactual_interventions.cypher": 2,
+        "q11_work_orders_and_fault_links.cypher": 3,
+        "q12_high_confidence_emissions.cypher": 4,
+        "q13_classified_entities.cypher": 5,
+        "q14_supplier_fault_exposure.cypher": 3,
+        "q15_asset_availability_ranking.cypher": 6
+      }
+    },
+    "gremlin_10_read_only": true
+  },
+  "api_and_mcp": {
+    "ok": true,
+    "mcp_tools": [
+      "causal_diagnose",
+      "asset_summary",
+      "graphrag_search",
+      "nl2query",
+      "partner_export_summary"
+    ],
+    "classified_redacted": true
+  },
+  "errors": []
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "cad_model_id": "CAD-P401-REV3",
+    "model_name": "Hydraulic Feed Pump P-401 Assembly",
+    "site_hint": "Munich",
+    "asset_class": "PumpAsset",
+    "erp_ref": "BOM-P401-A",
+    "installation_year": 2022,
+    "mass_kg": 412.5,
+    "updated_at": "2026-12-20T11:00:00Z"
+  },
+  {
+    "cad_model_id": "CAD-M402-REV2",
+    "model_name": "Electric Drive Motor M402",
+    "site_hint": "Munich",
+    "asset_class": "ElectricMotor",
+    "erp_ref": "BOM-M402-A",
+    "installation_year": 2021,
+    "mass_kg": 295.0,
+    "updated_at": "2026-12-19T09:30:00Z"
+  },
+  {
+    "cad_model_id": "CAD-R310-REV4",
+    "model_name": "Conveyor Robotics Cell R-310",
+    "site_hint": "Suzhou",
+    "asset_class": "ConveyorSystem",
+    "erp_ref": "BOM-R310-B",
+    "installation_year": 2023,
+    "mass_kg": 1180.0,
+    "updated_at": "2026-12-22T14:10:00Z"
+  },
+  {
+    "cad_model_id": "CAD-PSU311-REV1",
+    "model_name": "DIN-Rail Power Supply PSU-311",
+    "site_hint": "Suzhou",
+    "asset_class": "PowerSupplyUnit",
+    "erp_ref": "BOM-PSU311-A",
+    "installation_year": 2024,
+    "mass_kg": 1.8,
+    "updated_at": "2026-12-21T08:00:00Z"
+  },
+  {
+    "cad_model_id": "CAD-T900-REV5",
+    "model_name": "Gas Energy Turbine T-900",
+    "site_hint": "Brno",
+    "asset_class": "TurbineAsset",
+    "erp_ref": "BOM-T900-C",
+    "installation_year": 2020,
+    "mass_kg": 4890.0,
+    "updated_at": "2026-12-18T16:45:00Z"
+  },
+  {
+    "cad_model_id": "CAD-DRV901-REV2",
+    "model_name": "Gearbox Drive Unit DRV-901",
+    "site_hint": "Brno",
+    "asset_class": "DriveUnit",
+    "erp_ref": "BOM-DRV901-A",
+    "installation_year": 2022,
+    "mass_kg": 340.0,
+    "updated_at": "2026-12-23T10:15:00Z"
+  }
+]

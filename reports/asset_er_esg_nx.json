@@ -1,0 +1,311 @@
+{
+  "status": "PASS",
+  "graph_stats": {
+    "nodes": 54,
+    "edges": 60,
+    "density": 0.021,
+    "weakly_connected_components": 2,
+    "pagerank_engine": "networkx-scipy"
+  },
+  "top_pagerank": [
+    {
+      "uid": "Supplier:SUP-DE-01",
+      "label": "Supplier",
+      "pk_val": "SUP-DE-01",
+      "score": 0.048519
+    },
+    {
+      "uid": "Supplier:SUP-CN-01",
+      "label": "Supplier",
+      "pk_val": "SUP-CN-01",
+      "score": 0.040441
+    },
+    {
+      "uid": "Asset:AST-CN-310",
+      "label": "Asset",
+      "pk_val": "AST-CN-310",
+      "score": 0.037942
+    },
+    {
+      "uid": "Observation:OBS-CN-310-01",
+      "label": "Observation",
+      "pk_val": "OBS-CN-310-01",
+      "score": 0.028423
+    },
+    {
+      "uid": "Supplier:SUP-DE-02",
+      "label": "Supplier",
+      "pk_val": "SUP-DE-02",
+      "score": 0.024483
+    },
+    {
+      "uid": "Observation:OBS-DE-401-01",
+      "label": "Observation",
+      "pk_val": "OBS-DE-401-01",
+      "score": 0.024483
+    },
+    {
+      "uid": "Supplier:SUP-CZ-01",
+      "label": "Supplier",
+      "pk_val": "SUP-CZ-01",
+      "score": 0.023678
+    },
+    {
+      "uid": "Observation:OBS-DE-402-01",
+      "label": "Observation",
+      "pk_val": "OBS-DE-402-01",
+      "score": 0.023678
+    }
+  ],
+  "top_betweenness": [
+    {
+      "uid": "Asset:AST-DE-401",
+      "label": "Asset",
+      "pk_val": "AST-DE-401",
+      "score": 0.593251
+    },
+    {
+      "uid": "FaultEvent:FLT-002",
+      "label": "FaultEvent",
+      "pk_val": "FLT-002",
+      "score": 0.500726
+    },
+    {
+      "uid": "FaultEvent:FLT-004",
+      "label": "FaultEvent",
+      "pk_val": "FLT-004",
+      "score": 0.44521
+    },
+    {
+      "uid": "Supplier:SUP-DE-01",
+      "label": "Supplier",
+      "pk_val": "SUP-DE-01",
+      "score": 0.394291
+    },
+    {
+      "uid": "Asset:AST-CN-310",
+      "label": "Asset",
+      "pk_val": "AST-CN-310",
+      "score": 0.393324
+    },
+    {
+      "uid": "Component:CMP-BRG-901",
+      "label": "Component",
+      "pk_val": "CMP-BRG-901",
+      "score": 0.367925
+    },
+    {
+      "uid": "Asset:AST-CZ-901",
+      "label": "Asset",
+      "pk_val": "AST-CZ-901",
+      "score": 0.364296
+    },
+    {
+      "uid": "Component:CMP-BRG-401",
+      "label": "Component",
+      "pk_val": "CMP-BRG-401",
+      "score": 0.338776
+    }
+  ],
+  "community_detection": {
+    "louvain_communities": 7,
+    "louvain_modularity": 0.6637,
+    "greedy_communities": 8,
+    "greedy_modularity": 0.6629,
+    "communities": [
+      {
+        "community_id": 1,
+        "size": 11,
+        "label_counts": {
+          "Asset": 1,
+          "Component": 2,
+          "EmissionRecord": 2,
+          "FacilitySite": 1,
+          "GeoHazardZone": 1,
+          "Observation": 1,
+          "ProductionLine": 1,
+          "Sensor": 1,
+          "Supplier": 1
+        },
+        "key_members": [
+          "AST-CN-311",
+          "SITE-CN-01",
+          "SUP-CN-01"
+        ]
+      },
+      {
+        "community_id": 2,
+        "size": 10,
+        "label_counts": {
+          "Asset": 1,
+          "Component": 1,
+          "EmissionRecord": 2,
+          "FacilitySite": 1,
+          "GeoHazardZone": 1,
+          "Observation": 1,
+          "ProductionLine": 1,
+          "Sensor": 1,
+          "Supplier": 1
+        },
+        "key_members": [
+          "AST-CZ-900",
+          "SITE-CZ-01",
+          "SUP-CZ-01"
+        ]
+      },
+      {
+        "community_id": 3,
+        "size": 9,
+        "label_counts": {
+          "Asset": 1,
+          "Component": 1,
+          "CounterfactualIntervention": 1,
+          "FaultEvent": 2,
+          "Observation": 1,
+          "Sensor": 1,
+          "Supplier": 1,
+          "WorkOrder": 1
+        },
+        "key_members": [
+          "AST-DE-401",
+          "FLT-001",
+          "FLT-002",
+          "SUP-DE-02"
+        ]
+      },
+      {
+        "community_id": 4,
+        "size": 8,
+        "label_counts": {
+          "Asset": 1,
+          "EmissionRecord": 2,
+          "FacilitySite": 1,
+          "GeoHazardZone": 1,
+          "Observation": 1,
+          "ProductionLine": 1,
+          "Sensor": 1
+        },
+        "key_members": [
+          "AST-DE-402",
+          "SITE-DE-01"
+        ]
+      },
+      {
+        "community_id": 5,
+        "size": 8,
+        "label_counts": {
+          "Asset": 1,
+          "CounterfactualIntervention": 1,
+          "FaultEvent": 3,
+          "Observation": 1,
+          "Sensor": 1,
+          "WorkOrder": 1
+        },
+        "key_members": [
+          "AST-CN-310",
+          "FLT-003",
+          "FLT-004",
+          "FLT-005"
+        ]
+      },
+      {
+        "community_id": 6,
+        "size": 7,
+        "label_counts": {
+          "Asset": 1,
+          "Component": 3,
+          "Observation": 1,
+          "Sensor": 1,
+          "Supplier": 1
+        },
+        "key_members": [
+          "AST-CZ-901",
+          "SUP-DE-01"
+        ]
+      },
+      {
+        "community_id": 7,
+        "size": 1,
+        "label_counts": {
+          "WorkOrder": 1
+        },
+        "key_members": []
+      }
+    ]
+  },
+  "blast_radius": {
+    "supplier_SUP_DE_01": {
+      "origin": "Supplier:SUP-DE-01",
+      "impacted_node_count": 17,
+      "impacted_by_label": {
+        "Asset": [
+          "AST-CN-310",
+          "AST-CZ-901",
+          "AST-DE-401",
+          "AST-DE-402"
+        ],
+        "Component": [
+          "CMP-BRG-401",
+          "CMP-BRG-402",
+          "CMP-BRG-901"
+        ],
+        "FacilitySite": [
+          "SITE-CN-01",
+          "SITE-CZ-01",
+          "SITE-DE-01"
+        ],
+        "FaultEvent": [
+          "FLT-001",
+          "FLT-002",
+          "FLT-003",
+          "FLT-004",
+          "FLT-005"
+        ],
+        "WorkOrder": [
+          "WO-1001",
+          "WO-1002"
+        ]
+      }
+    },
+    "fault_FLT_001": {
+      "origin": "FaultEvent:FLT-001",
+      "impacted_node_count": 10,
+      "impacted_by_label": {
+        "Asset": [
+          "AST-CN-310",
+          "AST-DE-401"
+        ],
+        "FacilitySite": [
+          "SITE-CN-01",
+          "SITE-DE-01"
+        ],
+        "FaultEvent": [
+          "FLT-002",
+          "FLT-003",
+          "FLT-004",
+          "FLT-005"
+        ],
+        "WorkOrder": [
+          "WO-1001",
+          "WO-1002"
+        ]
+      }
+    }
+  },
+  "asset_er_summary": {
+    "resolved_assets": 6,
+    "delta_version": 10,
+    "precision_proxy": 1.0,
+    "recall_proxy": 1.0
+  },
+  "esg_rollup": {
+    "total_co2e_tonnes": 3697.95,
+    "by_scope": {
+      "Scope1": 731.2,
+      "Scope2": 1232.85,
+      "Scope3": 1733.9
+    },
+    "total_energy_mwh": 6260.75,
+    "sites_with_geo_hazards": 3
+  }
+}

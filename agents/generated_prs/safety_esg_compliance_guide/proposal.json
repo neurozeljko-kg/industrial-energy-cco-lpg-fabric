@@ -1,0 +1,52 @@
+{
+  "manual_file": "safety_esg_compliance_guide.md",
+  "doc_id": "DOC-ESG-2026",
+  "doc_title": "2026 Q4 GHG Protocol, Lockout-Tagout & ESG Compliance Guide",
+  "asset_id": "AST-CN-311",
+  "site_code": "SITE-CN-01",
+  "data_classification": "PUBLIC",
+  "proposed_classes": [
+    {
+      "curie": "ind:LockoutTagoutAct",
+      "local_name": "LockoutTagoutAct",
+      "parent_curie": "ind:SafetyInspectionProcess",
+      "label_en": "Lockout-Tagout Safety Act",
+      "comment": "Formal energy-isolation procedure performed before servicing energized assets."
+    },
+    {
+      "curie": "esg:CarbonIntensityThreshold",
+      "local_name": "CarbonIntensityThreshold",
+      "parent_curie": "cco:DirectiveInformationContentEntity",
+      "label_en": "Carbon Intensity Threshold",
+      "comment": "Policy ceiling specifying maximum permitted tCO2e per MWh of energy used."
+    }
+  ],
+  "proposed_properties": [
+    {
+      "curie": "esg:maxCo2ePerMwh",
+      "local_name": "maxCo2ePerMwh",
+      "domain_curie": "esg:CarbonIntensityThreshold",
+      "range_xsd": "xsd:decimal",
+      "label_en": "Maximum allowed emissions intensity in tonnes CO2e per MWh."
+    }
+  ],
+  "extracted_faults": [
+    {
+      "fault_id": "FLT-AG-ESG-01",
+      "fault_type": "LineStoppageEvent",
+      "causal_probability": 0.64,
+      "severity": "MEDIUM",
+      "confidence_score": 0.88,
+      "source_span": "Automated ESG safety gate pauses shift restart if energy-isolation interlock remains open."
+    }
+  ],
+  "extracted_causal_edges": [],
+  "maintenance_rules": [
+    {
+      "rule_id": "ESG-INTENSITY-01",
+      "summary": "Escalate site energy review when carbon intensity exceeds 0.75 tCO2e/MWh.",
+      "threshold": "0.75",
+      "unit": "tCO2e/MWh"
+    }
+  ]
+}

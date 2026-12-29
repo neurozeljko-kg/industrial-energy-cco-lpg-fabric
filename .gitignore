@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.DS_Store
+*.log
+*.properties
+.env
+.env.*
+!.env.example
+Neo4j-*.txt
+node_modules/
+clients/ts-mcp-client/dist/
+tools/owlapi-validator/target/
+data/delta/_tmp/
+.terraform/
+*.tfstate
+*.tfstate.*
+# Generated Delta Lake / Parquet snapshots
+data/delta/

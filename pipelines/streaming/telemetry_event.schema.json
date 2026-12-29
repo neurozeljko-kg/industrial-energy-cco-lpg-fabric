@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/schemas/telemetry_event.schema.json",
+  "title": "Industrial Kafka Telemetry & Fault Envelope",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "topic",
+        "event_type",
+        "payload"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "pattern": "^plant\\..+"
+        },
+        "event_type": {
+          "const": "TelemetryObservation"
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "obsId",
+            "sensorId",
+            "canonicalAssetId",
+            "observableProperty",
+            "numericValue",
+            "unit",
+            "resultTime"
+          ],
+          "properties": {
+            "obsId": {
+              "type": "string"
+            },
+            "sensorId": {
+              "type": "string"
+            },
+            "canonicalAssetId": {
+              "type": "string",
+              "pattern": "^AST-[A-Z]{2}-[0-9]{3,5}$"
+            },
+            "observableProperty": {
+              "enum": [
+                "VibrationRMS",
+                "BearingTemperature",
+                "MotorCurrent",
+                "PowerConsumption",
+                "CO2eIntensity"
+              ]
+            },
+            "numericValue": {
+              "type": "number"
+            },
+            "unit": {
+              "enum": [
+                "mm/s",
+                "degC",
+                "A",
+                "kWh",
+                "kgCO2e",
+                "tCO2e"
+              ]
+            },
+            "resultTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "sourceChannel": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "topic",
+        "event_type",
+        "payload"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "pattern": "^plant\\..+"
+        },
+        "event_type": {
+          "const": "CausalFaultEvent"
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "faultId",
+            "faultType",
+            "label",
+            "canonicalAssetId",
+            "causalProbability",
+            "severity",
+            "occurredAt",
+            "dataClassification",
+            "sourceDoc",
+            "sourceSpan",
+            "confidenceScore"
+          ],
+          "properties": {
+            "faultId": {
+              "type": "string"
+            },
+            "faultType": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "canonicalAssetId": {
+              "type": "string",
+              "pattern": "^AST-[A-Z]{2}-[0-9]{3,5}$"
+            },
+            "causalProbability": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "severity": {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL"
+              ]
+            },
+            "occurredAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "dataClassification": {
+              "enum": [
+                "PUBLIC",
+                "INTERNAL",
+                "PARTNER",
+                "CLASSIFIED"
+              ]
+            },
+            "sourceDoc": {
+              "type": "string"
+            },
+            "sourceSpan": {
+              "type": "string",
+              "minLength": 5
+            },
+            "confidenceScore": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "directlyCauses": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

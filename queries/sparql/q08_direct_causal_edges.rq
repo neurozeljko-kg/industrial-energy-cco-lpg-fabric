@@ -1,0 +1,10 @@
+PREFIX ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?src ?srcLabel ?dst ?dstLabel
+WHERE {
+  ?src ind:directlyCauses ?dst ;
+       rdfs:label ?srcLabel .
+  ?dst rdfs:label ?dstLabel .
+}
+ORDER BY ?src ?dst

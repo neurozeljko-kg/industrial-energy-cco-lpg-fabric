@@ -1,0 +1,7 @@
+scada_tag_id,display_label,site_code,line_id,sensor_id,observable_property,latest_value,unit,sample_time
+SCADA-MUC-P401,Pump P401 Hydraulic Feed,SITE-DE-01,LINE-DE-A,SNS-VIB-401,VibrationRMS,7.84,mm/s,2026-12-29T08:00:00Z
+SCADA-MUC-M402,Drive Motor M-402 Main,SITE-DE-01,LINE-DE-A,SNS-CUR-402,MotorCurrent,42.6,A,2026-12-29T08:00:00Z
+SCADA-SZH-R310,Conveyor Robotics Cell R310,SITE-CN-01,LINE-CN-R1,SNS-TMP-310,BearingTemperature,84.3,degC,2026-12-29T08:00:00Z
+SCADA-SZH-PSU311,DIN Rail PSU 311,SITE-CN-01,LINE-CN-R1,SNS-PWR-311,PowerConsumption,14.2,kWh,2026-12-29T08:00:00Z
+SCADA-BRN-T900,Energy Turbine T900,SITE-CZ-01,LINE-CZ-E1,SNS-VIB-900,VibrationRMS,3.15,mm/s,2026-12-29T08:00:00Z
+SCADA-BRN-DRV901,Gearbox Drive DRV 901,SITE-CZ-01,LINE-CZ-E1,SNS-TMP-901,BearingTemperature,61.7,degC,2026-12-29T08:00:00Z

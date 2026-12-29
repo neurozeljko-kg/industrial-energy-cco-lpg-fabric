@@ -1,0 +1,13 @@
+PREFIX esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?entity ?confidence ?docLabel ?span
+WHERE {
+  ?entity esg:hasCitation ?cit .
+  ?cit esg:confidenceScore ?confidence ;
+       esg:citesDocument ?doc ;
+       esg:sourceSpan ?span .
+  ?doc rdfs:label ?docLabel .
+  FILTER (?confidence >= 0.90)
+}
+ORDER BY DESC(?confidence)

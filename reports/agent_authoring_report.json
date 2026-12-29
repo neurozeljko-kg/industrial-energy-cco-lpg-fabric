@@ -1,0 +1,288 @@
+{
+  "status": "PASS",
+  "manuals_processed": 4,
+  "proposals_approved": 4,
+  "negative_control_rejected": true,
+  "totals": {
+    "proposed_classes": 8,
+    "proposed_properties": 4,
+    "extracted_faults": 7,
+    "extracted_causal_edges": 3,
+    "tbox_triples": 88,
+    "abox_triples": 102
+  },
+  "evaluations": [
+    {
+      "manual_file": "conveyor_robotics_r310_manual.md",
+      "doc_id": "DOC-R310",
+      "asset_id": "AST-CN-310",
+      "pr_decision": "APPROVE_PR",
+      "stats": {
+        "proposed_classes": 2,
+        "proposed_properties": 1,
+        "extracted_faults": 2,
+        "extracted_causal_edges": 1,
+        "tbox_triples": 22,
+        "abox_triples": 29
+      },
+      "checks": {
+        "riot_tbox": {
+          "tool": "riot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "riot_abox": {
+          "tool": "riot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "robot_hermit": {
+          "tool": "robot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "owl2_dl_hygiene": {
+          "passed": true,
+          "issues": []
+        },
+        "disjointness_check": {
+          "passed": true,
+          "conflicts": []
+        },
+        "shacl_gate": {
+          "passed": true,
+          "report_excerpt": ""
+        },
+        "sparql_cqs": {
+          "passed": true,
+          "details": {
+            "CQ-AG-01_classes_anchored_with_en_label": true,
+            "CQ-AG-02_faults_cited_ge_070": true,
+            "CQ-AG-03_causal_edges_acyclic": true
+          }
+        }
+      }
+    },
+    {
+      "manual_file": "pump_p401_manual.md",
+      "doc_id": "DOC-P401",
+      "asset_id": "AST-DE-401",
+      "pr_decision": "APPROVE_PR",
+      "stats": {
+        "proposed_classes": 2,
+        "proposed_properties": 1,
+        "extracted_faults": 2,
+        "extracted_causal_edges": 1,
+        "tbox_triples": 22,
+        "abox_triples": 29
+      },
+      "checks": {
+        "riot_tbox": {
+          "tool": "riot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "riot_abox": {
+          "tool": "riot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "robot_hermit": {
+          "tool": "robot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "owl2_dl_hygiene": {
+          "passed": true,
+          "issues": []
+        },
+        "disjointness_check": {
+          "passed": true,
+          "conflicts": []
+        },
+        "shacl_gate": {
+          "passed": true,
+          "report_excerpt": ""
+        },
+        "sparql_cqs": {
+          "passed": true,
+          "details": {
+            "CQ-AG-01_classes_anchored_with_en_label": true,
+            "CQ-AG-02_faults_cited_ge_070": true,
+            "CQ-AG-03_causal_edges_acyclic": true
+          }
+        }
+      }
+    },
+    {
+      "manual_file": "safety_esg_compliance_guide.md",
+      "doc_id": "DOC-ESG-2026",
+      "asset_id": "AST-CN-311",
+      "pr_decision": "APPROVE_PR",
+      "stats": {
+        "proposed_classes": 2,
+        "proposed_properties": 1,
+        "extracted_faults": 1,
+        "extracted_causal_edges": 0,
+        "tbox_triples": 22,
+        "abox_triples": 15
+      },
+      "checks": {
+        "riot_tbox": {
+          "tool": "riot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "riot_abox": {
+          "tool": "riot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "robot_hermit": {
+          "tool": "robot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "owl2_dl_hygiene": {
+          "passed": true,
+          "issues": []
+        },
+        "disjointness_check": {
+          "passed": true,
+          "conflicts": []
+        },
+        "shacl_gate": {
+          "passed": true,
+          "report_excerpt": ""
+        },
+        "sparql_cqs": {
+          "passed": true,
+          "details": {
+            "CQ-AG-01_classes_anchored_with_en_label": true,
+            "CQ-AG-02_faults_cited_ge_070": true,
+            "CQ-AG-03_causal_edges_acyclic": true
+          }
+        }
+      }
+    },
+    {
+      "manual_file": "turbine_t900_manual.md",
+      "doc_id": "DOC-T900",
+      "asset_id": "AST-CZ-900",
+      "pr_decision": "APPROVE_PR",
+      "stats": {
+        "proposed_classes": 2,
+        "proposed_properties": 1,
+        "extracted_faults": 2,
+        "extracted_causal_edges": 1,
+        "tbox_triples": 22,
+        "abox_triples": 29
+      },
+      "checks": {
+        "riot_tbox": {
+          "tool": "riot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "riot_abox": {
+          "tool": "riot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "robot_hermit": {
+          "tool": "robot",
+          "available": false,
+          "passed": true,
+          "status": "skipped_cli_not_installed"
+        },
+        "owl2_dl_hygiene": {
+          "passed": true,
+          "issues": []
+        },
+        "disjointness_check": {
+          "passed": true,
+          "conflicts": []
+        },
+        "shacl_gate": {
+          "passed": true,
+          "report_excerpt": ""
+        },
+        "sparql_cqs": {
+          "passed": true,
+          "details": {
+            "CQ-AG-01_classes_anchored_with_en_label": true,
+            "CQ-AG-02_faults_cited_ge_070": true,
+            "CQ-AG-03_causal_edges_acyclic": true
+          }
+        }
+      }
+    }
+  ],
+  "negative_control": {
+    "manual_file": "corrupted_negative_manual.md",
+    "doc_id": "DOC-P401",
+    "asset_id": "AST-DE-401",
+    "pr_decision": "REJECT_PR",
+    "stats": {
+      "proposed_classes": 3,
+      "proposed_properties": 1,
+      "extracted_faults": 3,
+      "extracted_causal_edges": 2,
+      "tbox_triples": 28,
+      "abox_triples": 35
+    },
+    "checks": {
+      "riot_tbox": {
+        "tool": "riot",
+        "available": false,
+        "passed": true,
+        "status": "skipped_cli_not_installed"
+      },
+      "riot_abox": {
+        "tool": "riot",
+        "available": false,
+        "passed": true,
+        "status": "skipped_cli_not_installed"
+      },
+      "robot_hermit": {
+        "tool": "robot",
+        "available": false,
+        "passed": true,
+        "status": "skipped_cli_not_installed"
+      },
+      "owl2_dl_hygiene": {
+        "passed": true,
+        "issues": []
+      },
+      "disjointness_check": {
+        "passed": false,
+        "conflicts": [
+          "Unsatisfiable class https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#BadContinuantFault: inherits disjoint http://purl.obolibrary.org/obo/BFO_0000002 & http://purl.obolibrary.org/obo/BFO_0000003"
+        ]
+      },
+      "shacl_gate": {
+        "passed": false,
+        "report_excerpt": "Validation Report\nConforms: False\nResults (3):\nConstraint Violation in MaxInclusiveConstraintComponent (http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:datatype xsd:decimal ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:maxInclusive Literal(\"1.0\", datatype=xsd:decimal) ; sh:message Literal(\"[IND-11] FaultEvent causalProbability must b"
+      },
+      "sparql_cqs": {
+        "passed": false,
+        "details": {
+          "CQ-AG-01_classes_anchored_with_en_label": true,
+          "CQ-AG-02_faults_cited_ge_070": false,
+          "CQ-AG-03_causal_edges_acyclic": false
+        }
+      }
+    }
+  }
+}

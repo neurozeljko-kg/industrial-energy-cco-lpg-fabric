@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "specs_parsed": {
+    "odata_v4": {
+      "file": "sap_asset_odata_metadata.xml",
+      "entities": 5
+    },
+    "openapi_3_1": {
+      "file": "erp_inventory_openapi.yaml",
+      "endpoints": 4,
+      "entities": 4
+    },
+    "asyncapi_3_0": {
+      "file": "scada_telemetry_asyncapi.yaml",
+      "channels": 3,
+      "entities": 2
+    },
+    "archimate_xmi": {
+      "file": "plant_archimate_sysml.xml",
+      "entities": 9,
+      "relationships": 8
+    }
+  },
+  "canonical_ir": {
+    "entities": 15,
+    "properties": 59,
+    "relationships": 14,
+    "multi_source_merged_entities": [
+      "CausalFaultEvent",
+      "ComponentPart",
+      "EquipmentAsset",
+      "MaintenanceOrder"
+    ]
+  },
+  "generated_artifacts": {
+    "synthesized_ontology.ttl": {
+      "triples": 304
+    },
+    "synthesized_context.jsonld": {
+      "context_terms": 79
+    },
+    "synthesized_shapes.shacl.ttl": {
+      "node_shapes": 9
+    },
+    "neo4j_lpg_n10s_ddl.cypher": {
+      "ddl_statements": 10
+    },
+    "gremlin_schema_map.json": {
+      "vertices_plus_edges": 29
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "manual_file": "turbine_t900_manual.md",
+  "doc_id": "DOC-T900",
+  "doc_title": "Gas Energy Turbine T-900 Safety & Overhaul Guide v4.0",
+  "asset_id": "AST-CZ-900",
+  "site_code": "SITE-CZ-01",
+  "data_classification": "CLASSIFIED",
+  "proposed_classes": [
+    {
+      "curie": "ind:BladeFatigueCrackEvent",
+      "local_name": "BladeFatigueCrackEvent",
+      "parent_curie": "ind:FaultEvent",
+      "label_en": "Blade Fatigue Crack Event",
+      "comment": "Micro-crack initiation along high-cycle turbine airfoil root sections."
+    },
+    {
+      "curie": "ind:NonDestructiveInspectionAct",
+      "local_name": "NonDestructiveInspectionAct",
+      "parent_curie": "ind:SafetyInspectionProcess",
+      "label_en": "Non-Destructive Inspection Act",
+      "comment": "Ultrasonic or eddy-current compliance inspection executed without disassembly."
+    }
+  ],
+  "proposed_properties": [
+    {
+      "curie": "ind:bladeHarmonicRatio",
+      "local_name": "bladeHarmonicRatio",
+      "domain_curie": "ind:TurbineAsset",
+      "range_xsd": "xsd:decimal",
+      "label_en": "Measured third-harmonic amplitude relative to fundamental shaft frequency."
+    }
+  ],
+  "extracted_faults": [
+    {
+      "fault_id": "FLT-AG-T900-01",
+      "fault_type": "VibrationSpikeEvent",
+      "causal_probability": 0.68,
+      "severity": "HIGH",
+      "confidence_score": 0.92,
+      "source_span": "Elevated third-harmonic shaft vibration indicates asymmetric rotor blade stiffness."
+    },
+    {
+      "fault_id": "FLT-AG-T900-02",
+      "fault_type": "BladeFatigueCrackEvent",
+      "causal_probability": 0.71,
+      "severity": "CRITICAL",
+      "confidence_score": 0.95,
+      "source_span": "Cyclic resonance stresses initiate root micro-cracks requiring immediate NDT audit."
+    }
+  ],
+  "extracted_causal_edges": [
+    {
+      "source": "FLT-AG-T900-01",
+      "target": "FLT-AG-T900-02",
+      "weight": 0.79,
+      "mechanism": "Persistent resonant bending accelerates crack propagation along airfoil root fillet."
+    }
+  ],
+  "maintenance_rules": [
+    {
+      "rule_id": "TURB-NDT-01",
+      "summary": "Halt turbine ramp-up and initiate ultrasonic NDT if harmonic ratio exceeds 0.12.",
+      "threshold": "0.12",
+      "unit": "ratio"
+    }
+  ]
+}

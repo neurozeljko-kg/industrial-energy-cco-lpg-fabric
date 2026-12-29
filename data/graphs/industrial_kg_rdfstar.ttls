@@ -1,0 +1,11 @@
+@prefix ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Native RDF-star (Turtle-star) claim citations for Apache Jena Fuseki
+
+<< ex:FLT_001 ind:directlyCauses ex:FLT_002 >> esg:confidenceScore "0.86"^^xsd:decimal ; esg:sourceSpan "Cyclic radial load induces race fatigue and spalling." ; esg:citesDocument ex:DOC_P401 ; esg:extractionModel "causal-fault-engine-v1" ; esg:evidenceTimestamp "2026-12-29T16:17:45Z"^^xsd:dateTime .
+<< ex:FLT_002 ind:directlyCauses ex:FLT_004 >> esg:confidenceScore "0.78"^^xsd:decimal ; esg:sourceSpan "Increased upstream resistance raises downstream conveyor drive load." ; esg:citesDocument ex:DOC_P401 ; esg:extractionModel "causal-fault-engine-v1" ; esg:evidenceTimestamp "2026-12-29T16:17:45Z"^^xsd:dateTime .
+<< ex:FLT_003 ind:directlyCauses ex:FLT_004 >> esg:confidenceScore "0.62"^^xsd:decimal ; esg:sourceSpan "Thermal derating lowers drive current trip margin." ; esg:citesDocument ex:DOC_R310 ; esg:extractionModel "causal-fault-engine-v1" ; esg:evidenceTimestamp "2026-12-29T16:17:45Z"^^xsd:dateTime .
+<< ex:FLT_004 ind:directlyCauses ex:FLT_005 >> esg:confidenceScore "0.89"^^xsd:decimal ; esg:sourceSpan "Repeated overcurrent trips engage emergency line interlock." ; esg:citesDocument ex:DOC_R310 ; esg:extractionModel "causal-fault-engine-v1" ; esg:evidenceTimestamp "2026-12-29T16:17:45Z"^^xsd:dateTime .

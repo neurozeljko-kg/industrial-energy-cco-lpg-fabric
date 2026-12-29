@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: industrial_vkg
+    description: "Canonical relational / VKG tables mirroring ingestion/vkg_obda/postgres_schema.sql"
+    tables:
+      - name: facility_sites
+      - name: industrial_assets
+      - name: sensors
+      - name: telemetry_observations
+      - name: emissions_records
+      - name: fault_events

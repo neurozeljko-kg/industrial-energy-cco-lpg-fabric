@@ -1,0 +1,26 @@
+@prefix ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:DOC_MANUAL_P401 a esg:SourceDocument ;
+    rdfs:label "Pump P-401 Reliability Manual v3.2"@en .
+
+ex:CIT_001 a esg:ClaimCitation ;
+    esg:confidenceScore 0.94 ;
+    esg:sourceSpan "Sustained vibration above 7.1 mm/s RMS accelerates bearing race wear." ;
+    esg:citesDocument ex:DOC_MANUAL_P401 ;
+    esg:extractionModel "causal-rule-extractor-v1" ;
+    esg:evidenceTimestamp "2026-12-28T08:00:00Z"^^xsd:dateTime .
+
+ex:FLT_VIB_01 a ind:VibrationSpikeEvent , ind:FaultEvent ;
+    rdfs:label "Pump P-401 Vibration Spike"@en ;
+    ind:causalProbability 0.88 ;
+    esg:hasCitation ex:CIT_001 ;
+    ind:directlyCauses ex:FLT_BRG_02 .
+
+ex:FLT_BRG_02 a ind:BearingWearEvent , ind:FaultEvent ;
+    rdfs:label "Bearing Wear Degradation"@en ;
+    ind:causalProbability 0.79 ;
+    esg:hasCitation ex:CIT_001 .

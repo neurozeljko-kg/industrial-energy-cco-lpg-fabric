@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "dry_run_summary": {
+    "creates": 1,
+    "updates": 1,
+    "deprecations": 1,
+    "back_syncs": 4,
+    "noops": 2
+  },
+  "pass1_total_changes": 7,
+  "pass1_summary": {
+    "creates": 1,
+    "updates": 1,
+    "deprecations": 1,
+    "back_syncs": 4,
+    "noops": 2
+  },
+  "pass2_total_changes": 0,
+  "pass2_idempotent_clean": true,
+  "audit_chain_entries": 2
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "topic": "plant.SITE-DE-01.asset.AST-DE-401.vibration",
+    "event_type": "TelemetryObservation",
+    "payload": {
+      "obsId": "OBS-KAFKA-401-01",
+      "sensorId": "SNS-VIB-401",
+      "canonicalAssetId": "AST-DE-401",
+      "observableProperty": "VibrationRMS",
+      "numericValue": 8.12,
+      "unit": "mm/s",
+      "resultTime": "2026-12-29T10:05:00Z",
+      "sourceChannel": "kafka_replay"
+    }
+  },
+  {
+    "topic": "plant.SITE-CN-01.asset.AST-CN-310.temperature",
+    "event_type": "TelemetryObservation",
+    "payload": {
+      "obsId": "OBS-KAFKA-310-01",
+      "sensorId": "SNS-TMP-310",
+      "canonicalAssetId": "AST-CN-310",
+      "observableProperty": "BearingTemperature",
+      "numericValue": 86.4,
+      "unit": "degC",
+      "resultTime": "2026-12-29T10:06:00Z",
+      "sourceChannel": "kafka_replay"
+    }
+  },
+  {
+    "topic": "plant.SITE-CZ-01.asset.AST-CZ-900.vibration",
+    "event_type": "TelemetryObservation",
+    "payload": {
+      "obsId": "OBS-KAFKA-900-01",
+      "sensorId": "SNS-VIB-900",
+      "canonicalAssetId": "AST-CZ-900",
+      "observableProperty": "VibrationRMS",
+      "numericValue": 3.28,
+      "unit": "mm/s",
+      "resultTime": "2026-12-29T10:07:00Z",
+      "sourceChannel": "kafka_replay"
+    }
+  },
+  {
+    "topic": "plant.SITE-DE-01.fault.detected",
+    "event_type": "CausalFaultEvent",
+    "payload": {
+      "faultId": "FLT-KAFKA-01",
+      "faultType": "VibrationSpikeEvent",
+      "label": "Kafka-Detected Vibration Burst on P-401",
+      "canonicalAssetId": "AST-DE-401",
+      "causalProbability": 0.87,
+      "severity": "HIGH",
+      "occurredAt": "2026-12-29T10:05:10Z",
+      "dataClassification": "INTERNAL",
+      "sourceDoc": "DOC-P401",
+      "sourceSpan": "Streaming RMS reading 8.12 mm/s breached ISO 10816 alarm band.",
+      "confidenceScore": 0.93
+    }
+  },
+  {
+    "topic": "plant.SITE-DE-01.asset.AST-DE-402.vibration",
+    "event_type": "TelemetryObservation",
+    "payload": {
+      "obsId": "OBS-KAFKA-BAD-UNIT",
+      "sensorId": "SNS-VIB-402",
+      "canonicalAssetId": "AST-DE-402",
+      "observableProperty": "VibrationRMS",
+      "numericValue": 11.4,
+      "unit": "psi_unapproved",
+      "resultTime": "2026-12-29T10:08:00Z",
+      "sourceChannel": "kafka_replay"
+    }
+  },
+  {
+    "topic": "plant.SITE-CN-01.asset.AST-CN-311.temperature",
+    "event_type": "TelemetryObservation",
+    "payload": {
+      "obsId": "OBS-KAFKA-BAD-OBS",
+      "sensorId": "SNS-PWR-311",
+      "canonicalAssetId": "AST-CN-311",
+      "observableProperty": "PowerConsumption",
+      "numericValue": 15.0,
+      "unit": "kWh",
+      "sourceChannel": "kafka_replay"
+    }
+  },
+  {
+    "topic": "plant.SITE-CN-01.fault.detected",
+    "event_type": "CausalFaultEvent",
+    "payload": {
+      "faultId": "FLT-KAFKA-BAD-LOOP",
+      "faultType": "BearingWearEvent",
+      "label": "Invalid Self-Causing Stream Fault",
+      "canonicalAssetId": "AST-CN-310",
+      "causalProbability": 0.72,
+      "severity": "MEDIUM",
+      "occurredAt": "2026-12-29T10:09:00Z",
+      "dataClassification": "PARTNER",
+      "sourceDoc": "DOC-R310",
+      "sourceSpan": "Corrupted self-loop causal message from edge broker.",
+      "confidenceScore": 0.85,
+      "directlyCauses": "FLT-KAFKA-BAD-LOOP"
+    }
+  }
+]

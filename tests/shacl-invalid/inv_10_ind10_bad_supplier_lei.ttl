@@ -1,0 +1,7 @@
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:BAD_SUPPLIER_10 a esg:SupplierEntity ;
+    rdfs:label "Unverified Supplier GmbH"@en ;
+    esg:hasLEI "INVALID_LEI_123" .

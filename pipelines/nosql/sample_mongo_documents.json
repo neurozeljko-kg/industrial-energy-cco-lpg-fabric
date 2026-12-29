@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "mongo_insp_2026_001",
+    "collection": "field_inspections",
+    "canonical_asset_id": "AST-DE-401",
+    "asset_class": "PumpAsset",
+    "label": "Hydraulic Feed Pump P-401",
+    "site_code": "SITE-DE-01",
+    "criticality_score": 0.94,
+    "mtbf_hours": 1450.0,
+    "mttr_hours": 6.5,
+    "data_classification": "INTERNAL",
+    "freshness_timestamp": "2026-12-29T09:30:00Z",
+    "components": [
+      {
+        "component_id": "CMP-BRG-401",
+        "label": "Rolling-Element Bearing SKF-6205",
+        "supplier_id": "SUP-DE-01",
+        "supplier_name": "Bavaria Precision Bearings GmbH",
+        "supplier_lei": "529900T8BM49AURSDO55"
+      }
+    ],
+    "latest_observation": {
+      "obs_id": "OBS-MONGO-401-01",
+      "sensor_id": "SNS-VIB-401",
+      "observable_property": "VibrationRMS",
+      "numeric_value": 7.95,
+      "unit": "mm/s",
+      "result_time": "2026-12-29T09:28:00Z"
+    }
+  },
+  {
+    "_id": "mongo_insp_2026_002",
+    "collection": "field_inspections",
+    "canonical_asset_id": "AST-CN-310",
+    "asset_class": "ConveyorSystem",
+    "label": "Conveyor Robotics Cell R-310",
+    "site_code": "SITE-CN-01",
+    "criticality_score": 0.91,
+    "mtbf_hours": 1200.0,
+    "mttr_hours": 8.0,
+    "data_classification": "PARTNER",
+    "freshness_timestamp": "2026-12-29T09:45:00Z",
+    "components": [
+      {
+        "component_id": "CMP-ACT-310",
+        "label": "Servo Linear Actuator SA-310",
+        "supplier_id": "SUP-CN-01",
+        "supplier_name": "Yangtze Mechatronics Ltd",
+        "supplier_lei": "300300G1X9M4L2Q8K142"
+      }
+    ],
+    "latest_observation": {
+      "obs_id": "OBS-MONGO-310-01",
+      "sensor_id": "SNS-TMP-310",
+      "observable_property": "BearingTemperature",
+      "numeric_value": 83.9,
+      "unit": "degC",
+      "result_time": "2026-12-29T09:40:00Z"
+    }
+  }
+]

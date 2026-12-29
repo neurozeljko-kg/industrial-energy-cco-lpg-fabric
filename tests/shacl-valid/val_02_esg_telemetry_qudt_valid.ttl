@@ -1,0 +1,41 @@
+@prefix ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix iof:  <https://spec.industrialontologies.org/ontology/core/Core/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:SNS_VIB_401 a sosa:Sensor , ind:SensorDevice ;
+    rdfs:label "Pump P-401 Tri-Axial Vibration Sensor"@en .
+
+ex:BRG_401_V a iof:MaterialArtifact ;
+    rdfs:label "Bearing Sub-Assembly"@en .
+
+ex:AST_DE_401 a ind:IndustrialEquipment ;
+    ind:canonicalAssetId "AST-DE-401" ;
+    ind:criticalityScore 0.85 ;
+    ind:hasDataClassification ind:PublicClass ;
+    ind:freshnessTimestamp "2026-12-28T09:15:00Z"^^xsd:dateTime ;
+    ind:hasPart ex:BRG_401_V .
+
+ex:RES_OBS_001 a sosa:Result , qudt:QuantityValue ;
+    qudt:numericValue 7.42 ;
+    qudt:unit unit:MilliM-PER-SEC .
+
+ex:OBS_VIB_001 a sosa:Observation ;
+    sosa:madeBySensor ex:SNS_VIB_401 ;
+    sosa:observedProperty esg:VibrationRMS ;
+    sosa:hasFeatureOfInterest ex:AST_DE_401 ;
+    sosa:resultTime "2026-12-28T09:14:30Z"^^xsd:dateTime ;
+    sosa:hasResult ex:RES_OBS_001 .
+
+ex:EM_DE_S1_2026Q4 a esg:Scope1EmissionRecord , esg:EmissionRecord ;
+    esg:co2eTonnes 42.75 ;
+    esg:reportingPeriod "2026-Q4" .
+
+ex:SUP_PRECISION_DE a esg:SupplierEntity ;
+    rdfs:label "Bavaria Precision Bearings GmbH"@en ;
+    esg:hasLEI "529900T8BM49AURSDO55" .

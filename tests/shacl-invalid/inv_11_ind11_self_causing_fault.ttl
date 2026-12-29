@@ -1,0 +1,19 @@
+@prefix ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:DOC_11 a esg:SourceDocument ;
+    rdfs:label "Conveyor Drive Diagnostic Note"@en .
+
+ex:CIT_11 a esg:ClaimCitation ;
+    esg:confidenceScore 0.90 ;
+    esg:sourceSpan "Fault trace referencing cyclical bearing trigger." ;
+    esg:citesDocument ex:DOC_11 ;
+    esg:extractionModel "causal-rule-extractor-v1" .
+
+ex:BAD_FAULT_11 a ind:FaultEvent , ind:BearingWearEvent ;
+    ind:causalProbability 0.80 ;
+    esg:hasCitation ex:CIT_11 ;
+    ind:directlyCauses ex:BAD_FAULT_11 .

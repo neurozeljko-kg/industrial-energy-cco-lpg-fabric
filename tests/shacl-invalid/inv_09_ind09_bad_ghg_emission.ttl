@@ -1,0 +1,7 @@
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:BAD_EMISSION_09 a esg:Scope1EmissionRecord , esg:EmissionRecord ;
+    esg:co2eTonnes -15.50 ;
+    esg:reportingPeriod "2026-Q4" .

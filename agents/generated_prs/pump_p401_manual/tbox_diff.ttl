@@ -1,0 +1,35 @@
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:source a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+ind:CavitationEvent a owl:Class ;
+    rdfs:label "Pump Cavitation Event"@en ;
+    dcterms:source "DOC-P401" ;
+    rdfs:comment "Imploding vapor bubbles causing impeller pitting and pressure shockwaves."@en ;
+    rdfs:subClassOf ind:FaultEvent .
+
+ind:CavitationRiskIndex a owl:Class ;
+    rdfs:label "Cavitation Risk Index"@en ;
+    dcterms:source "DOC-P401" ;
+    rdfs:comment "Normalized dimensionless margin indicator for suction-side cavitation risk."@en ;
+    rdfs:subClassOf cco:MeasurementInformationContentEntity .
+
+ind:cavitationMarginBar a owl:DatatypeProperty ;
+    rdfs:label "Suction pressure margin above vapor pressure expressed in bar."@en ;
+    dcterms:source "DOC-P401" ;
+    rdfs:domain ind:PumpAsset ;
+    rdfs:range xsd:decimal .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/proposals/pump-p401-manual/tbox> a owl:Ontology ;
+    rdfs:label "Proposed TBox Extension from pump_p401_manual.md"@en ;
+    dcterms:source "DOC-P401" ;
+    owl:imports <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin>,
+        <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy> .
+

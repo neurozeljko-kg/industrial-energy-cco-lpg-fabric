@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
+  <uri id="ind-dt" name="https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin" uri="bfo_cco_iof_digital_twin.ttl"/>
+  <uri id="ind-esg" name="https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy" uri="ssn_sosa_esg_energy.ttl"/>
+  <uri id="ind-skos" name="https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/maintenance_esg_taxonomy" uri="maintenance_esg_taxonomy.skos.ttl"/>
+</catalog>

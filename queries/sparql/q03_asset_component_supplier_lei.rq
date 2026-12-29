@@ -1,0 +1,16 @@
+PREFIX ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?assetId ?componentLabel ?supplierLabel ?lei
+WHERE {
+  ?a a ind:IndustrialEquipment ;
+     ind:canonicalAssetId ?assetId ;
+     ind:hasPart ?c .
+  ?c rdfs:label ?componentLabel ;
+     ind:suppliedBy ?sup .
+  ?sup a esg:SupplierEntity ;
+       rdfs:label ?supplierLabel ;
+       esg:hasLEI ?lei .
+}
+ORDER BY ?assetId ?componentLabel

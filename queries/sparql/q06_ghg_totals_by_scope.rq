@@ -1,0 +1,10 @@
+PREFIX esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#>
+
+SELECT ?scopeClass (SUM(?co2e) AS ?scopeTotalTonnes)
+WHERE {
+  ?em a ?scopeClass ;
+      esg:co2eTonnes ?co2e .
+  FILTER (?scopeClass IN (esg:Scope1EmissionRecord, esg:Scope2EmissionRecord, esg:Scope3EmissionRecord))
+}
+GROUP BY ?scopeClass
+ORDER BY ?scopeClass

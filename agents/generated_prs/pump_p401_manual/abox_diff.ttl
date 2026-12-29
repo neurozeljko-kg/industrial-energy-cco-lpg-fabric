@@ -1,0 +1,40 @@
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:FLT_AG_P401_01 a ind:CavitationEvent,
+        ind:FaultEvent ;
+    rdfs:label "CavitationEvent (FLT-AG-P401-01)"@en ;
+    ind:affectsAsset ex:AST_DE_401 ;
+    ind:causalProbability 0.82 ;
+    ind:directlyCauses ex:FLT_AG_P401_02 ;
+    ind:hasDataClassification ind:InternalClass ;
+    esg:hasCitation ex:CIT_FLT_AG_P401_01 .
+
+ex:CIT_FLT_AG_P401_01 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_P401 ;
+    esg:confidenceScore 0.94 ;
+    esg:evidenceTimestamp "2026-12-29T16:11:28+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ontology-author-agent-v1"^^xsd:string ;
+    esg:sourceSpan "Suction pressure drop below 1.2 bar triggers hydraulic cavitation near impeller inlet."^^xsd:string .
+
+ex:CIT_FLT_AG_P401_02 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_P401 ;
+    esg:confidenceScore 0.91 ;
+    esg:evidenceTimestamp "2026-12-29T16:11:28+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ontology-author-agent-v1"^^xsd:string ;
+    esg:sourceSpan "Sustained cavitation shockwaves accelerate radial fatigue on SKF-6205 bearing race."^^xsd:string .
+
+ex:FLT_AG_P401_02 a ind:BearingWearEvent,
+        ind:FaultEvent ;
+    rdfs:label "BearingWearEvent (FLT-AG-P401-02)"@en ;
+    ind:affectsAsset ex:AST_DE_401 ;
+    ind:causalProbability 0.86 ;
+    ind:hasDataClassification ind:InternalClass ;
+    esg:hasCitation ex:CIT_FLT_AG_P401_02 .
+
+ex:DOC_P401 a esg:SourceDocument ;
+    rdfs:label "Hydraulic Feed Pump P-401 Reliability Manual v3.2"@en .
+

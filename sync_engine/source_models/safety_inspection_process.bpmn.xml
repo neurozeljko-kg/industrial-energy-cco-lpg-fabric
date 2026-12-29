@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:ind="https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#"
+                  id="Defs_SafetyInspection"
+                  targetNamespace="https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/bpmn">
+  <bpmn:process id="SafetyInspectionProcess" name="Multi-Site Safety &amp; Reliability Inspection Process" isExecutable="true">
+    <bpmn:startEvent id="Start_Inspection" name="Fault or Schedule Trigger"/>
+
+    <bpmn:userTask id="TASK-INSPECT-P401" name="Replace SKF-6205 bearing on Pump P-401">
+      <bpmn:documentation>Execute preventive bearing replacement and vibration re-baselining on Pump P-401.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <ind:syncMeta workOrderId="WO-1001" assetId="AST-DE-401" priority="HIGH" assigneeRole="MechanicalEngineer"/>
+      </bpmn:extensionElements>
+    </bpmn:userTask>
+
+    <bpmn:userTask id="TASK-THERMAL-R310" name="Inspect thermal drift on Conveyor Cell R-310">
+      <bpmn:documentation>Inspect lubrication flush and cooling shroud on robotics cell R-310.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <ind:syncMeta workOrderId="WO-1002" assetId="AST-CN-310" priority="CRITICAL" assigneeRole="RoboticsEngineer"/>
+      </bpmn:extensionElements>
+    </bpmn:userTask>
+
+    <bpmn:userTask id="TASK-AUDIT-T900" name="Scheduled Turbine T-900 Blade Compliance Check">
+      <bpmn:documentation>Verify dual-use turbine blade compliance log and NDT ultrasound record.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <ind:syncMeta workOrderId="WO-1003" assetId="AST-CZ-900" priority="HIGH" assigneeRole="SafetyAuditor"/>
+      </bpmn:extensionElements>
+    </bpmn:userTask>
+
+    <bpmn:serviceTask id="TASK-VERIFY-PSU311" name="Verify PSU-311 24V rail harmonic limits">
+      <bpmn:documentation>Run automated DIN-rail PSU power quality verification after shift change.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <ind:syncMeta workOrderId="WO-1004" assetId="AST-CN-311" priority="MEDIUM" assigneeRole="ElectricalEngineer"/>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_Inspection" name="Inspection Closed"/>
+  </bpmn:process>
+</bpmn:definitions>

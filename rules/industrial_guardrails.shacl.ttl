@@ -1,0 +1,257 @@
+@prefix ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix iof:  <https://spec.industrialontologies.org/ontology/core/Core/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ==============================================================================
+# [IND-01] Canonical Asset ID format (AST-XX-NNN..NNNNN)
+# ==============================================================================
+ind:AssetIdShape a sh:NodeShape ;
+    sh:targetClass ind:IndustrialEquipment , ind:PumpAsset , ind:TurbineAsset , ind:ElectricMotor , ind:RoboticActuator , ind:PowerSupplyUnit ;
+    rdfs:label "Asset Canonical ID Shape [IND-01]"@en ;
+    sh:property [
+        sh:path ind:canonicalAssetId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^AST-[A-Z]{2}-[0-9]{3,5}$" ;
+        sh:message "[IND-01] IndustrialEquipment must have exactly one canonicalAssetId matching ^AST-[A-Z]{2}-[0-9]{3,5}$." ;
+    ] .
+
+# ==============================================================================
+# [IND-02] Asset criticality score bounds [0.0, 1.0]
+# ==============================================================================
+ind:AssetCriticalityShape a sh:NodeShape ;
+    sh:targetClass ind:IndustrialEquipment , ind:PumpAsset , ind:TurbineAsset , ind:ElectricMotor , ind:RoboticActuator , ind:PowerSupplyUnit ;
+    rdfs:label "Asset Criticality Interval Shape [IND-02]"@en ;
+    sh:property [
+        sh:path ind:criticalityScore ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "[IND-02] IndustrialEquipment must have criticalityScore (xsd:decimal) in range [0.0, 1.0]." ;
+    ] .
+
+# ==============================================================================
+# [IND-03] Reliability interval consistency (mtbfHours > mttrHours)
+# ==============================================================================
+ind:AssetReliabilityIntervalShape a sh:NodeShape ;
+    sh:targetClass ind:IndustrialEquipment , ind:PumpAsset , ind:TurbineAsset , ind:ElectricMotor , ind:RoboticActuator , ind:PowerSupplyUnit ;
+    rdfs:label "Asset Reliability Interval Shape [IND-03]"@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[IND-03] Asset mtbfHours must be strictly greater than mttrHours when both are specified." ;
+        sh:select """
+            SELECT $this ?mtbf ?mttr
+            WHERE {
+              $this <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#mtbfHours> ?mtbf .
+              $this <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#mttrHours> ?mttr .
+              FILTER (?mtbf <= ?mttr)
+            }
+        """ ;
+    ] .
+
+# ==============================================================================
+# [IND-04] Mandatory security data classification
+# ==============================================================================
+ind:AssetClassificationShape a sh:NodeShape ;
+    sh:targetClass ind:IndustrialEquipment , ind:PumpAsset , ind:TurbineAsset , ind:ElectricMotor , ind:RoboticActuator , ind:PowerSupplyUnit ;
+    rdfs:label "Asset Security Classification Shape [IND-04]"@en ;
+    sh:property [
+        sh:path ind:hasDataClassification ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( ind:PublicClass ind:InternalClass ind:PartnerClass ind:ClassifiedClass ) ;
+        sh:message "[IND-04] IndustrialEquipment must declare exactly one allowed data classification (PUBLIC/INTERNAL/PARTNER/CLASSIFIED)." ;
+    ] .
+
+# ==============================================================================
+# [IND-05] Mandatory data freshness timestamp
+# ==============================================================================
+ind:AssetFreshnessShape a sh:NodeShape ;
+    sh:targetClass ind:IndustrialEquipment , ind:PumpAsset , ind:TurbineAsset , ind:ElectricMotor , ind:RoboticActuator , ind:PowerSupplyUnit ;
+    rdfs:label "Asset Data Freshness Shape [IND-05]"@en ;
+    sh:property [
+        sh:path ind:freshnessTimestamp ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "[IND-05] IndustrialEquipment must include a valid xsd:dateTime freshnessTimestamp." ;
+    ] .
+
+# ==============================================================================
+# [IND-06] Mandatory component hierarchy link (hasPart)
+# ==============================================================================
+ind:AssetComponentShape a sh:NodeShape ;
+    sh:targetClass ind:IndustrialEquipment , ind:PumpAsset , ind:TurbineAsset , ind:ElectricMotor , ind:RoboticActuator , ind:PowerSupplyUnit ;
+    rdfs:label "Asset Component Link Shape [IND-06]"@en ;
+    sh:property [
+        sh:path ind:hasPart ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "[IND-06] IndustrialEquipment must reference at least one component IRI via ind:hasPart." ;
+    ] .
+
+# ==============================================================================
+# [IND-07] QUDT QuantityValue numeric value + controlled unit
+# ==============================================================================
+ind:QudtQuantityShape a sh:NodeShape ;
+    sh:targetClass qudt:QuantityValue ;
+    rdfs:label "QUDT Quantity Value Shape [IND-07]"@en ;
+    sh:property [
+        sh:path qudt:numericValue ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:message "[IND-07] QUDT QuantityValue must carry a numericValue (xsd:decimal)." ;
+    ] ;
+    sh:property [
+        sh:path qudt:unit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( unit:MilliM-PER-SEC unit:DEG_C unit:A unit:KiloW-HR unit:KiloGM-CO2E unit:TONNE-CO2E ) ;
+        sh:message "[IND-07] QUDT QuantityValue must specify an approved QUDT unit individual." ;
+    ] .
+
+# ==============================================================================
+# [IND-08] W3C SOSA Observation completeness
+# ==============================================================================
+ind:SosaObservationShape a sh:NodeShape ;
+    sh:targetClass sosa:Observation ;
+    rdfs:label "SOSA Observation Shape [IND-08]"@en ;
+    sh:property [
+        sh:path sosa:madeBySensor ;
+        sh:minCount 1 ;
+        sh:message "[IND-08] sosa:Observation must reference its sensor via sosa:madeBySensor." ;
+    ] ;
+    sh:property [
+        sh:path sosa:observedProperty ;
+        sh:minCount 1 ;
+        sh:message "[IND-08] sosa:Observation must specify sosa:observedProperty." ;
+    ] ;
+    sh:property [
+        sh:path sosa:hasFeatureOfInterest ;
+        sh:minCount 1 ;
+        sh:message "[IND-08] sosa:Observation must specify sosa:hasFeatureOfInterest." ;
+    ] ;
+    sh:property [
+        sh:path sosa:resultTime ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "[IND-08] sosa:Observation must carry an xsd:dateTime sosa:resultTime." ;
+    ] ;
+    sh:property [
+        sh:path sosa:hasResult ;
+        sh:minCount 1 ;
+        sh:message "[IND-08] sosa:Observation must reference a result via sosa:hasResult." ;
+    ] .
+
+# ==============================================================================
+# [IND-09] GHG Protocol EmissionRecord non-negative value & reporting quarter
+# ==============================================================================
+ind:GhgEmissionShape a sh:NodeShape ;
+    sh:targetClass esg:EmissionRecord , esg:Scope1EmissionRecord , esg:Scope2EmissionRecord , esg:Scope3EmissionRecord ;
+    rdfs:label "GHG Emission Record Shape [IND-09]"@en ;
+    sh:property [
+        sh:path esg:co2eTonnes ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:message "[IND-09] GHG EmissionRecord co2eTonnes must be a non-negative xsd:decimal." ;
+    ] ;
+    sh:property [
+        sh:path esg:reportingPeriod ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9]{4}-Q[1-4]$" ;
+        sh:message "[IND-09] GHG EmissionRecord reportingPeriod must match YYYY-Q[1-4]." ;
+    ] .
+
+# ==============================================================================
+# [IND-10] GLEIF Supplier 20-character LEI format
+# ==============================================================================
+ind:SupplierLeiShape a sh:NodeShape ;
+    sh:targetClass esg:SupplierEntity ;
+    rdfs:label "GLEIF Supplier LEI Shape [IND-10]"@en ;
+    sh:property [
+        sh:path esg:hasLEI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z0-9]{18}[0-9]{2}$" ;
+        sh:message "[IND-10] SupplierEntity must have a valid 20-character GLEIF LEI (^[A-Z0-9]{18}[0-9]{2}$)." ;
+    ] .
+
+# ==============================================================================
+# [IND-11] Causal FaultEvent probability, citation link & no self-causation
+# ==============================================================================
+ind:CausalFaultEventShape a sh:NodeShape ;
+    sh:targetClass ind:FaultEvent , ind:VibrationSpikeEvent , ind:ThermalAnomalyEvent , ind:BearingWearEvent , ind:ConveyorDriveFaultEvent , ind:LineStoppageEvent ;
+    rdfs:label "Causal Fault Event Shape [IND-11]"@en ;
+    sh:property [
+        sh:path ind:causalProbability ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "[IND-11] FaultEvent causalProbability must be an xsd:decimal in [0.0, 1.0]." ;
+    ] ;
+    sh:property [
+        sh:path esg:hasCitation ;
+        sh:minCount 1 ;
+        sh:message "[IND-11] FaultEvent must link to at least one esg:ClaimCitation." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[IND-11] FaultEvent cannot directly cause itself (irreflexive causal graph violation)." ;
+        sh:select """
+            SELECT $this
+            WHERE {
+              $this <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#directlyCauses> $this .
+            }
+        """ ;
+    ] .
+
+# ==============================================================================
+# [IND-12] ClaimCitation provenance completeness (RDF-star mirror contract)
+# ==============================================================================
+ind:ClaimCitationShape a sh:NodeShape ;
+    sh:targetClass esg:ClaimCitation ;
+    rdfs:label "Claim Citation Provenance Shape [IND-12]"@en ;
+    sh:property [
+        sh:path esg:confidenceScore ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "[IND-12] ClaimCitation confidenceScore must be an xsd:decimal in [0.0, 1.0]." ;
+    ] ;
+    sh:property [
+        sh:path esg:sourceSpan ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 5 ;
+        sh:message "[IND-12] ClaimCitation must include a verbatim sourceSpan (min 5 chars)." ;
+    ] ;
+    sh:property [
+        sh:path esg:citesDocument ;
+        sh:minCount 1 ;
+        sh:message "[IND-12] ClaimCitation must reference a source document via esg:citesDocument." ;
+    ] ;
+    sh:property [
+        sh:path esg:extractionModel ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "[IND-12] ClaimCitation must identify its extractionModel or rule ID." ;
+    ] .

@@ -1,0 +1,92 @@
+{
+  "phase": 4,
+  "status": "PASS",
+  "causal_mlops": {
+    "target_fault": "FLT-005",
+    "causal_chains": 2,
+    "baseline_prob": 0.700206,
+    "do_flt002_prob": 0.402814,
+    "do_flt002_rel_reduction_pct": 42.47,
+    "do_flt002_flt003_prob": 0.0
+  },
+  "sync_audit": {
+    "status": "PASS",
+    "dry_run_summary": {
+      "creates": 1,
+      "updates": 1,
+      "deprecations": 1,
+      "back_syncs": 4,
+      "noops": 2
+    },
+    "pass1_total_changes": 7,
+    "pass1_summary": {
+      "creates": 1,
+      "updates": 1,
+      "deprecations": 1,
+      "back_syncs": 4,
+      "noops": 2
+    },
+    "pass2_total_changes": 0,
+    "pass2_idempotent_clean": true,
+    "audit_chain_entries": 2
+  },
+  "kafka": {
+    "mode": "ci_replay",
+    "accepted": 4,
+    "quarantined": 3,
+    "quarantined_events": [
+      {
+        "event_id": "OBS-KAFKA-BAD-UNIT",
+        "event_type": "TelemetryObservation",
+        "topic": "plant.SITE-DE-01.asset.AST-DE-402.vibration",
+        "rule_codes": [
+          "IND-07"
+        ],
+        "reason_excerpt": "Validation Report"
+      },
+      {
+        "event_id": "OBS-KAFKA-BAD-OBS",
+        "event_type": "TelemetryObservation",
+        "topic": "plant.SITE-CN-01.asset.AST-CN-311.temperature",
+        "rule_codes": [
+          "IND-08"
+        ],
+        "reason_excerpt": "Validation Report"
+      },
+      {
+        "event_id": "FLT-KAFKA-BAD-LOOP",
+        "event_type": "CausalFaultEvent",
+        "topic": "plant.SITE-CN-01.fault.detected",
+        "rule_codes": [
+          "IND-11"
+        ],
+        "reason_excerpt": "Validation Report"
+      }
+    ]
+  },
+  "mongo": {
+    "mode": "offline_json_fixture",
+    "documents_mapped": 2,
+    "rdf_triples": 54,
+    "shacl_conforms": true
+  },
+  "airflow": {
+    "dag_id": "industrial_energy_cco_lpg_fabric_daily",
+    "tasks": 10,
+    "runtime": "shim-verification"
+  },
+  "agent_authoring": {
+    "manuals_processed": 4,
+    "proposals_approved": 4,
+    "negative_control_rejected": true,
+    "totals": {
+      "proposed_classes": 8,
+      "proposed_properties": 4,
+      "extracted_faults": 7,
+      "extracted_causal_edges": 3,
+      "tbox_triples": 88,
+      "abox_triples": 102
+    }
+  },
+  "errors": []
+}

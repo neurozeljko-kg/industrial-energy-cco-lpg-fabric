@@ -1,0 +1,10 @@
+@prefix esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ex:BAD_OBS_08 a sosa:Observation ;
+    sosa:madeBySensor ex:SNS_REF_08 ;
+    sosa:observedProperty esg:VibrationRMS ;
+    sosa:hasFeatureOfInterest ex:AST_REF_08 ;
+    sosa:resultTime "2026-12-28T10:15:00Z"^^xsd:dateTime .

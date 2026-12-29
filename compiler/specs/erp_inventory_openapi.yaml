@@ -1,0 +1,160 @@
+openapi: 3.1.0
+info:
+  title: Industrial ERP Inventory & ESG Supplier API
+  version: 1.1.0
+  description: ERP/SAP-aligned REST contract for canonical asset metadata, inventory stock, GLEIF suppliers, and maintenance work orders.
+servers:
+  - url: https://api.industrial-fabric.example.org/v1
+paths:
+  /assets/{assetId}:
+    get:
+      operationId: getEquipmentAsset
+      summary: Retrieve canonical asset twin summary
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Equipment asset record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EquipmentAsset"
+  /assets/{assetId}/inventory:
+    get:
+      operationId: getAssetSpareStock
+      summary: Retrieve spare-part stock for an asset
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Spare-part inventory state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryStock"
+  /suppliers/{supplierId}:
+    get:
+      operationId: getSupplierProfile
+      summary: Retrieve GLEIF-identified supplier profile
+      parameters:
+        - name: supplierId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Supplier ESG profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupplierProfile"
+  /work-orders:
+    post:
+      operationId: createMaintenanceOrder
+      summary: Create or update maintenance work order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MaintenanceOrder"
+      responses:
+        "201":
+          description: Created work order
+components:
+  schemas:
+    EquipmentAsset:
+      type: object
+      required:
+        - canonicalAssetId
+        - erpBomCode
+        - dataClassification
+        - criticalityScore
+      properties:
+        canonicalAssetId:
+          type: string
+          pattern: "^AST-[A-Z]{2}-[0-9]{3,5}$"
+        erpBomCode:
+          type: string
+        criticalityScore:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+        dataClassification:
+          type: string
+          enum: [PUBLIC, INTERNAL, PARTNER, CLASSIFIED]
+        schemaVersion:
+          type: string
+    InventoryStock:
+      type: object
+      required:
+        - skuCode
+        - onHandQty
+        - reorderPoint
+        - siteCode
+      properties:
+        skuCode:
+          type: string
+        siteCode:
+          type: string
+        onHandQty:
+          type: integer
+          minimum: 0
+        reorderPoint:
+          type: integer
+          minimum: 0
+        leadTimeDays:
+          type: integer
+          minimum: 0
+    SupplierProfile:
+      type: object
+      required:
+        - supplierId
+        - label
+        - lei
+        - countryIso
+      properties:
+        supplierId:
+          type: string
+        label:
+          type: string
+        lei:
+          type: string
+          pattern: "^[A-Z0-9]{18}[0-9]{2}$"
+        countryIso:
+          type: string
+          pattern: "^[A-Z]{2}$"
+        scope3IntensityKgPerUnit:
+          type: number
+          minimum: 0.0
+        dataClassification:
+          type: string
+          enum: [PUBLIC, INTERNAL, PARTNER, CLASSIFIED]
+    MaintenanceOrder:
+      type: object
+      required:
+        - workOrderId
+        - status
+        - priority
+      properties:
+        workOrderId:
+          type: string
+        label:
+          type: string
+        status:
+          type: string
+          enum: [OPEN, IN_PROGRESS, BLOCKED, DONE]
+        priority:
+          type: string
+          enum: [CRITICAL, HIGH, MEDIUM, LOW]
+        bpmnStepId:
+          type: string

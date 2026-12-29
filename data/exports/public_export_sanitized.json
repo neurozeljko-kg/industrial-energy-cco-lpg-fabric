@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.1.0",
+  "audience_tier": "PUBLIC",
+  "pseudonymized_suppliers": true,
+  "node_count": 6,
+  "relationship_count": 4,
+  "redacted_node_count": 48,
+  "redacted_relationship_count": 56,
+  "nodes": [
+    {
+      "label": "Supplier",
+      "pk_key": "supplierId",
+      "pk_val": "ANON-SUP-BD20B532",
+      "effective_classification": "PUBLIC",
+      "props": {
+        "supplierId": "ANON-SUP-BD20B532",
+        "label": "Redacted Industrial Supplier (B532)",
+        "lei": "REDACTED-PUBLIC-TIER",
+        "countryIso": "DE",
+        "dataClassification": "PUBLIC"
+      }
+    },
+    {
+      "label": "Asset",
+      "pk_key": "canonicalAssetId",
+      "pk_val": "AST-CN-311",
+      "effective_classification": "PUBLIC",
+      "props": {
+        "canonicalAssetId": "AST-CN-311",
+        "assetClass": "PowerSupplyUnit",
+        "label": "DIN-Rail Power Supply PSU-311",
+        "erpBomCode": "BOM-PSU311-A",
+        "scadaTagId": "SCADA-SZH-PSU311",
+        "cadModelId": "CAD-PSU311-REV1",
+        "lifecyclePhase": "Operate",
+        "criticalityBand": "Standard",
+        "criticalityScore": 0.52,
+        "mtbfHours": 8500.0,
+        "mttrHours": 1.5,
+        "installationYear": 2024,
+        "dataClassification": "PUBLIC",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z",
+        "schemaVersion": "1.1.0"
+      }
+    },
+    {
+      "label": "Sensor",
+      "pk_key": "sensorId",
+      "pk_val": "SNS-PWR-311",
+      "effective_classification": "PUBLIC",
+      "props": {
+        "sensorId": "SNS-PWR-311",
+        "label": "SNS-PWR-311 (PowerConsumption)",
+        "observableProperty": "PowerConsumption",
+        "unit": "kWh",
+        "scadaTagId": "SCADA-SZH-PSU311",
+        "freshnessTimestamp": "2026-12-29T16:17:45Z"
+      }
+    },
+    {
+      "label": "Observation",
+      "pk_key": "obsId",
+      "pk_val": "OBS-CN-311-01",
+      "effective_classification": "PUBLIC",
+      "props": {
+        "obsId": "OBS-CN-311-01",
+        "observableProperty": "PowerConsumption",
+        "numericValue": 14.2,
+        "unit": "kWh",
+        "resultTime": "2026-12-29T08:00:00Z",
+        "sourceChannel": "scada_csv"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-SEL-401",
+      "effective_classification": "PUBLIC",
+      "props": {
+        "componentId": "CMP-SEL-401",
+        "label": "Mechanical Shaft Seal S-12",
+        "componentType": "MaterialArtifact",
+        "erpBomCode": "BOM-SEL-12",
+        "dataClassification": "PUBLIC"
+      }
+    },
+    {
+      "label": "Component",
+      "pk_key": "componentId",
+      "pk_val": "CMP-CAP-311",
+      "effective_classification": "PUBLIC",
+      "props": {
+        "componentId": "CMP-CAP-311",
+        "label": "Primary Capacitor Bank CB-24V",
+        "componentType": "MaterialArtifact",
+        "erpBomCode": "BOM-CAP-24V",
+        "dataClassification": "PUBLIC"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "MONITORED_BY",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-311",
+      "to_label": "Sensor",
+      "to_key": "sensorId",
+      "to_val": "SNS-PWR-311",
+      "props": {}
+    },
+    {
+      "type": "PRODUCED_OBSERVATION",
+      "from_label": "Sensor",
+      "from_key": "sensorId",
+      "from_val": "SNS-PWR-311",
+      "to_label": "Observation",
+      "to_key": "obsId",
+      "to_val": "OBS-CN-311-01",
+      "props": {}
+    },
+    {
+      "type": "SUPPLIED_BY",
+      "from_label": "Component",
+      "from_key": "componentId",
+      "from_val": "CMP-SEL-401",
+      "to_label": "Supplier",
+      "to_key": "supplierId",
+      "to_val": "ANON-SUP-BD20B532",
+      "props": {}
+    },
+    {
+      "type": "HAS_PART",
+      "from_label": "Asset",
+      "from_key": "canonicalAssetId",
+      "from_val": "AST-CN-311",
+      "to_label": "Component",
+      "to_key": "componentId",
+      "to_val": "CMP-CAP-311",
+      "props": {}
+    }
+  ],
+  "zero_leak_audit": {
+    "passed": true,
+    "leak_count": 0,
+    "leaks": []
+  }
+}

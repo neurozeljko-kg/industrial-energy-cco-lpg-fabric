@@ -1,0 +1,15 @@
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix iof: <https://spec.industrialontologies.org/ontology/core/Core/> .
+@prefix ex:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:PART_3 a iof:MaterialArtifact .
+
+ex:BAD_ASSET_03 a ind:IndustrialEquipment ;
+    ind:canonicalAssetId "AST-CN-310" ;
+    ind:criticalityScore 0.75 ;
+    ind:mtbfHours 8.0 ;
+    ind:mttrHours 12.0 ;
+    ind:hasDataClassification ind:PartnerClass ;
+    ind:freshnessTimestamp "2026-12-28T10:00:00Z"^^xsd:dateTime ;
+    ind:hasPart ex:PART_3 .

@@ -1,0 +1,21 @@
+{
+  "name": "industrial-kg-ts-mcp-client",
+  "version": "1.1.0",
+  "description": "Zero-runtime-dependency TypeScript client for the Industrial Energy & C-RME Knowledge Fabric API, A2A Agent Card & MCP-aligned endpoints.",
+  "type": "commonjs",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/client.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

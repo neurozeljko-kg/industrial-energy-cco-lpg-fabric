@@ -1,0 +1,40 @@
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:FLT_AG_R310_01 a ind:FaultEvent,
+        ind:LubricationDegradationEvent ;
+    rdfs:label "LubricationDegradationEvent (FLT-AG-R310-01)"@en ;
+    ind:affectsAsset ex:AST_CN_310 ;
+    ind:causalProbability 0.78 ;
+    ind:directlyCauses ex:FLT_AG_R310_02 ;
+    ind:hasDataClassification ind:PartnerClass ;
+    esg:hasCitation ex:CIT_FLT_AG_R310_01 .
+
+ex:CIT_FLT_AG_R310_01 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_R310 ;
+    esg:confidenceScore 0.89 ;
+    esg:evidenceTimestamp "2026-12-29T16:11:28+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ontology-author-agent-v1"^^xsd:string ;
+    esg:sourceSpan "Grease viscosity drops sharply during prolonged bearing housing temperatures over 80 degC."^^xsd:string .
+
+ex:CIT_FLT_AG_R310_02 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_R310 ;
+    esg:confidenceScore 0.9 ;
+    esg:evidenceTimestamp "2026-12-29T16:11:28+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ontology-author-agent-v1"^^xsd:string ;
+    esg:sourceSpan "Controller reduces servo torque limit by 18 percent to prevent winding burnout."^^xsd:string .
+
+ex:FLT_AG_R310_02 a ind:FaultEvent,
+        ind:ServoTorqueDeratingEvent ;
+    rdfs:label "ServoTorqueDeratingEvent (FLT-AG-R310-02)"@en ;
+    ind:affectsAsset ex:AST_CN_310 ;
+    ind:causalProbability 0.74 ;
+    ind:hasDataClassification ind:PartnerClass ;
+    esg:hasCitation ex:CIT_FLT_AG_R310_02 .
+
+ex:DOC_R310 a esg:SourceDocument ;
+    rdfs:label "Conveyor Robotics Cell R-310 Service Manual v2.4"@en .
+

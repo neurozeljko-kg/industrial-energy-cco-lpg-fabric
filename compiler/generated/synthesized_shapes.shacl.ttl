@@ -1,0 +1,252 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix syn: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/synthesized#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+syn:BillOfMaterialLineShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for BillOfMaterialLine"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxLength 48 ;
+            sh:minCount 1 ;
+            sh:path syn:bomLineId ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 16 ;
+            sh:minCount 1 ;
+            sh:path syn:unitOfMeasure ],
+        [ sh:datatype xsd:decimal ;
+            sh:minCount 1 ;
+            sh:path syn:quantity ] ;
+    sh:targetClass syn:BillOfMaterialLine .
+
+syn:CausalFaultEventShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for CausalFaultEvent"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "PUBLIC" "INTERNAL" "PARTNER" "CLASSIFIED" ) ;
+            sh:path syn:dataClassification ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxInclusive 1e+00 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0e+00 ;
+            sh:path syn:causalProbability ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "LOW" "MEDIUM" "HIGH" "CRITICAL" ) ;
+            sh:minCount 1 ;
+            sh:path syn:severity ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "VibrationSpikeEvent" "ThermalAnomalyEvent" "BearingWearEvent" "ConveyorDriveFaultEvent" "LineStoppageEvent" ) ;
+            sh:minCount 1 ;
+            sh:path syn:faultType ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:faultId ],
+        [ sh:datatype xsd:dateTime ;
+            sh:minCount 1 ;
+            sh:path syn:occurredAt ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:canonicalAssetId ] ;
+    sh:targetClass syn:CausalFaultEvent .
+
+syn:ComponentPartShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for ComponentPart"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxLength 32 ;
+            sh:minCount 1 ;
+            sh:path syn:erpBomCode ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 48 ;
+            sh:minCount 1 ;
+            sh:path syn:componentId ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 120 ;
+            sh:minCount 1 ;
+            sh:path syn:label ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 48 ;
+            sh:minCount 1 ;
+            sh:path syn:componentType ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 16 ;
+            sh:minCount 1 ;
+            sh:path syn:dataClassification ] ;
+    sh:targetClass syn:ComponentPart .
+
+syn:EquipmentAssetShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for EquipmentAsset"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path syn:schemaVersion ],
+        [ sh:datatype xsd:decimal ;
+            sh:path syn:mttrHours ],
+        [ sh:datatype xsd:integer ;
+            sh:minCount 1 ;
+            sh:path syn:installationYear ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 120 ;
+            sh:minCount 1 ;
+            sh:path syn:label ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 48 ;
+            sh:minCount 1 ;
+            sh:path syn:canonicalAssetId ;
+            sh:pattern "^AST-[A-Z]{2}-[0-9]{3,5}$"^^xsd:string ],
+        [ sh:datatype xsd:dateTime ;
+            sh:minCount 1 ;
+            sh:path syn:freshnessTimestamp ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 48 ;
+            sh:minCount 1 ;
+            sh:path syn:scadaTagId ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 16 ;
+            sh:minCount 1 ;
+            sh:path syn:lifecyclePhase ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 64 ;
+            sh:minCount 1 ;
+            sh:path syn:assetClass ],
+        [ sh:datatype xsd:decimal ;
+            sh:path syn:mtbfHours ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 32 ;
+            sh:minCount 1 ;
+            sh:path syn:erpBomCode ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxInclusive 1e+00 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0e+00 ;
+            sh:path syn:criticalityScore ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 48 ;
+            sh:path syn:cadModelId ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "PUBLIC" "INTERNAL" "PARTNER" "CLASSIFIED" ) ;
+            sh:maxLength 16 ;
+            sh:minCount 1 ;
+            sh:path syn:dataClassification ] ;
+    sh:targetClass syn:EquipmentAsset .
+
+syn:FacilityPlantShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for FacilityPlant"@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:minCount 1 ;
+            sh:path syn:freshnessTimestamp ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 16 ;
+            sh:minCount 1 ;
+            sh:path syn:dataClassification ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 2 ;
+            sh:minCount 1 ;
+            sh:path syn:countryIso ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 120 ;
+            sh:minCount 1 ;
+            sh:path syn:label ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 16 ;
+            sh:minCount 1 ;
+            sh:path syn:siteCode ] ;
+    sh:targetClass syn:FacilityPlant .
+
+syn:InventoryStockShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for InventoryStock"@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path syn:reorderPoint ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:siteCode ],
+        [ sh:datatype xsd:integer ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path syn:onHandQty ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:skuCode ],
+        [ sh:datatype xsd:integer ;
+            sh:minInclusive 0 ;
+            sh:path syn:leadTimeDays ] ;
+    sh:targetClass syn:InventoryStock .
+
+syn:MaintenanceOrderShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for MaintenanceOrder"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "CRITICAL" "HIGH" "MEDIUM" "LOW" ) ;
+            sh:maxLength 16 ;
+            sh:minCount 1 ;
+            sh:path syn:priority ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 48 ;
+            sh:minCount 1 ;
+            sh:path syn:workOrderId ],
+        [ sh:datatype xsd:dateTime ;
+            sh:path syn:scheduledFor ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "OPEN" "IN_PROGRESS" "BLOCKED" "DONE" ) ;
+            sh:maxLength 24 ;
+            sh:minCount 1 ;
+            sh:path syn:status ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 140 ;
+            sh:minCount 1 ;
+            sh:path syn:label ],
+        [ sh:datatype xsd:string ;
+            sh:maxLength 48 ;
+            sh:path syn:bpmnStepId ] ;
+    sh:targetClass syn:MaintenanceOrder .
+
+syn:SupplierProfileShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for SupplierProfile"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:lei ;
+            sh:pattern "^[A-Z0-9]{18}[0-9]{2}$"^^xsd:string ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "PUBLIC" "INTERNAL" "PARTNER" "CLASSIFIED" ) ;
+            sh:path syn:dataClassification ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:countryIso ;
+            sh:pattern "^[A-Z]{2}$"^^xsd:string ],
+        [ sh:datatype xsd:decimal ;
+            sh:minInclusive 0e+00 ;
+            sh:path syn:scope3IntensityKgPerUnit ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:label ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:supplierId ] ;
+    sh:targetClass syn:SupplierProfile .
+
+syn:TelemetryObservationShape a sh:NodeShape ;
+    rdfs:label "Synthesized shape for TelemetryObservation"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "mm/s" "degC" "A" "kWh" "kgCO2e" "tCO2e" ) ;
+            sh:minCount 1 ;
+            sh:path syn:unit ],
+        [ sh:datatype xsd:decimal ;
+            sh:minCount 1 ;
+            sh:path syn:numericValue ],
+        [ sh:datatype xsd:dateTime ;
+            sh:minCount 1 ;
+            sh:path syn:resultTime ],
+        [ sh:datatype xsd:string ;
+            sh:path syn:sourceChannel ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "VibrationRMS" "BearingTemperature" "MotorCurrent" "PowerConsumption" "CO2eIntensity" ) ;
+            sh:minCount 1 ;
+            sh:path syn:observableProperty ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:obsId ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:sensorId ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path syn:canonicalAssetId ] ;
+    sh:targetClass syn:TelemetryObservation .
+

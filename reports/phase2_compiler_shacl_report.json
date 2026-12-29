@@ -1,0 +1,104 @@
+{
+  "phase": 2,
+  "status": "PASS",
+  "compiler_summary": {
+    "status": "PASS",
+    "specs_parsed": {
+      "odata_v4": {
+        "file": "sap_asset_odata_metadata.xml",
+        "entities": 5
+      },
+      "openapi_3_1": {
+        "file": "erp_inventory_openapi.yaml",
+        "endpoints": 4,
+        "entities": 4
+      },
+      "asyncapi_3_0": {
+        "file": "scada_telemetry_asyncapi.yaml",
+        "channels": 3,
+        "entities": 2
+      },
+      "archimate_xmi": {
+        "file": "plant_archimate_sysml.xml",
+        "entities": 9,
+        "relationships": 8
+      }
+    },
+    "canonical_ir": {
+      "entities": 15,
+      "properties": 59,
+      "relationships": 14,
+      "multi_source_merged_entities": [
+        "CausalFaultEvent",
+        "ComponentPart",
+        "EquipmentAsset",
+        "MaintenanceOrder"
+      ]
+    },
+    "generated_artifacts": {
+      "synthesized_ontology.ttl": {
+        "triples": 304
+      },
+      "synthesized_context.jsonld": {
+        "context_terms": 79
+      },
+      "synthesized_shapes.shacl.ttl": {
+        "node_shapes": 9
+      },
+      "neo4j_lpg_n10s_ddl.cypher": {
+        "ddl_statements": 10
+      },
+      "gremlin_schema_map.json": {
+        "vertices_plus_edges": 29
+      }
+    }
+  },
+  "shacl": {
+    "shapes_count": 12,
+    "triples": 225,
+    "valid_fixtures": {
+      "val_01_digital_twin_asset_valid.ttl": true,
+      "val_02_esg_telemetry_qudt_valid.ttl": true,
+      "val_03_causal_fault_citation_valid.ttl": true
+    },
+    "invalid_fixtures": {
+      "inv_01_ind01_bad_asset_id.ttl": [
+        "IND-01"
+      ],
+      "inv_02_ind02_criticality_out_of_range.ttl": [
+        "IND-02"
+      ],
+      "inv_03_ind03_mtbf_le_mttr.ttl": [
+        "IND-03"
+      ],
+      "inv_04_ind04_missing_classification.ttl": [
+        "IND-04"
+      ],
+      "inv_05_ind05_missing_freshness.ttl": [
+        "IND-05"
+      ],
+      "inv_06_ind06_missing_component_part.ttl": [
+        "IND-06"
+      ],
+      "inv_07_ind07_bad_qudt_unit.ttl": [
+        "IND-07"
+      ],
+      "inv_08_ind08_incomplete_sosa_observation.ttl": [
+        "IND-08"
+      ],
+      "inv_09_ind09_bad_ghg_emission.ttl": [
+        "IND-09"
+      ],
+      "inv_10_ind10_bad_supplier_lei.ttl": [
+        "IND-10"
+      ],
+      "inv_11_ind11_self_causing_fault.ttl": [
+        "IND-11"
+      ],
+      "inv_12_ind12_incomplete_citation.ttl": [
+        "IND-12"
+      ]
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" identifier="id-industrial-twin-model">
+  <name xml:lang="en">Multi-Site Industrial Digital Twin &amp; C-RME Architecture</name>
+  <elements>
+    <element identifier="el-facility" type="Facility" layer="Physical" stereotype="FacilitySite">
+      <name xml:lang="en">FacilitySite</name>
+      <documentation xml:lang="en">Multi-site industrial manufacturing or fulfillment plant (DE, CN, CZ).</documentation>
+    </element>
+    <element identifier="el-line" type="Facility" layer="Physical" stereotype="ProductionLine">
+      <name xml:lang="en">ProductionLine</name>
+      <documentation xml:lang="en">Automated assembly or fulfillment conveyor line inside a plant.</documentation>
+    </element>
+    <element identifier="el-cell" type="Facility" layer="Physical" stereotype="WorkCell">
+      <name xml:lang="en">WorkCell</name>
+      <documentation xml:lang="en">Robotics manipulation and inspection cell.</documentation>
+    </element>
+    <element identifier="el-equip" type="Equipment" layer="Physical" stereotype="IndustrialEquipment">
+      <name xml:lang="en">EquipmentAsset</name>
+      <documentation xml:lang="en">Canonical physical equipment asset (pump, turbine, motor, conveyor, robot, PSU).</documentation>
+    </element>
+    <element identifier="el-comp" type="Material" layer="Physical" stereotype="ComponentPart">
+      <name xml:lang="en">ComponentPart</name>
+      <documentation xml:lang="en">Replaceable sub-assembly such as rolling bearing or gearbox drive.</documentation>
+    </element>
+    <element identifier="el-sensor" type="Device" layer="Technology" stereotype="SensorDevice">
+      <name xml:lang="en">SensorDevice</name>
+      <documentation xml:lang="en">SCADA or IIoT sensor observing vibration, temperature, or active power.</documentation>
+    </element>
+    <element identifier="el-fault" type="BusinessEvent" layer="Business" stereotype="FaultEvent">
+      <name xml:lang="en">CausalFaultEvent</name>
+      <documentation xml:lang="en">Detected equipment fault node participating in causal fault-tree propagation.</documentation>
+    </element>
+    <element identifier="el-insp" type="BusinessProcess" layer="Business" stereotype="SafetyInspectionProcess">
+      <name xml:lang="en">SafetyInspectionProcess</name>
+      <documentation xml:lang="en">BPMN safety and compliance inspection workflow synced with work orders.</documentation>
+    </element>
+    <element identifier="el-geo" type="Location" layer="Physical" stereotype="GeoHazardZone">
+      <name xml:lang="en">GeoHazardZone</name>
+      <documentation xml:lang="en">Copernicus flood, heatwave, or seismic hazard zone intersecting plant sites.</documentation>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="rel-1" type="Composition" source="el-facility" target="el-line" semanticProperty="ind:hasPart">
+      <name xml:lang="en">containsProductionLine</name>
+    </relationship>
+    <relationship identifier="rel-2" type="Composition" source="el-line" target="el-cell" semanticProperty="ind:hasPart">
+      <name xml:lang="en">containsWorkCell</name>
+    </relationship>
+    <relationship identifier="rel-3" type="Assignment" source="el-equip" target="el-facility" semanticProperty="ind:locatedAtFacility">
+      <name xml:lang="en">locatedAtFacility</name>
+    </relationship>
+    <relationship identifier="rel-4" type="Composition" source="el-equip" target="el-comp" semanticProperty="ind:hasPart">
+      <name xml:lang="en">hasComponentPart</name>
+    </relationship>
+    <relationship identifier="rel-5" type="Association" source="el-equip" target="el-sensor" semanticProperty="ind:hasSensor">
+      <name xml:lang="en">monitoredBySensor</name>
+    </relationship>
+    <relationship identifier="rel-6" type="Association" source="el-fault" target="el-equip" semanticProperty="ind:affectsAsset">
+      <name xml:lang="en">affectsAsset</name>
+    </relationship>
+    <relationship identifier="rel-7" type="Triggering" source="el-fault" target="el-insp" semanticProperty="ind:triggeredByFault">
+      <name xml:lang="en">triggersSafetyInspection</name>
+    </relationship>
+    <relationship identifier="rel-8" type="Association" source="el-facility" target="el-geo" semanticProperty="esg:inGeoHazardZone">
+      <name xml:lang="en">situatedInGeoHazardZone</name>
+    </relationship>
+  </relationships>
+</model>

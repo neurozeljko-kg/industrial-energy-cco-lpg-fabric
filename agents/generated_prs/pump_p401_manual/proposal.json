@@ -1,0 +1,67 @@
+{
+  "manual_file": "pump_p401_manual.md",
+  "doc_id": "DOC-P401",
+  "doc_title": "Hydraulic Feed Pump P-401 Reliability Manual v3.2",
+  "asset_id": "AST-DE-401",
+  "site_code": "SITE-DE-01",
+  "data_classification": "INTERNAL",
+  "proposed_classes": [
+    {
+      "curie": "ind:CavitationEvent",
+      "local_name": "CavitationEvent",
+      "parent_curie": "ind:FaultEvent",
+      "label_en": "Pump Cavitation Event",
+      "comment": "Imploding vapor bubbles causing impeller pitting and pressure shockwaves."
+    },
+    {
+      "curie": "ind:CavitationRiskIndex",
+      "local_name": "CavitationRiskIndex",
+      "parent_curie": "cco:MeasurementInformationContentEntity",
+      "label_en": "Cavitation Risk Index",
+      "comment": "Normalized dimensionless margin indicator for suction-side cavitation risk."
+    }
+  ],
+  "proposed_properties": [
+    {
+      "curie": "ind:cavitationMarginBar",
+      "local_name": "cavitationMarginBar",
+      "domain_curie": "ind:PumpAsset",
+      "range_xsd": "xsd:decimal",
+      "label_en": "Suction pressure margin above vapor pressure expressed in bar."
+    }
+  ],
+  "extracted_faults": [
+    {
+      "fault_id": "FLT-AG-P401-01",
+      "fault_type": "CavitationEvent",
+      "causal_probability": 0.82,
+      "severity": "HIGH",
+      "confidence_score": 0.94,
+      "source_span": "Suction pressure drop below 1.2 bar triggers hydraulic cavitation near impeller inlet."
+    },
+    {
+      "fault_id": "FLT-AG-P401-02",
+      "fault_type": "BearingWearEvent",
+      "causal_probability": 0.86,
+      "severity": "HIGH",
+      "confidence_score": 0.91,
+      "source_span": "Sustained cavitation shockwaves accelerate radial fatigue on SKF-6205 bearing race."
+    }
+  ],
+  "extracted_causal_edges": [
+    {
+      "source": "FLT-AG-P401-01",
+      "target": "FLT-AG-P401-02",
+      "weight": 0.81,
+      "mechanism": "Impeller vapor-collapse shockwaves propagate cyclic axial loads into rolling bearing."
+    }
+  ],
+  "maintenance_rules": [
+    {
+      "rule_id": "PUMP-NPSH-01",
+      "summary": "Trigger preventive suction strainer inspection when margin drops below 0.5 bar.",
+      "threshold": "0.5",
+      "unit": "bar"
+    }
+  ]
+}

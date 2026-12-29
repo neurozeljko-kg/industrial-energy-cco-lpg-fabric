@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_nodes": 54,
+  "source_relationships": 60,
+  "partner_tier": {
+    "nodes": 27,
+    "relationships": 27,
+    "redacted_nodes": 27,
+    "redacted_relationships": 33,
+    "zero_leak_audit": {
+      "passed": true,
+      "leak_count": 0,
+      "leaks": []
+    }
+  },
+  "public_tier": {
+    "nodes": 6,
+    "relationships": 4,
+    "redacted_nodes": 48,
+    "redacted_relationships": 56,
+    "zero_leak_audit": {
+      "passed": true,
+      "leak_count": 0,
+      "leaks": []
+    }
+  }
+}

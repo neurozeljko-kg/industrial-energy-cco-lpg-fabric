@@ -1,0 +1,16 @@
+PREFIX ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?assetId ?obsProp ?value ?unit ?resultTime
+WHERE {
+  ?obs a sosa:Observation ;
+       sosa:hasFeatureOfInterest ?a ;
+       sosa:observedProperty ?obsProp ;
+       sosa:resultTime ?resultTime ;
+       sosa:hasResult ?res .
+  ?a ind:canonicalAssetId ?assetId .
+  ?res qudt:numericValue ?value ;
+       qudt:unit ?unit .
+}
+ORDER BY ?assetId

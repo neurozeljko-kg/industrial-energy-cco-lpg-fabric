@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_assets_sensors
+    description: "Staged canonical equipment joined to sensors, observations, and inherent availability."
+    columns:
+      - name: canonical_asset_id
+        tests:
+          - not_null
+          - unique
+      - name: data_classification
+        tests:
+          - accepted_values:
+              values: ["PUBLIC", "INTERNAL", "PARTNER", "CLASSIFIED"]
+      - name: inherent_availability
+        tests:
+          - not_null
+  - name: mart_facility_esg_risk
+    description: "Site-level ESG Scope 1/2/3 emissions, energy intensity, asset availability & fault risk mart."
+    columns:
+      - name: site_code
+        tests:
+          - not_null
+          - unique
+      - name: total_co2e_tonnes
+        tests:
+          - not_null
+      - name: co2e_tonnes_per_mwh
+        tests:
+          - not_null

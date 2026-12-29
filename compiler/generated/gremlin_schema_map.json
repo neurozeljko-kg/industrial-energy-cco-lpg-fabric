@@ -1,0 +1,494 @@
+{
+  "schema_version": "1.1.0",
+  "target_engines": [
+    "Amazon Neptune (Gremlin)",
+    "Apache TinkerPop 3.7"
+  ],
+  "vertices": {
+    "BillOfMaterialLine": {
+      "label": "BillOfMaterialLine",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#BOMLineItem",
+      "primary_key": "bomLineId",
+      "properties": {
+        "bomLineId": {
+          "type": "String",
+          "required": true
+        },
+        "quantity": {
+          "type": "Double",
+          "required": true
+        },
+        "unitOfMeasure": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "sources": [
+        "odata_v4"
+      ]
+    },
+    "CausalFaultEvent": {
+      "label": "CausalFaultEvent",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#FaultEvent",
+      "primary_key": null,
+      "properties": {
+        "canonicalAssetId": {
+          "type": "String",
+          "required": true
+        },
+        "causalProbability": {
+          "type": "Double",
+          "required": true
+        },
+        "dataClassification": {
+          "type": "String",
+          "required": false
+        },
+        "faultId": {
+          "type": "String",
+          "required": true
+        },
+        "faultType": {
+          "type": "String",
+          "required": true
+        },
+        "occurredAt": {
+          "type": "Date",
+          "required": true
+        },
+        "severity": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "sources": [
+        "asyncapi_3_0",
+        "archimate_xmi"
+      ]
+    },
+    "ComponentPart": {
+      "label": "ComponentPart",
+      "rdf_alignment": "https://spec.industrialontologies.org/ontology/core/Core/MaterialArtifact",
+      "primary_key": "componentId",
+      "properties": {
+        "componentId": {
+          "type": "String",
+          "required": true
+        },
+        "componentType": {
+          "type": "String",
+          "required": true
+        },
+        "dataClassification": {
+          "type": "String",
+          "required": true
+        },
+        "erpBomCode": {
+          "type": "String",
+          "required": true
+        },
+        "label": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "sources": [
+        "odata_v4",
+        "archimate_xmi"
+      ]
+    },
+    "EquipmentAsset": {
+      "label": "EquipmentAsset",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#IndustrialEquipment",
+      "primary_key": "canonicalAssetId",
+      "properties": {
+        "assetClass": {
+          "type": "String",
+          "required": true
+        },
+        "cadModelId": {
+          "type": "String",
+          "required": false
+        },
+        "canonicalAssetId": {
+          "type": "String",
+          "required": true
+        },
+        "criticalityScore": {
+          "type": "Double",
+          "required": true
+        },
+        "dataClassification": {
+          "type": "String",
+          "required": true
+        },
+        "erpBomCode": {
+          "type": "String",
+          "required": true
+        },
+        "freshnessTimestamp": {
+          "type": "Date",
+          "required": true
+        },
+        "installationYear": {
+          "type": "Integer",
+          "required": true
+        },
+        "label": {
+          "type": "String",
+          "required": true
+        },
+        "lifecyclePhase": {
+          "type": "String",
+          "required": true
+        },
+        "mtbfHours": {
+          "type": "Double",
+          "required": false
+        },
+        "mttrHours": {
+          "type": "Double",
+          "required": false
+        },
+        "scadaTagId": {
+          "type": "String",
+          "required": true
+        },
+        "schemaVersion": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "sources": [
+        "odata_v4",
+        "openapi_3_1",
+        "archimate_xmi"
+      ]
+    },
+    "FacilityPlant": {
+      "label": "FacilityPlant",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#FacilitySite",
+      "primary_key": "siteCode",
+      "properties": {
+        "countryIso": {
+          "type": "String",
+          "required": true
+        },
+        "dataClassification": {
+          "type": "String",
+          "required": true
+        },
+        "freshnessTimestamp": {
+          "type": "Date",
+          "required": true
+        },
+        "label": {
+          "type": "String",
+          "required": true
+        },
+        "siteCode": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "sources": [
+        "odata_v4"
+      ]
+    },
+    "FacilitySite": {
+      "label": "FacilitySite",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#FacilitySite",
+      "primary_key": null,
+      "properties": {},
+      "sources": [
+        "archimate_xmi"
+      ]
+    },
+    "GeoHazardZone": {
+      "label": "GeoHazardZone",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#GeoHazardZone",
+      "primary_key": null,
+      "properties": {},
+      "sources": [
+        "archimate_xmi"
+      ]
+    },
+    "InventoryStock": {
+      "label": "InventoryStock",
+      "rdf_alignment": null,
+      "primary_key": null,
+      "properties": {
+        "leadTimeDays": {
+          "type": "Integer",
+          "required": false
+        },
+        "onHandQty": {
+          "type": "Integer",
+          "required": true
+        },
+        "reorderPoint": {
+          "type": "Integer",
+          "required": true
+        },
+        "siteCode": {
+          "type": "String",
+          "required": true
+        },
+        "skuCode": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "sources": [
+        "openapi_3_1"
+      ]
+    },
+    "MaintenanceOrder": {
+      "label": "MaintenanceOrder",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#MaintenanceWorkOrder",
+      "primary_key": "workOrderId",
+      "properties": {
+        "bpmnStepId": {
+          "type": "String",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": true
+        },
+        "priority": {
+          "type": "String",
+          "required": true
+        },
+        "scheduledFor": {
+          "type": "Date",
+          "required": false
+        },
+        "status": {
+          "type": "String",
+          "required": true
+        },
+        "workOrderId": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "sources": [
+        "odata_v4",
+        "openapi_3_1"
+      ]
+    },
+    "ProductionLine": {
+      "label": "ProductionLine",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#ProductionLine",
+      "primary_key": null,
+      "properties": {},
+      "sources": [
+        "archimate_xmi"
+      ]
+    },
+    "SafetyInspectionProcess": {
+      "label": "SafetyInspectionProcess",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#SafetyInspectionProcess",
+      "primary_key": null,
+      "properties": {},
+      "sources": [
+        "archimate_xmi"
+      ]
+    },
+    "SensorDevice": {
+      "label": "SensorDevice",
+      "rdf_alignment": "http://www.w3.org/ns/sosa/Sensor",
+      "primary_key": null,
+      "properties": {},
+      "sources": [
+        "archimate_xmi"
+      ]
+    },
+    "SupplierProfile": {
+      "label": "SupplierProfile",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#SupplierEntity",
+      "primary_key": null,
+      "properties": {
+        "countryIso": {
+          "type": "String",
+          "required": true
+        },
+        "dataClassification": {
+          "type": "String",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": true
+        },
+        "lei": {
+          "type": "String",
+          "required": true
+        },
+        "scope3IntensityKgPerUnit": {
+          "type": "Double",
+          "required": false
+        },
+        "supplierId": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "sources": [
+        "openapi_3_1"
+      ]
+    },
+    "TelemetryObservation": {
+      "label": "TelemetryObservation",
+      "rdf_alignment": "http://www.w3.org/ns/sosa/Observation",
+      "primary_key": null,
+      "properties": {
+        "canonicalAssetId": {
+          "type": "String",
+          "required": true
+        },
+        "numericValue": {
+          "type": "Double",
+          "required": true
+        },
+        "obsId": {
+          "type": "String",
+          "required": true
+        },
+        "observableProperty": {
+          "type": "String",
+          "required": true
+        },
+        "resultTime": {
+          "type": "Date",
+          "required": true
+        },
+        "sensorId": {
+          "type": "String",
+          "required": true
+        },
+        "sourceChannel": {
+          "type": "String",
+          "required": false
+        },
+        "unit": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "sources": [
+        "asyncapi_3_0"
+      ]
+    },
+    "WorkCell": {
+      "label": "WorkCell",
+      "rdf_alignment": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#WorkCell",
+      "primary_key": null,
+      "properties": {},
+      "sources": [
+        "archimate_xmi"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "label": "ASSETS",
+      "from": "FacilityPlant",
+      "to": "EquipmentAsset",
+      "rdf_property": "syn:Assets",
+      "source_spec": "odata_v4"
+    },
+    {
+      "label": "LOCATED_AT_FACILITY",
+      "from": "EquipmentAsset",
+      "to": "FacilityPlant",
+      "rdf_property": "syn:LocatedAtFacility",
+      "source_spec": "odata_v4"
+    },
+    {
+      "label": "HAS_PART",
+      "from": "EquipmentAsset",
+      "to": "ComponentPart",
+      "rdf_property": "syn:HasPart",
+      "source_spec": "odata_v4"
+    },
+    {
+      "label": "HAS_BOM_LINE",
+      "from": "EquipmentAsset",
+      "to": "BillOfMaterialLine",
+      "rdf_property": "syn:HasBomLine",
+      "source_spec": "odata_v4"
+    },
+    {
+      "label": "REFERENCES_COMPONENT",
+      "from": "BillOfMaterialLine",
+      "to": "ComponentPart",
+      "rdf_property": "syn:ReferencesComponent",
+      "source_spec": "odata_v4"
+    },
+    {
+      "label": "TARGETS_ASSET",
+      "from": "MaintenanceOrder",
+      "to": "EquipmentAsset",
+      "rdf_property": "syn:TargetsAsset",
+      "source_spec": "odata_v4"
+    },
+    {
+      "label": "CONTAINS_PRODUCTION_LINE",
+      "from": "FacilitySite",
+      "to": "ProductionLine",
+      "rdf_property": "ind:hasPart",
+      "source_spec": "archimate_xmi"
+    },
+    {
+      "label": "CONTAINS_WORK_CELL",
+      "from": "ProductionLine",
+      "to": "WorkCell",
+      "rdf_property": "ind:hasPart",
+      "source_spec": "archimate_xmi"
+    },
+    {
+      "label": "LOCATED_AT_FACILITY",
+      "from": "EquipmentAsset",
+      "to": "FacilitySite",
+      "rdf_property": "ind:locatedAtFacility",
+      "source_spec": "archimate_xmi"
+    },
+    {
+      "label": "HAS_COMPONENT_PART",
+      "from": "EquipmentAsset",
+      "to": "ComponentPart",
+      "rdf_property": "ind:hasPart",
+      "source_spec": "archimate_xmi"
+    },
+    {
+      "label": "MONITORED_BY_SENSOR",
+      "from": "EquipmentAsset",
+      "to": "SensorDevice",
+      "rdf_property": "ind:hasSensor",
+      "source_spec": "archimate_xmi"
+    },
+    {
+      "label": "AFFECTS_ASSET",
+      "from": "CausalFaultEvent",
+      "to": "EquipmentAsset",
+      "rdf_property": "ind:affectsAsset",
+      "source_spec": "archimate_xmi"
+    },
+    {
+      "label": "TRIGGERS_SAFETY_INSPECTION",
+      "from": "CausalFaultEvent",
+      "to": "SafetyInspectionProcess",
+      "rdf_property": "ind:triggeredByFault",
+      "source_spec": "archimate_xmi"
+    },
+    {
+      "label": "SITUATED_IN_GEO_HAZARD_ZONE",
+      "from": "FacilitySite",
+      "to": "GeoHazardZone",
+      "rdf_property": "esg:inGeoHazardZone",
+      "source_spec": "archimate_xmi"
+    }
+  ]
+}

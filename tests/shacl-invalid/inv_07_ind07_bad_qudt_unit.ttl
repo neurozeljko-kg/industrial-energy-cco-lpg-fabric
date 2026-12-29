@@ -1,0 +1,7 @@
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ex:BAD_QTY_07 a qudt:QuantityValue ;
+    qudt:numericValue 12.5 ;
+    qudt:unit ex:UnapprovedUnitFurlong .

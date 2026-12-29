@@ -1,0 +1,553 @@
+@prefix :        <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix ind:     <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix bfo:     <http://purl.obolibrary.org/obo/> .
+@prefix cco:     <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+@prefix iof:     <https://spec.industrialontologies.org/ontology/core/Core/> .
+@prefix dns:     <http://www.ontologydesignpatterns.org/cp/owl/descriptionandsituation.owl#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin>
+    a owl:Ontology ;
+    owl:versionIRI <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/1.0.0/bfo_cco_iof_digital_twin> ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:title "Industrial Digital Twin, C-RME & Causal Fault Ontology (BFO 2020 + CCO + IOF)"@en ;
+    dcterms:description "OWL 2 DL ontology aligning BFO 2020, Common Core Ontologies (CCO), IOF Core, DnS, and ISO 15926 / ISA-95 lifecycles for multi-site manufacturing, robotics/conveyor reliability maintenance, and causal fault reasoning."@en ;
+    dcterms:license <https://opensource.org/licenses/MIT> .
+
+# ==============================================================================
+# Explicit Annotation Property Declarations (strict OWL 2 DL / OWL API hygiene)
+# ==============================================================================
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+
+# ==============================================================================
+# BFO 2020 MIREOT Spine (ISO/IEC 21838-2)
+# ==============================================================================
+bfo:BFO_0000001 a owl:Class ;
+    rdfs:label "entity"@en ;
+    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/bfo.owl> .
+
+bfo:BFO_0000002 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000001 ;
+    owl:disjointWith bfo:BFO_0000003 ;
+    rdfs:label "continuant"@en ;
+    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/bfo.owl> .
+
+bfo:BFO_0000003 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000001 ;
+    rdfs:label "occurrent"@en ;
+    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/bfo.owl> .
+
+bfo:BFO_0000004 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000002 ;
+    owl:disjointWith bfo:BFO_0000020 , bfo:BFO_0000031 ;
+    rdfs:label "independent continuant"@en .
+
+bfo:BFO_0000020 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000002 ;
+    owl:disjointWith bfo:BFO_0000031 ;
+    rdfs:label "specifically dependent continuant"@en .
+
+bfo:BFO_0000031 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000002 ;
+    rdfs:label "generically dependent continuant"@en .
+
+bfo:BFO_0000040 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000004 ;
+    owl:disjointWith bfo:BFO_0000029 ;
+    rdfs:label "material entity"@en .
+
+bfo:BFO_0000029 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000004 ;
+    rdfs:label "site"@en .
+
+bfo:BFO_0000030 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000040 ;
+    rdfs:label "object"@en .
+
+bfo:BFO_0000017 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000020 ;
+    owl:disjointWith bfo:BFO_0000019 ;
+    rdfs:label "realizable entity"@en .
+
+bfo:BFO_0000019 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000020 ;
+    rdfs:label "quality"@en .
+
+bfo:BFO_0000023 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000017 ;
+    rdfs:label "role"@en .
+
+bfo:BFO_0000016 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000017 ;
+    rdfs:label "disposition"@en .
+
+bfo:BFO_0000034 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000016 ;
+    rdfs:label "function"@en .
+
+bfo:BFO_0000015 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000003 ;
+    rdfs:label "process"@en .
+
+bfo:BFO_0000008 a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000003 ;
+    owl:disjointWith bfo:BFO_0000015 ;
+    rdfs:label "temporal region"@en .
+
+# ==============================================================================
+# Common Core Ontologies (CCO) & IOF Core / DnS Alignment
+# ==============================================================================
+cco:Artifact a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000030 ;
+    rdfs:label "Artifact"@en .
+
+cco:Facility a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000040 ;
+    rdfs:label "Facility"@en .
+
+cco:Organization a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000040 ;
+    rdfs:label "Organization"@en .
+
+cco:Person a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000040 ;
+    rdfs:label "Person"@en .
+
+cco:GeopoliticalEntity a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000029 ;
+    rdfs:label "Geopolitical Entity"@en .
+
+cco:InformationContentEntity a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000031 ;
+    rdfs:label "Information Content Entity"@en .
+
+cco:DescriptiveInformationContentEntity a owl:Class ;
+    rdfs:subClassOf cco:InformationContentEntity ;
+    rdfs:label "Descriptive Information Content Entity"@en .
+
+cco:DirectiveInformationContentEntity a owl:Class ;
+    rdfs:subClassOf cco:InformationContentEntity ;
+    rdfs:label "Directive Information Content Entity"@en .
+
+cco:DesignativeInformationContentEntity a owl:Class ;
+    rdfs:subClassOf cco:InformationContentEntity ;
+    rdfs:label "Designative Information Content Entity"@en .
+
+cco:MeasurementInformationContentEntity a owl:Class ;
+    rdfs:subClassOf cco:DescriptiveInformationContentEntity ;
+    rdfs:label "Measurement Information Content Entity"@en .
+
+cco:PlannedAct a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000015 ;
+    rdfs:label "Planned Act"@en .
+
+cco:ActOfManufacturing a owl:Class ;
+    rdfs:subClassOf cco:PlannedAct ;
+    rdfs:label "Act of Manufacturing"@en .
+
+cco:ActOfMeasuring a owl:Class ;
+    rdfs:subClassOf cco:PlannedAct ;
+    rdfs:label "Act of Measuring"@en .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( cco:Person cco:Organization cco:Facility cco:Artifact ) .
+
+iof:MaterialArtifact a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "IOF Material Artifact"@en .
+
+iof:Assembly a owl:Class ;
+    rdfs:subClassOf iof:MaterialArtifact ;
+    rdfs:label "IOF Assembly"@en .
+
+iof:EquipmentRole a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000023 ;
+    rdfs:label "Equipment Role"@en .
+
+iof:SupplierRole a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000023 ;
+    rdfs:label "Supplier Role"@en .
+
+iof:MaintenanceProcess a owl:Class ;
+    rdfs:subClassOf cco:PlannedAct ;
+    rdfs:label "Maintenance Process"@en .
+
+dns:Description a owl:Class ;
+    rdfs:subClassOf cco:DescriptiveInformationContentEntity ;
+    rdfs:label "DnS Description"@en .
+
+dns:Situation a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000003 ;
+    rdfs:label "DnS Situation"@en .
+
+# ==============================================================================
+# Multi-Site Digital Twin (ISA-95 / ISO 15926: Design -> Build -> Operate -> Protect)
+# ==============================================================================
+ind:FacilitySite a owl:Class ;
+    rdfs:subClassOf cco:Facility ;
+    owl:disjointWith ind:SensorDevice ;
+    rdfs:label "Industrial Facility Site (DE/CN/CZ)"@en .
+
+ind:ProductionLine a owl:Class ;
+    rdfs:subClassOf cco:Facility ;
+    rdfs:label "Production / Fulfillment Line"@en .
+
+ind:WorkCell a owl:Class ;
+    rdfs:subClassOf cco:Facility ;
+    rdfs:label "Robotics / Assembly Work Cell"@en .
+
+ind:IndustrialEquipment a owl:Class ;
+    rdfs:subClassOf iof:MaterialArtifact ;
+    owl:disjointWith ind:FaultEvent ;
+    rdfs:label "Industrial Equipment Asset"@en .
+
+ind:RotatingEquipment a owl:Class ;
+    rdfs:subClassOf ind:IndustrialEquipment ;
+    rdfs:label "Rotating Equipment"@en .
+
+ind:PumpAsset a owl:Class ;
+    rdfs:subClassOf ind:RotatingEquipment ;
+    rdfs:label "Centrifugal / Hydraulic Pump Asset"@en .
+
+ind:TurbineAsset a owl:Class ;
+    rdfs:subClassOf ind:RotatingEquipment ;
+    rdfs:label "Energy / Gas Turbine Asset"@en .
+
+ind:ElectricMotor a owl:Class ;
+    rdfs:subClassOf ind:RotatingEquipment ;
+    rdfs:label "Electric Drive Motor"@en .
+
+ind:ConveyorSystem a owl:Class ;
+    rdfs:subClassOf iof:Assembly ;
+    rdfs:label "Automated Conveyor System"@en .
+
+ind:RoboticActuator a owl:Class ;
+    rdfs:subClassOf ind:IndustrialEquipment ;
+    rdfs:label "Robotic Actuator / Cell Manipulator"@en .
+
+ind:BearingComponent a owl:Class ;
+    rdfs:subClassOf iof:MaterialArtifact ;
+    rdfs:label "Rolling-Element Bearing Component"@en .
+
+ind:DriveUnit a owl:Class ;
+    rdfs:subClassOf iof:Assembly ;
+    rdfs:label "Variable Frequency Drive / Gearbox Unit"@en .
+
+ind:PowerSupplyUnit a owl:Class ;
+    rdfs:subClassOf ind:IndustrialEquipment ;
+    rdfs:label "DIN-Rail Industrial Power Supply Unit"@en .
+
+ind:SensorDevice a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "SCADA / IIoT Sensor Device"@en .
+
+ind:LifecyclePhase a owl:Class ;
+    rdfs:subClassOf cco:DesignativeInformationContentEntity ;
+    rdfs:label "ISO 15926 Asset Lifecycle Phase"@en .
+
+ind:DesignPhase a owl:NamedIndividual , ind:LifecyclePhase ; rdfs:label "Design"@en .
+ind:BuildPhase a owl:NamedIndividual , ind:LifecyclePhase ; rdfs:label "Build"@en .
+ind:OperatePhase a owl:NamedIndividual , ind:LifecyclePhase ; rdfs:label "Operate"@en .
+ind:ProtectPhase a owl:NamedIndividual , ind:LifecyclePhase ; rdfs:label "Protect"@en .
+
+ind:CriticalityBand a owl:Class ;
+    rdfs:subClassOf cco:DesignativeInformationContentEntity ;
+    rdfs:label "Asset Criticality Band"@en .
+
+ind:CriticalBand a owl:NamedIndividual , ind:CriticalityBand ; rdfs:label "Critical"@en .
+ind:HighBand a owl:NamedIndividual , ind:CriticalityBand ; rdfs:label "High"@en .
+ind:StandardBand a owl:NamedIndividual , ind:CriticalityBand ; rdfs:label "Standard"@en .
+
+ind:CriticalAsset a owl:Class ;
+    rdfs:label "Critical Industrial Asset"@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            ind:IndustrialEquipment
+            [ a owl:Restriction ;
+              owl:onProperty ind:hasCriticalityBand ;
+              owl:hasValue ind:CriticalBand ]
+        )
+    ] .
+
+ind:DataClassification a owl:Class ;
+    rdfs:subClassOf cco:DesignativeInformationContentEntity ;
+    rdfs:label "Security Data Classification"@en .
+
+ind:PublicClass a owl:NamedIndividual , ind:DataClassification ; rdfs:label "PUBLIC"@en .
+ind:InternalClass a owl:NamedIndividual , ind:DataClassification ; rdfs:label "INTERNAL"@en .
+ind:PartnerClass a owl:NamedIndividual , ind:DataClassification ; rdfs:label "PARTNER"@en .
+ind:ClassifiedClass a owl:NamedIndividual , ind:DataClassification ; rdfs:label "CLASSIFIED"@en .
+
+ind:BillOfMaterial a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "ERP / Engineering Bill of Material (BOM)"@en .
+
+ind:BOMLineItem a owl:Class ;
+    rdfs:subClassOf cco:DescriptiveInformationContentEntity ;
+    rdfs:label "BOM Line Item"@en .
+
+ind:PartnerOrganization a owl:Class ;
+    rdfs:subClassOf cco:Organization ;
+    rdfs:label "Industrial Supplier / Partner Organization"@en .
+
+ind:MaintenanceEngineer a owl:Class ;
+    rdfs:subClassOf cco:Person ;
+    rdfs:label "Reliability & Maintenance Engineer"@en .
+
+ind:DigitalTwinDescriptor a owl:Class ;
+    rdfs:subClassOf dns:Description ;
+    rdfs:label "Digital Twin Asset Description"@en .
+
+# ==============================================================================
+# Causal Fault-Tree & Reliability Maintenance (C-RME)
+# ==============================================================================
+ind:FaultEvent a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000015 ;
+    rdfs:label "Equipment Fault Event"@en .
+
+ind:VibrationSpikeEvent a owl:Class ;
+    rdfs:subClassOf ind:FaultEvent ;
+    rdfs:label "Vibration Spike Event"@en .
+
+ind:ThermalAnomalyEvent a owl:Class ;
+    rdfs:subClassOf ind:FaultEvent ;
+    rdfs:label "Thermal Anomaly Event"@en .
+
+ind:BearingWearEvent a owl:Class ;
+    rdfs:subClassOf ind:FaultEvent ;
+    rdfs:label "Bearing Wear Degradation Event"@en .
+
+ind:ConveyorDriveFaultEvent a owl:Class ;
+    rdfs:subClassOf ind:FaultEvent ;
+    rdfs:label "Conveyor Drive Fault Event"@en .
+
+ind:LineStoppageEvent a owl:Class ;
+    rdfs:subClassOf ind:FaultEvent ;
+    rdfs:label "Unplanned Production Line Stoppage"@en .
+
+ind:FaultSituation a owl:Class ;
+    rdfs:subClassOf dns:Situation ;
+    rdfs:label "Causal Fault Situation"@en .
+
+ind:CounterfactualIntervention a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Counterfactual Maintenance Intervention"@en .
+
+ind:MaintenanceWorkOrder a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Maintenance Work Order (CMMS / SAP PM)"@en .
+
+ind:PreventiveReplacementAct a owl:Class ;
+    rdfs:subClassOf iof:MaintenanceProcess ;
+    rdfs:label "Preventive Component Replacement Act"@en .
+
+ind:SafetyInspectionProcess a owl:Class ;
+    rdfs:subClassOf iof:MaintenanceProcess ;
+    rdfs:label "Safety & Compliance Inspection Process"@en .
+
+# ==============================================================================
+# Object Properties (OWL 2 DL simple/non-simple discipline preserved)
+# ==============================================================================
+ind:hasPart a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:inverseOf ind:isPartOf ;
+    rdfs:domain bfo:BFO_0000040 ;
+    rdfs:range bfo:BFO_0000040 ;
+    rdfs:label "has part"@en .
+
+ind:isPartOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain bfo:BFO_0000040 ;
+    rdfs:range bfo:BFO_0000040 ;
+    rdfs:label "is part of"@en .
+
+ind:locatedAtFacility a owl:ObjectProperty ;
+    rdfs:domain bfo:BFO_0000040 ;
+    rdfs:range ind:FacilitySite ;
+    rdfs:label "located at facility"@en .
+
+ind:belongsToLine a owl:ObjectProperty ;
+    rdfs:domain bfo:BFO_0000040 ;
+    rdfs:range ind:ProductionLine ;
+    rdfs:label "belongs to production line"@en .
+
+ind:hasLifecyclePhase a owl:ObjectProperty ;
+    rdfs:domain ind:IndustrialEquipment ;
+    rdfs:range ind:LifecyclePhase ;
+    rdfs:label "has ISO 15926 lifecycle phase"@en .
+
+ind:hasCriticalityBand a owl:ObjectProperty ;
+    rdfs:domain ind:IndustrialEquipment ;
+    rdfs:range ind:CriticalityBand ;
+    rdfs:label "has criticality band"@en .
+
+ind:hasDataClassification a owl:ObjectProperty ;
+    rdfs:domain bfo:BFO_0000001 ;
+    rdfs:range ind:DataClassification ;
+    rdfs:label "has data classification"@en .
+
+ind:suppliedBy a owl:ObjectProperty ;
+    rdfs:domain iof:MaterialArtifact ;
+    rdfs:range ind:PartnerOrganization ;
+    rdfs:label "supplied by"@en .
+
+ind:hasBOM a owl:ObjectProperty ;
+    rdfs:domain bfo:BFO_0000040 ;
+    rdfs:range ind:BillOfMaterial ;
+    rdfs:label "has bill of material"@en .
+
+ind:hasBOMLine a owl:ObjectProperty ;
+    rdfs:domain ind:BillOfMaterial ;
+    rdfs:range ind:BOMLineItem ;
+    rdfs:label "has BOM line item"@en .
+
+ind:referencesComponent a owl:ObjectProperty ;
+    rdfs:domain ind:BOMLineItem ;
+    rdfs:range iof:MaterialArtifact ;
+    rdfs:label "references component"@en .
+
+ind:hasSensor a owl:ObjectProperty ;
+    rdfs:domain iof:MaterialArtifact ;
+    rdfs:range ind:SensorDevice ;
+    rdfs:label "monitored by sensor"@en .
+
+# Non-transitive simple sub-property carries Irreflexive/Asymmetric safely in OWL 2 DL
+ind:causes a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain ind:FaultEvent ;
+    rdfs:range ind:FaultEvent ;
+    rdfs:label "causally contributes to"@en .
+
+ind:directlyCauses a owl:ObjectProperty , owl:IrreflexiveProperty , owl:AsymmetricProperty ;
+    rdfs:subPropertyOf ind:causes ;
+    rdfs:domain ind:FaultEvent ;
+    rdfs:range ind:FaultEvent ;
+    rdfs:label "directly causes"@en .
+
+ind:affectsAsset a owl:ObjectProperty ;
+    rdfs:domain ind:FaultEvent ;
+    rdfs:range iof:MaterialArtifact ;
+    rdfs:label "affects asset"@en .
+
+ind:mitigatesFault a owl:ObjectProperty ;
+    rdfs:domain ind:CounterfactualIntervention ;
+    rdfs:range ind:FaultEvent ;
+    rdfs:label "mitigates fault event"@en .
+
+ind:targetsAsset a owl:ObjectProperty ;
+    rdfs:domain ind:MaintenanceWorkOrder ;
+    rdfs:range iof:MaterialArtifact ;
+    rdfs:label "targets asset"@en .
+
+ind:triggeredByFault a owl:ObjectProperty ;
+    rdfs:domain ind:MaintenanceWorkOrder ;
+    rdfs:range ind:FaultEvent ;
+    rdfs:label "triggered by fault"@en .
+
+ind:hasCounterfactualAction a owl:ObjectProperty ;
+    rdfs:domain ind:FaultEvent ;
+    rdfs:range ind:CounterfactualIntervention ;
+    rdfs:label "has counterfactual action"@en .
+
+ind:satisfiesDescription a owl:ObjectProperty ;
+    rdfs:domain dns:Situation ;
+    rdfs:range dns:Description ;
+    rdfs:label "satisfies DnS description"@en .
+
+ind:hasEquipmentRole a owl:ObjectProperty ;
+    rdfs:domain iof:MaterialArtifact ;
+    rdfs:range iof:EquipmentRole ;
+    rdfs:label "bears equipment role"@en .
+
+# ==============================================================================
+# Data Properties
+# ==============================================================================
+ind:canonicalAssetId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain iof:MaterialArtifact ;
+    rdfs:range xsd:string ;
+    rdfs:label "canonical asset ID"@en .
+
+ind:erpBomCode a owl:DatatypeProperty ;
+    rdfs:domain iof:MaterialArtifact ;
+    rdfs:range xsd:string ;
+    rdfs:label "ERP BOM code"@en .
+
+ind:scadaTagId a owl:DatatypeProperty ;
+    rdfs:domain bfo:BFO_0000040 ;
+    rdfs:range xsd:string ;
+    rdfs:label "SCADA tag identifier"@en .
+
+ind:cadModelId a owl:DatatypeProperty ;
+    rdfs:domain iof:MaterialArtifact ;
+    rdfs:range xsd:string ;
+    rdfs:label "3D CAD model ID"@en .
+
+ind:siteCode a owl:DatatypeProperty ;
+    rdfs:domain ind:FacilitySite ;
+    rdfs:range xsd:string ;
+    rdfs:label "facility site code"@en .
+
+ind:countryIso a owl:DatatypeProperty ;
+    rdfs:domain ind:FacilitySite ;
+    rdfs:range xsd:string ;
+    rdfs:label "ISO 3166-1 alpha-2 country code"@en .
+
+ind:criticalityScore a owl:DatatypeProperty ;
+    rdfs:domain ind:IndustrialEquipment ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "criticality score (0..1)"@en .
+
+ind:mtbfHours a owl:DatatypeProperty ;
+    rdfs:domain ind:IndustrialEquipment ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "mean time between failures (hours)"@en .
+
+ind:mttrHours a owl:DatatypeProperty ;
+    rdfs:domain ind:IndustrialEquipment ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "mean time to repair (hours)"@en .
+
+ind:installationYear a owl:DatatypeProperty ;
+    rdfs:domain ind:IndustrialEquipment ;
+    rdfs:range xsd:integer ;
+    rdfs:label "installation year"@en .
+
+ind:freshnessTimestamp a owl:DatatypeProperty ;
+    rdfs:domain bfo:BFO_0000001 ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "data freshness timestamp"@en .
+
+ind:schemaVersion a owl:DatatypeProperty ;
+    rdfs:domain bfo:BFO_0000001 ;
+    rdfs:range xsd:string ;
+    rdfs:label "schema semver version"@en .
+
+ind:causalProbability a owl:DatatypeProperty ;
+    rdfs:domain ind:FaultEvent ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "estimated causal likelihood"@en .
+
+ind:interventionCostUsd a owl:DatatypeProperty ;
+    rdfs:domain ind:CounterfactualIntervention ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "intervention cost (USD)"@en .
+
+ind:expectedDowntimeAvoidedHrs a owl:DatatypeProperty ;
+    rdfs:domain ind:CounterfactualIntervention ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "expected downtime avoided (hours)"@en .
+
+ind:workOrderId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain ind:MaintenanceWorkOrder ;
+    rdfs:range xsd:string ;
+    rdfs:label "work order ID"@en .
+
+ind:bpmnStepId a owl:DatatypeProperty ;
+    rdfs:domain ind:SafetyInspectionProcess ;
+    rdfs:range xsd:string ;
+    rdfs:label "BPMN process step ID"@en .

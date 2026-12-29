@@ -1,0 +1,11 @@
+PREFIX ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX ex:   <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?ancestor ?label ?prob
+WHERE {
+  ?ancestor ind:directlyCauses+ ex:FLT_005 ;
+            rdfs:label ?label ;
+            ind:causalProbability ?prob .
+}
+ORDER BY DESC(?prob)

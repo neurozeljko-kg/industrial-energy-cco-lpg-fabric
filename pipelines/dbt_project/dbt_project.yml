@@ -1,0 +1,15 @@
+name: industrial_kg_analytics
+version: "1.1.0"
+config-version: 2
+
+profile: industrial_duckdb
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  industrial_kg_analytics:
+    +materialized: view

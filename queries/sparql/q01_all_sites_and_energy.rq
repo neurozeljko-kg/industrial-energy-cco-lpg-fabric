@@ -1,0 +1,14 @@
+PREFIX ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?siteCode ?label ?country ?energyMwh
+WHERE {
+  ?s a ind:FacilitySite ;
+     ind:siteCode ?siteCode ;
+     rdfs:label ?label ;
+     ind:countryIso ?country ;
+     esg:hasEnergyRecord ?en .
+  ?en esg:energyMwh ?energyMwh .
+}
+ORDER BY ?siteCode

@@ -1,0 +1,257 @@
+{
+  "@context": {
+    "syn": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/synthesized#",
+    "ind": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#",
+    "esg": "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#",
+    "iof": "https://spec.industrialontologies.org/ontology/core/Core/",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "BillOfMaterialLine": "syn:BillOfMaterialLine",
+    "bomLineId": {
+      "@id": "syn:bomLineId",
+      "@type": "xsd:string"
+    },
+    "quantity": {
+      "@id": "syn:quantity",
+      "@type": "xsd:decimal"
+    },
+    "unitOfMeasure": {
+      "@id": "syn:unitOfMeasure",
+      "@type": "xsd:string"
+    },
+    "CausalFaultEvent": "syn:CausalFaultEvent",
+    "canonicalAssetId": {
+      "@id": "syn:canonicalAssetId",
+      "@type": "xsd:string"
+    },
+    "causalProbability": {
+      "@id": "syn:causalProbability",
+      "@type": "xsd:decimal"
+    },
+    "dataClassification": {
+      "@id": "syn:dataClassification",
+      "@type": "xsd:string"
+    },
+    "faultId": {
+      "@id": "syn:faultId",
+      "@type": "xsd:string"
+    },
+    "faultType": {
+      "@id": "syn:faultType",
+      "@type": "xsd:string"
+    },
+    "occurredAt": {
+      "@id": "syn:occurredAt",
+      "@type": "xsd:dateTime"
+    },
+    "severity": {
+      "@id": "syn:severity",
+      "@type": "xsd:string"
+    },
+    "ComponentPart": "syn:ComponentPart",
+    "componentId": {
+      "@id": "syn:componentId",
+      "@type": "xsd:string"
+    },
+    "componentType": {
+      "@id": "syn:componentType",
+      "@type": "xsd:string"
+    },
+    "erpBomCode": {
+      "@id": "syn:erpBomCode",
+      "@type": "xsd:string"
+    },
+    "label": {
+      "@id": "syn:label",
+      "@type": "xsd:string"
+    },
+    "EquipmentAsset": "syn:EquipmentAsset",
+    "assetClass": {
+      "@id": "syn:assetClass",
+      "@type": "xsd:string"
+    },
+    "cadModelId": {
+      "@id": "syn:cadModelId",
+      "@type": "xsd:string"
+    },
+    "criticalityScore": {
+      "@id": "syn:criticalityScore",
+      "@type": "xsd:decimal"
+    },
+    "freshnessTimestamp": {
+      "@id": "syn:freshnessTimestamp",
+      "@type": "xsd:dateTime"
+    },
+    "installationYear": {
+      "@id": "syn:installationYear",
+      "@type": "xsd:integer"
+    },
+    "lifecyclePhase": {
+      "@id": "syn:lifecyclePhase",
+      "@type": "xsd:string"
+    },
+    "mtbfHours": {
+      "@id": "syn:mtbfHours",
+      "@type": "xsd:decimal"
+    },
+    "mttrHours": {
+      "@id": "syn:mttrHours",
+      "@type": "xsd:decimal"
+    },
+    "scadaTagId": {
+      "@id": "syn:scadaTagId",
+      "@type": "xsd:string"
+    },
+    "schemaVersion": {
+      "@id": "syn:schemaVersion",
+      "@type": "xsd:string"
+    },
+    "FacilityPlant": "syn:FacilityPlant",
+    "countryIso": {
+      "@id": "syn:countryIso",
+      "@type": "xsd:string"
+    },
+    "siteCode": {
+      "@id": "syn:siteCode",
+      "@type": "xsd:string"
+    },
+    "FacilitySite": "syn:FacilitySite",
+    "GeoHazardZone": "syn:GeoHazardZone",
+    "InventoryStock": "syn:InventoryStock",
+    "leadTimeDays": {
+      "@id": "syn:leadTimeDays",
+      "@type": "xsd:integer"
+    },
+    "onHandQty": {
+      "@id": "syn:onHandQty",
+      "@type": "xsd:integer"
+    },
+    "reorderPoint": {
+      "@id": "syn:reorderPoint",
+      "@type": "xsd:integer"
+    },
+    "skuCode": {
+      "@id": "syn:skuCode",
+      "@type": "xsd:string"
+    },
+    "MaintenanceOrder": "syn:MaintenanceOrder",
+    "bpmnStepId": {
+      "@id": "syn:bpmnStepId",
+      "@type": "xsd:string"
+    },
+    "priority": {
+      "@id": "syn:priority",
+      "@type": "xsd:string"
+    },
+    "scheduledFor": {
+      "@id": "syn:scheduledFor",
+      "@type": "xsd:dateTime"
+    },
+    "status": {
+      "@id": "syn:status",
+      "@type": "xsd:string"
+    },
+    "workOrderId": {
+      "@id": "syn:workOrderId",
+      "@type": "xsd:string"
+    },
+    "ProductionLine": "syn:ProductionLine",
+    "SafetyInspectionProcess": "syn:SafetyInspectionProcess",
+    "SensorDevice": "syn:SensorDevice",
+    "SupplierProfile": "syn:SupplierProfile",
+    "lei": {
+      "@id": "syn:lei",
+      "@type": "xsd:string"
+    },
+    "scope3IntensityKgPerUnit": {
+      "@id": "syn:scope3IntensityKgPerUnit",
+      "@type": "xsd:decimal"
+    },
+    "supplierId": {
+      "@id": "syn:supplierId",
+      "@type": "xsd:string"
+    },
+    "TelemetryObservation": "syn:TelemetryObservation",
+    "numericValue": {
+      "@id": "syn:numericValue",
+      "@type": "xsd:decimal"
+    },
+    "obsId": {
+      "@id": "syn:obsId",
+      "@type": "xsd:string"
+    },
+    "observableProperty": {
+      "@id": "syn:observableProperty",
+      "@type": "xsd:string"
+    },
+    "resultTime": {
+      "@id": "syn:resultTime",
+      "@type": "xsd:dateTime"
+    },
+    "sensorId": {
+      "@id": "syn:sensorId",
+      "@type": "xsd:string"
+    },
+    "sourceChannel": {
+      "@id": "syn:sourceChannel",
+      "@type": "xsd:string"
+    },
+    "unit": {
+      "@id": "syn:unit",
+      "@type": "xsd:string"
+    },
+    "WorkCell": "syn:WorkCell",
+    "assets": {
+      "@id": "syn:assets",
+      "@type": "@id"
+    },
+    "locatedAtFacility": {
+      "@id": "syn:locatedAtFacility",
+      "@type": "@id"
+    },
+    "hasPart": {
+      "@id": "syn:hasPart",
+      "@type": "@id"
+    },
+    "hasBomLine": {
+      "@id": "syn:hasBomLine",
+      "@type": "@id"
+    },
+    "referencesComponent": {
+      "@id": "syn:referencesComponent",
+      "@type": "@id"
+    },
+    "targetsAsset": {
+      "@id": "syn:targetsAsset",
+      "@type": "@id"
+    },
+    "containsProductionLine": {
+      "@id": "syn:containsProductionLine",
+      "@type": "@id"
+    },
+    "containsWorkCell": {
+      "@id": "syn:containsWorkCell",
+      "@type": "@id"
+    },
+    "hasComponentPart": {
+      "@id": "syn:hasComponentPart",
+      "@type": "@id"
+    },
+    "monitoredBySensor": {
+      "@id": "syn:monitoredBySensor",
+      "@type": "@id"
+    },
+    "affectsAsset": {
+      "@id": "syn:affectsAsset",
+      "@type": "@id"
+    },
+    "triggersSafetyInspection": {
+      "@id": "syn:triggersSafetyInspection",
+      "@type": "@id"
+    },
+    "situatedInGeoHazardZone": {
+      "@id": "syn:situatedInGeoHazardZone",
+      "@type": "@id"
+    }
+  }
+}

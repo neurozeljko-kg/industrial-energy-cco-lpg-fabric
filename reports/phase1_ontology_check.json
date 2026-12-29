@@ -1,0 +1,59 @@
+{
+  "phase": 1,
+  "status": "PASS",
+  "checks": {
+    "required_files": 18,
+    "catalogs": {
+      "ontology": 3,
+      "negative": 3
+    },
+    "modules": {
+      "ontology/bfo_cco_iof_digital_twin.ttl": {
+        "triples": 444,
+        "classes": 71,
+        "object_properties": 21,
+        "data_properties": 17,
+        "named_individuals": 11
+      },
+      "ontology/ssn_sosa_esg_energy.ttl": {
+        "triples": 236,
+        "classes": 26,
+        "object_properties": 14,
+        "data_properties": 14,
+        "named_individuals": 11
+      },
+      "ontology/maintenance_esg_taxonomy.skos.ttl": {
+        "triples": 272,
+        "classes": 2,
+        "object_properties": 3,
+        "data_properties": 0,
+        "named_individuals": 38
+      }
+    },
+    "skos": {
+      "schemes": 4,
+      "concepts": 34
+    },
+    "lpg_schema": {
+      "version": "1.1.0",
+      "nodes": 12,
+      "relationships": 12,
+      "indexes": 6
+    },
+    "owl_negative_fixtures": {
+      "neg_01_continuant_as_occurrent.ttl": "BFO_0000002 DISJOINT BFO_0000003",
+      "neg_02_sensor_as_facility.ttl": "Facility DISJOINT Artifact",
+      "neg_03_fault_event_as_equipment.ttl": "BFO_0000002 DISJOINT BFO_0000003",
+      "neg_04_role_as_quality.ttl": "BFO_0000017 DISJOINT BFO_0000019",
+      "neg_05_scope1_as_scope2.ttl": "Scope2EmissionRecord DISJOINT Scope1EmissionRecord"
+    },
+    "docker_compose_services": [
+      "api",
+      "fuseki",
+      "neo4j",
+      "postgres",
+      "qdrant"
+    ]
+  },
+  "errors": []
+}

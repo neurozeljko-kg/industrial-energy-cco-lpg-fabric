@@ -1,0 +1,10 @@
+PREFIX esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?lca ?label ?gwp100KgCo2e
+WHERE {
+  ?lca a esg:LCAImpactAssessment ;
+       rdfs:label ?label ;
+       esg:lcaGwp100KgCo2e ?gwp100KgCo2e .
+}
+ORDER BY DESC(?gwp100KgCo2e)

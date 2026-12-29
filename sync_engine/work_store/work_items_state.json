@@ -1,0 +1,47 @@
+{
+  "store_name": "jira_ado_work_store_mirror",
+  "schema_version": "1.1.0",
+  "bpmn_status_mirror": {},
+  "items": [
+    {
+      "work_order_id": "WO-1001",
+      "bpmn_step_id": "TASK-INSPECT-P401",
+      "asset_id": "AST-DE-401",
+      "title": "Check bearing on Pump P-401 (old label)",
+      "description": "Legacy title before BPMN revision.",
+      "priority": "MEDIUM",
+      "assignee_role": "MechanicalEngineer",
+      "status": "OPEN"
+    },
+    {
+      "work_order_id": "WO-1002",
+      "bpmn_step_id": "TASK-THERMAL-R310",
+      "asset_id": "AST-CN-310",
+      "title": "Inspect thermal drift on Conveyor Cell R-310",
+      "description": "Inspect lubrication flush and cooling shroud on robotics cell R-310.",
+      "priority": "CRITICAL",
+      "assignee_role": "RoboticsEngineer",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "work_order_id": "WO-1003",
+      "bpmn_step_id": "TASK-AUDIT-T900",
+      "asset_id": "AST-CZ-900",
+      "title": "Scheduled Turbine T-900 Blade Compliance Check",
+      "description": "Verify dual-use turbine blade compliance log and NDT ultrasound record.",
+      "priority": "HIGH",
+      "assignee_role": "SafetyAuditor",
+      "status": "OPEN"
+    },
+    {
+      "work_order_id": "WO-LEGACY-999",
+      "bpmn_step_id": "TASK-RETIRED-001",
+      "asset_id": "AST-DE-402",
+      "title": "Retired Manual Gauge Check",
+      "description": "Deprecated step removed from SafetyInspectionProcess.",
+      "priority": "LOW",
+      "assignee_role": "MechanicalEngineer",
+      "status": "OPEN"
+    }
+  ]
+}

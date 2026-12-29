@@ -1,0 +1,40 @@
+@prefix esg: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#> .
+@prefix ex: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:FLT_AG_T900_01 a ind:FaultEvent,
+        ind:VibrationSpikeEvent ;
+    rdfs:label "VibrationSpikeEvent (FLT-AG-T900-01)"@en ;
+    ind:affectsAsset ex:AST_CZ_900 ;
+    ind:causalProbability 0.68 ;
+    ind:directlyCauses ex:FLT_AG_T900_02 ;
+    ind:hasDataClassification ind:ClassifiedClass ;
+    esg:hasCitation ex:CIT_FLT_AG_T900_01 .
+
+ex:CIT_FLT_AG_T900_01 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_T900 ;
+    esg:confidenceScore 0.92 ;
+    esg:evidenceTimestamp "2026-12-29T16:11:28+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ontology-author-agent-v1"^^xsd:string ;
+    esg:sourceSpan "Elevated third-harmonic shaft vibration indicates asymmetric rotor blade stiffness."^^xsd:string .
+
+ex:CIT_FLT_AG_T900_02 a esg:ClaimCitation ;
+    esg:citesDocument ex:DOC_T900 ;
+    esg:confidenceScore 0.95 ;
+    esg:evidenceTimestamp "2026-12-29T16:11:28+00:00"^^xsd:dateTime ;
+    esg:extractionModel "ontology-author-agent-v1"^^xsd:string ;
+    esg:sourceSpan "Cyclic resonance stresses initiate root micro-cracks requiring immediate NDT audit."^^xsd:string .
+
+ex:FLT_AG_T900_02 a ind:BladeFatigueCrackEvent,
+        ind:FaultEvent ;
+    rdfs:label "BladeFatigueCrackEvent (FLT-AG-T900-02)"@en ;
+    ind:affectsAsset ex:AST_CZ_900 ;
+    ind:causalProbability 0.71 ;
+    ind:hasDataClassification ind:ClassifiedClass ;
+    esg:hasCitation ex:CIT_FLT_AG_T900_02 .
+
+ex:DOC_T900 a esg:SourceDocument ;
+    rdfs:label "Gas Energy Turbine T-900 Safety & Overhaul Guide v4.0"@en .
+

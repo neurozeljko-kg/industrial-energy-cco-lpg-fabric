@@ -1,0 +1,11 @@
+@prefix ind: <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#> .
+@prefix ex:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:BAD_ASSET_06 a ind:IndustrialEquipment ;
+    ind:canonicalAssetId "AST-CZ-606" ;
+    ind:criticalityScore 0.40 ;
+    ind:mtbfHours 1200.0 ;
+    ind:mttrHours 4.0 ;
+    ind:hasDataClassification ind:PublicClass ;
+    ind:freshnessTimestamp "2026-12-28T10:00:00Z"^^xsd:dateTime .

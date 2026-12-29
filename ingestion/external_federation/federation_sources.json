@@ -1,0 +1,379 @@
+{
+  "sites": [
+    {
+      "site_code": "SITE-DE-01",
+      "label": "Munich Automated Assembly Plant",
+      "country_iso": "DE",
+      "data_classification": "INTERNAL",
+      "line_id": "LINE-DE-A",
+      "line_label": "Munich Precision Hydraulic Line A",
+      "hazard_zone": {
+        "zone_id": "HAZ-DE-FLD-01",
+        "hazard_class": "FloodHazardZone",
+        "hazard_risk_level": "MEDIUM",
+        "source_system": "Copernicus Emergency Management Service"
+      },
+      "energy_mwh": 1420.5
+    },
+    {
+      "site_code": "SITE-CN-01",
+      "label": "Suzhou Robotics Fulfillment Hub",
+      "country_iso": "CN",
+      "data_classification": "PARTNER",
+      "line_id": "LINE-CN-R1",
+      "line_label": "Suzhou Automated Conveyor Robotics Line R1",
+      "hazard_zone": {
+        "zone_id": "HAZ-CN-HTW-01",
+        "hazard_class": "HeatwaveHazardZone",
+        "hazard_risk_level": "HIGH",
+        "source_system": "Copernicus Climate Change Service"
+      },
+      "energy_mwh": 2860.0
+    },
+    {
+      "site_code": "SITE-CZ-01",
+      "label": "Brno Energy & Drive Plant",
+      "country_iso": "CZ",
+      "data_classification": "CLASSIFIED",
+      "line_id": "LINE-CZ-E1",
+      "line_label": "Brno Energy Generation Line E1",
+      "hazard_zone": {
+        "zone_id": "HAZ-CZ-SEI-01",
+        "hazard_class": "SeismicHazardZone",
+        "hazard_risk_level": "LOW",
+        "source_system": "Copernicus Land Monitoring Service"
+      },
+      "energy_mwh": 1980.25
+    }
+  ],
+  "suppliers": [
+    {
+      "supplier_id": "SUP-DE-01",
+      "label": "Bavaria Precision Bearings GmbH",
+      "lei": "529900T8BM49AURSDO55",
+      "country_iso": "DE",
+      "data_classification": "PARTNER"
+    },
+    {
+      "supplier_id": "SUP-DE-02",
+      "label": "Rhine Industrial Seals AG",
+      "lei": "529900HNOAA1KXQJUQ27",
+      "country_iso": "DE",
+      "data_classification": "PUBLIC"
+    },
+    {
+      "supplier_id": "SUP-CN-01",
+      "label": "Yangtze Mechatronics Ltd",
+      "lei": "300300G1X9M4L2Q8K142",
+      "country_iso": "CN",
+      "data_classification": "PARTNER"
+    },
+    {
+      "supplier_id": "SUP-CZ-01",
+      "label": "Moravia Alloy Components s.r.o.",
+      "lei": "3157002J7P9K4R8M6N35",
+      "country_iso": "CZ",
+      "data_classification": "CLASSIFIED"
+    }
+  ],
+  "components": [
+    {
+      "component_id": "CMP-BRG-401",
+      "label": "Rolling-Element Bearing SKF-6205",
+      "component_type": "BearingComponent",
+      "erp_bom_code": "BOM-BRG-6205",
+      "parent_asset_id": "AST-DE-401",
+      "supplier_id": "SUP-DE-01",
+      "data_classification": "PARTNER"
+    },
+    {
+      "component_id": "CMP-SEL-401",
+      "label": "Mechanical Shaft Seal S-12",
+      "component_type": "MaterialArtifact",
+      "erp_bom_code": "BOM-SEL-12",
+      "parent_asset_id": "AST-DE-401",
+      "supplier_id": "SUP-DE-02",
+      "data_classification": "PUBLIC"
+    },
+    {
+      "component_id": "CMP-BRG-402",
+      "label": "Motor Bearing SKF-6308",
+      "component_type": "BearingComponent",
+      "erp_bom_code": "BOM-BRG-6308",
+      "parent_asset_id": "AST-DE-402",
+      "supplier_id": "SUP-DE-01",
+      "data_classification": "PARTNER"
+    },
+    {
+      "component_id": "CMP-ACT-310",
+      "label": "Servo Linear Actuator SA-310",
+      "component_type": "MaterialArtifact",
+      "erp_bom_code": "BOM-ACT-310",
+      "parent_asset_id": "AST-CN-310",
+      "supplier_id": "SUP-CN-01",
+      "data_classification": "PARTNER"
+    },
+    {
+      "component_id": "CMP-CAP-311",
+      "label": "Primary Capacitor Bank CB-24V",
+      "component_type": "MaterialArtifact",
+      "erp_bom_code": "BOM-CAP-24V",
+      "parent_asset_id": "AST-CN-311",
+      "supplier_id": "SUP-CN-01",
+      "data_classification": "PUBLIC"
+    },
+    {
+      "component_id": "CMP-BLD-900",
+      "label": "Turbine Blade Set TB-900",
+      "component_type": "MaterialArtifact",
+      "erp_bom_code": "BOM-BLD-900",
+      "parent_asset_id": "AST-CZ-900",
+      "supplier_id": "SUP-CZ-01",
+      "data_classification": "CLASSIFIED"
+    },
+    {
+      "component_id": "CMP-BRG-901",
+      "label": "Helical Gearbox Bearing HB-901",
+      "component_type": "BearingComponent",
+      "erp_bom_code": "BOM-BRG-901",
+      "parent_asset_id": "AST-CZ-901",
+      "supplier_id": "SUP-DE-01",
+      "data_classification": "PARTNER"
+    }
+  ],
+  "emissions": [
+    {
+      "emission_id": "EM-DE-S1-2026Q4",
+      "site_code": "SITE-DE-01",
+      "scope_class": "Scope1EmissionRecord",
+      "scope": "Scope1",
+      "co2e_tonnes": 118.4,
+      "reporting_period": "2026-Q4",
+      "confidence": 0.96,
+      "source_doc": "DOC-ESG-2026"
+    },
+    {
+      "emission_id": "EM-DE-S2-2026Q4",
+      "site_code": "SITE-DE-01",
+      "scope_class": "Scope2EmissionRecord",
+      "scope": "Scope2",
+      "co2e_tonnes": 342.1,
+      "reporting_period": "2026-Q4",
+      "confidence": 0.95,
+      "source_doc": "DOC-ESG-2026"
+    },
+    {
+      "emission_id": "EM-CN-S2-2026Q4",
+      "site_code": "SITE-CN-01",
+      "scope_class": "Scope2EmissionRecord",
+      "scope": "Scope2",
+      "co2e_tonnes": 890.75,
+      "reporting_period": "2026-Q4",
+      "confidence": 0.92,
+      "source_doc": "DOC-ESG-2026"
+    },
+    {
+      "emission_id": "EM-CN-S3-2026Q4",
+      "site_code": "SITE-CN-01",
+      "scope_class": "Scope3EmissionRecord",
+      "scope": "Scope3",
+      "co2e_tonnes": 1245.3,
+      "reporting_period": "2026-Q4",
+      "confidence": 0.87,
+      "source_doc": "DOC-ESG-2026"
+    },
+    {
+      "emission_id": "EM-CZ-S1-2026Q4",
+      "site_code": "SITE-CZ-01",
+      "scope_class": "Scope1EmissionRecord",
+      "scope": "Scope1",
+      "co2e_tonnes": 612.8,
+      "reporting_period": "2026-Q4",
+      "confidence": 0.94,
+      "source_doc": "DOC-ESG-2026"
+    },
+    {
+      "emission_id": "EM-CZ-S3-2026Q4",
+      "site_code": "SITE-CZ-01",
+      "scope_class": "Scope3EmissionRecord",
+      "scope": "Scope3",
+      "co2e_tonnes": 488.6,
+      "reporting_period": "2026-Q4",
+      "confidence": 0.89,
+      "source_doc": "DOC-ESG-2026"
+    }
+  ],
+  "lca_assessments": [
+    {
+      "lca_id": "LCA-P401-2026",
+      "label": "Pump P-401 Cradle-to-Gate LCA",
+      "gwp100_kg_co2e": 1825.5
+    },
+    {
+      "lca_id": "LCA-R310-2026",
+      "label": "Conveyor Cell R-310 Cradle-to-Gate LCA",
+      "gwp100_kg_co2e": 4910.2
+    }
+  ],
+  "source_documents": [
+    {
+      "doc_id": "DOC-P401",
+      "label": "Hydraulic Pump P-401 Reliability Manual v3.2"
+    },
+    {
+      "doc_id": "DOC-R310",
+      "label": "Conveyor Robotics Cell R-310 Service Manual v2.4"
+    },
+    {
+      "doc_id": "DOC-T900",
+      "label": "Gas Turbine T-900 Safety & Overhaul Guide v4.0"
+    },
+    {
+      "doc_id": "DOC-ESG-2026",
+      "label": "2026 Q4 GHG Protocol & LCA Verification Dossier"
+    }
+  ],
+  "fault_events": [
+    {
+      "fault_id": "FLT-001",
+      "fault_type": "VibrationSpikeEvent",
+      "label": "Pump P-401 Vibration Spike (>7.1 mm/s RMS)",
+      "asset_id": "AST-DE-401",
+      "causal_probability": 0.91,
+      "severity": "HIGH",
+      "occurred_at": "2026-12-28T06:15:00Z",
+      "data_classification": "INTERNAL",
+      "source_doc": "DOC-P401",
+      "source_span": "Sustained tri-axial vibration above 7.1 mm/s RMS signals incipient bearing race wear.",
+      "confidence": 0.95
+    },
+    {
+      "fault_id": "FLT-002",
+      "fault_type": "BearingWearEvent",
+      "label": "Bearing SKF-6205 Accelerated Race Wear",
+      "asset_id": "AST-DE-401",
+      "causal_probability": 0.84,
+      "severity": "HIGH",
+      "occurred_at": "2026-12-28T09:40:00Z",
+      "data_classification": "INTERNAL",
+      "source_doc": "DOC-P401",
+      "source_span": "Elevated bearing spalling increases hydraulic shaft drag and upstream drive load.",
+      "confidence": 0.91
+    },
+    {
+      "fault_id": "FLT-003",
+      "fault_type": "ThermalAnomalyEvent",
+      "label": "Cell R-310 Bearing Thermal Spike (84.3 degC)",
+      "asset_id": "AST-CN-310",
+      "causal_probability": 0.73,
+      "severity": "MEDIUM",
+      "occurred_at": "2026-12-28T11:20:00Z",
+      "data_classification": "PARTNER",
+      "source_doc": "DOC-R310",
+      "source_span": "Sustained bearing temperature over 80 degC derates conveyor servo torque margin.",
+      "confidence": 0.88
+    },
+    {
+      "fault_id": "FLT-004",
+      "fault_type": "ConveyorDriveFaultEvent",
+      "label": "Conveyor Robotics Drive Overcurrent Fault",
+      "asset_id": "AST-CN-310",
+      "causal_probability": 0.77,
+      "severity": "CRITICAL",
+      "occurred_at": "2026-12-28T13:05:00Z",
+      "data_classification": "PARTNER",
+      "source_doc": "DOC-R310",
+      "source_span": "Combined mechanical drag and thermal derating triggers conveyor drive overcurrent trip.",
+      "confidence": 0.90
+    },
+    {
+      "fault_id": "FLT-005",
+      "fault_type": "LineStoppageEvent",
+      "label": "Unplanned Fulfillment Line Stoppage",
+      "asset_id": "AST-CN-310",
+      "causal_probability": 0.69,
+      "severity": "CRITICAL",
+      "occurred_at": "2026-12-28T13:12:00Z",
+      "data_classification": "INTERNAL",
+      "source_doc": "DOC-R310",
+      "source_span": "Unhandled drive fault latches safety interlock and halts automated line R1.",
+      "confidence": 0.93
+    }
+  ],
+  "causal_edges": [
+    {
+      "source": "FLT-001",
+      "target": "FLT-002",
+      "weight": 0.86,
+      "mechanism": "Cyclic radial load induces race fatigue and spalling."
+    },
+    {
+      "source": "FLT-002",
+      "target": "FLT-004",
+      "weight": 0.78,
+      "mechanism": "Increased upstream resistance raises downstream conveyor drive load."
+    },
+    {
+      "source": "FLT-003",
+      "target": "FLT-004",
+      "weight": 0.62,
+      "mechanism": "Thermal derating lowers drive current trip margin."
+    },
+    {
+      "source": "FLT-004",
+      "target": "FLT-005",
+      "weight": 0.89,
+      "mechanism": "Repeated overcurrent trips engage emergency line interlock."
+    }
+  ],
+  "interventions": [
+    {
+      "intervention_id": "INT-001",
+      "label": "Preventive Bearing Replacement on P-401 (SKF-6205)",
+      "target_fault": "FLT-002",
+      "target_component": "CMP-BRG-401",
+      "cost_usd": 1450.0,
+      "downtime_avoided_hrs": 18.5
+    },
+    {
+      "intervention_id": "INT-002",
+      "label": "Active Thermal Cooling & Lubrication Flush on R-310",
+      "target_fault": "FLT-003",
+      "target_component": "CMP-ACT-310",
+      "cost_usd": 980.0,
+      "downtime_avoided_hrs": 11.0
+    }
+  ],
+  "work_orders": [
+    {
+      "work_order_id": "WO-1001",
+      "label": "Replace SKF-6205 bearing on Pump P-401",
+      "asset_id": "AST-DE-401",
+      "fault_id": "FLT-002",
+      "status": "OPEN",
+      "priority": "HIGH",
+      "bpmn_step_id": "TASK-INSPECT-P401",
+      "scheduled_for": "2026-12-30T07:00:00Z"
+    },
+    {
+      "work_order_id": "WO-1002",
+      "label": "Inspect thermal drift on Conveyor Cell R-310",
+      "asset_id": "AST-CN-310",
+      "fault_id": "FLT-003",
+      "status": "IN_PROGRESS",
+      "priority": "CRITICAL",
+      "bpmn_step_id": "TASK-THERMAL-R310",
+      "scheduled_for": "2026-12-29T15:00:00Z"
+    },
+    {
+      "work_order_id": "WO-1003",
+      "label": "Scheduled Turbine T-900 Blade Compliance Check",
+      "asset_id": "AST-CZ-900",
+      "fault_id": null,
+      "status": "OPEN",
+      "priority": "HIGH",
+      "bpmn_step_id": "TASK-AUDIT-T900",
+      "scheduled_for": "2027-01-05T08:00:00Z"
+    }
+  ]
+}

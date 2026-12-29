@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:DataServices>
+    <Schema Namespace="SAP.PM.AssetTwin" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+
+      <EntityType Name="FacilityPlant">
+        <Key>
+          <PropertyRef Name="siteCode"/>
+        </Key>
+        <Property Name="siteCode" Type="Edm.String" Nullable="false" MaxLength="16"/>
+        <Property Name="label" Type="Edm.String" Nullable="false" MaxLength="120"/>
+        <Property Name="countryIso" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="dataClassification" Type="Edm.String" Nullable="false" MaxLength="16"/>
+        <Property Name="freshnessTimestamp" Type="Edm.DateTimeOffset" Nullable="false"/>
+        <NavigationProperty Name="Assets" Type="Collection(SAP.PM.AssetTwin.EquipmentAsset)"/>
+      </EntityType>
+
+      <EntityType Name="EquipmentAsset">
+        <Key>
+          <PropertyRef Name="canonicalAssetId"/>
+        </Key>
+        <Property Name="canonicalAssetId" Type="Edm.String" Nullable="false" MaxLength="48"/>
+        <Property Name="assetClass" Type="Edm.String" Nullable="false" MaxLength="64"/>
+        <Property Name="label" Type="Edm.String" Nullable="false" MaxLength="120"/>
+        <Property Name="erpBomCode" Type="Edm.String" Nullable="false" MaxLength="32"/>
+        <Property Name="scadaTagId" Type="Edm.String" Nullable="false" MaxLength="48"/>
+        <Property Name="cadModelId" Type="Edm.String" Nullable="true" MaxLength="48"/>
+        <Property Name="lifecyclePhase" Type="Edm.String" Nullable="false" MaxLength="16"/>
+        <Property Name="criticalityScore" Type="Edm.Decimal" Nullable="false"/>
+        <Property Name="mtbfHours" Type="Edm.Decimal" Nullable="true"/>
+        <Property Name="mttrHours" Type="Edm.Decimal" Nullable="true"/>
+        <Property Name="installationYear" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="dataClassification" Type="Edm.String" Nullable="false" MaxLength="16"/>
+        <Property Name="freshnessTimestamp" Type="Edm.DateTimeOffset" Nullable="false"/>
+        <NavigationProperty Name="LocatedAtFacility" Type="SAP.PM.AssetTwin.FacilityPlant" Nullable="false"/>
+        <NavigationProperty Name="HasPart" Type="Collection(SAP.PM.AssetTwin.ComponentPart)"/>
+        <NavigationProperty Name="HasBomLine" Type="Collection(SAP.PM.AssetTwin.BillOfMaterialLine)"/>
+      </EntityType>
+
+      <EntityType Name="ComponentPart">
+        <Key>
+          <PropertyRef Name="componentId"/>
+        </Key>
+        <Property Name="componentId" Type="Edm.String" Nullable="false" MaxLength="48"/>
+        <Property Name="label" Type="Edm.String" Nullable="false" MaxLength="120"/>
+        <Property Name="componentType" Type="Edm.String" Nullable="false" MaxLength="48"/>
+        <Property Name="erpBomCode" Type="Edm.String" Nullable="false" MaxLength="32"/>
+        <Property Name="dataClassification" Type="Edm.String" Nullable="false" MaxLength="16"/>
+      </EntityType>
+
+      <EntityType Name="BillOfMaterialLine">
+        <Key>
+          <PropertyRef Name="bomLineId"/>
+        </Key>
+        <Property Name="bomLineId" Type="Edm.String" Nullable="false" MaxLength="48"/>
+        <Property Name="quantity" Type="Edm.Decimal" Nullable="false"/>
+        <Property Name="unitOfMeasure" Type="Edm.String" Nullable="false" MaxLength="16"/>
+        <NavigationProperty Name="ReferencesComponent" Type="SAP.PM.AssetTwin.ComponentPart" Nullable="false"/>
+      </EntityType>
+
+      <EntityType Name="MaintenanceOrder">
+        <Key>
+          <PropertyRef Name="workOrderId"/>
+        </Key>
+        <Property Name="workOrderId" Type="Edm.String" Nullable="false" MaxLength="48"/>
+        <Property Name="label" Type="Edm.String" Nullable="false" MaxLength="140"/>
+        <Property Name="status" Type="Edm.String" Nullable="false" MaxLength="24"/>
+        <Property Name="priority" Type="Edm.String" Nullable="false" MaxLength="16"/>
+        <Property Name="bpmnStepId" Type="Edm.String" Nullable="true" MaxLength="48"/>
+        <Property Name="scheduledFor" Type="Edm.DateTimeOffset" Nullable="true"/>
+        <NavigationProperty Name="TargetsAsset" Type="SAP.PM.AssetTwin.EquipmentAsset" Nullable="false"/>
+      </EntityType>
+
+      <EntityContainer Name="IndustrialAssetService">
+        <EntitySet Name="FacilityPlants" EntityType="SAP.PM.AssetTwin.FacilityPlant"/>
+        <EntitySet Name="EquipmentAssets" EntityType="SAP.PM.AssetTwin.EquipmentAsset"/>
+        <EntitySet Name="ComponentParts" EntityType="SAP.PM.AssetTwin.ComponentPart"/>
+        <EntitySet Name="BillOfMaterialLines" EntityType="SAP.PM.AssetTwin.BillOfMaterialLine"/>
+        <EntitySet Name="MaintenanceOrders" EntityType="SAP.PM.AssetTwin.MaintenanceOrder"/>
+      </EntityContainer>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

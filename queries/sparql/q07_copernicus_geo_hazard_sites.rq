@@ -1,0 +1,13 @@
+PREFIX ind:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#>
+PREFIX esg:  <https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?siteCode ?hazardZone ?riskLevel ?sourceSystem
+WHERE {
+  ?s a ind:FacilitySite ;
+     ind:siteCode ?siteCode ;
+     esg:inGeoHazardZone ?hazardZone .
+  ?hazardZone esg:hazardRiskLevel ?riskLevel ;
+              rdfs:comment ?sourceSystem .
+}
+ORDER BY ?siteCode

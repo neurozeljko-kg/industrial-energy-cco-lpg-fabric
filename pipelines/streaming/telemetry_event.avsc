@@ -1,0 +1,164 @@
+{
+  "type": "record",
+  "name": "IndustrialKafkaEnvelope",
+  "namespace": "com.industrial.fabric.streaming",
+  "doc": "Avro contract for SCADA telemetry observations and causal fault events.",
+  "fields": [
+    {
+      "name": "topic",
+      "type": "string"
+    },
+    {
+      "name": "event_type",
+      "type": {
+        "type": "enum",
+        "name": "EventType",
+        "symbols": [
+          "TelemetryObservation",
+          "CausalFaultEvent"
+        ]
+      }
+    },
+    {
+      "name": "payload",
+      "type": [
+        {
+          "type": "record",
+          "name": "TelemetryObservation",
+          "fields": [
+            {
+              "name": "obsId",
+              "type": "string"
+            },
+            {
+              "name": "sensorId",
+              "type": "string"
+            },
+            {
+              "name": "canonicalAssetId",
+              "type": "string"
+            },
+            {
+              "name": "observableProperty",
+              "type": {
+                "type": "enum",
+                "name": "ObservableProperty",
+                "symbols": [
+                  "VibrationRMS",
+                  "BearingTemperature",
+                  "MotorCurrent",
+                  "PowerConsumption",
+                  "CO2eIntensity"
+                ]
+              }
+            },
+            {
+              "name": "numericValue",
+              "type": "double"
+            },
+            {
+              "name": "unit",
+              "type": {
+                "type": "enum",
+                "name": "QudtUnitCode",
+                "symbols": [
+                  "mm/s",
+                  "degC",
+                  "A",
+                  "kWh",
+                  "kgCO2e",
+                  "tCO2e"
+                ]
+              }
+            },
+            {
+              "name": "resultTime",
+              "type": "string"
+            },
+            {
+              "name": "sourceChannel",
+              "type": "string",
+              "default": "kafka_replay"
+            }
+          ]
+        },
+        {
+          "type": "record",
+          "name": "CausalFaultEvent",
+          "fields": [
+            {
+              "name": "faultId",
+              "type": "string"
+            },
+            {
+              "name": "faultType",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "canonicalAssetId",
+              "type": "string"
+            },
+            {
+              "name": "causalProbability",
+              "type": "double"
+            },
+            {
+              "name": "severity",
+              "type": {
+                "type": "enum",
+                "name": "FaultSeverity",
+                "symbols": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              }
+            },
+            {
+              "name": "occurredAt",
+              "type": "string"
+            },
+            {
+              "name": "dataClassification",
+              "type": {
+                "type": "enum",
+                "name": "DataClassification",
+                "symbols": [
+                  "PUBLIC",
+                  "INTERNAL",
+                  "PARTNER",
+                  "CLASSIFIED"
+                ]
+              }
+            },
+            {
+              "name": "sourceDoc",
+              "type": "string"
+            },
+            {
+              "name": "sourceSpan",
+              "type": "string"
+            },
+            {
+              "name": "confidenceScore",
+              "type": "double"
+            },
+            {
+              "name": "directlyCauses",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

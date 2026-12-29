@@ -1,0 +1,134 @@
+schema_name: industrial-energy-cco-lpg-fabric
+current_version: "1.1.0"
+previous_version: "1.0.0"
+rdf_namespace: "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#"
+esg_namespace: "https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#"
+
+freshness_sla_hours: 24
+data_classifications:
+  - PUBLIC
+  - INTERNAL
+  - PARTNER
+  - CLASSIFIED
+
+evolution_log:
+  - version: "1.0.0"
+    status: superseded_non_breaking
+    summary: "Initial BFO 2020 + CCO + IOF Digital Twin, SSN/SOSA telemetry, GHG Scope 1/2/3, and Causal Fault schema."
+  - version: "1.1.0"
+    status: active
+    summary: "Non-breaking addition of CounterfactualIntervention ROI fields, Copernicus GeoHazardZone labels, and RDF-star citation mirror properties."
+    deprecated:
+      - element: "Asset.legacyLocationCode"
+        deprecated_in: "1.1.0"
+        replaced_by: "FacilitySite.siteCode"
+        removal_target: "2.0.0"
+
+nodes:
+  FacilitySite:
+    rdf_class: "ind:FacilitySite"
+    primary_key: "siteCode"
+    properties: [siteCode, label, countryIso, dataClassification, freshnessTimestamp]
+  ProductionLine:
+    rdf_class: "ind:ProductionLine"
+    primary_key: "lineId"
+    properties: [lineId, label, siteCode, dataClassification]
+  Asset:
+    rdf_class: "ind:IndustrialEquipment"
+    primary_key: "canonicalAssetId"
+    properties: [canonicalAssetId, assetClass, label, erpBomCode, scadaTagId, cadModelId, lifecyclePhase, criticalityBand, criticalityScore, mtbfHours, mttrHours, installationYear, dataClassification, freshnessTimestamp, schemaVersion]
+  Component:
+    rdf_class: "iof:MaterialArtifact"
+    primary_key: "componentId"
+    properties: [componentId, label, componentType, erpBomCode, dataClassification]
+  Sensor:
+    rdf_class: "sosa:Sensor"
+    primary_key: "sensorId"
+    properties: [sensorId, label, observableProperty, unit, scadaTagId, freshnessTimestamp]
+  Observation:
+    rdf_class: "sosa:Observation"
+    primary_key: "obsId"
+    properties: [obsId, observableProperty, numericValue, unit, resultTime, sourceChannel]
+  FaultEvent:
+    rdf_class: "ind:FaultEvent"
+    primary_key: "faultId"
+    properties: [faultId, faultType, label, causalProbability, severity, occurredAt, dataClassification]
+  CounterfactualIntervention:
+    rdf_class: "ind:CounterfactualIntervention"
+    primary_key: "interventionId"
+    properties: [interventionId, label, interventionCostUsd, expectedDowntimeAvoidedHrs, targetComponent]
+  WorkOrder:
+    rdf_class: "ind:MaintenanceWorkOrder"
+    primary_key: "workOrderId"
+    properties: [workOrderId, label, status, priority, bpmnStepId, scheduledFor]
+  Supplier:
+    rdf_class: "esg:SupplierEntity"
+    primary_key: "supplierId"
+    properties: [supplierId, label, lei, countryIso, dataClassification]
+  EmissionRecord:
+    rdf_class: "esg:EmissionRecord"
+    primary_key: "emissionId"
+    properties: [emissionId, scope, co2eTonnes, energyMwh, reportingPeriod, citationConfidence]
+  GeoHazardZone:
+    rdf_class: "esg:GeoHazardZone"
+    primary_key: "zoneId"
+    properties: [zoneId, hazardType, hazardRiskLevel, sourceSystem]
+
+relationships:
+  - type: LOCATED_AT
+    from: Asset
+    to: FacilitySite
+    rdf_property: "ind:locatedAtFacility"
+  - type: BELONGS_TO_LINE
+    from: Asset
+    to: ProductionLine
+    rdf_property: "ind:belongsToLine"
+  - type: HAS_PART
+    from: Asset
+    to: Component
+    rdf_property: "ind:hasPart"
+  - type: MONITORED_BY
+    from: Asset
+    to: Sensor
+    rdf_property: "ind:hasSensor"
+  - type: PRODUCED_OBSERVATION
+    from: Sensor
+    to: Observation
+    rdf_property: "sosa:madeBySensor"
+  - type: SUPPLIED_BY
+    from: Component
+    to: Supplier
+    rdf_property: "ind:suppliedBy"
+  - type: AFFECTS_ASSET
+    from: FaultEvent
+    to: Asset
+    rdf_property: "ind:affectsAsset"
+  - type: DIRECTLY_CAUSES
+    from: FaultEvent
+    to: FaultEvent
+    rdf_property: "ind:directlyCauses"
+    properties: [causalWeight, mechanism]
+  - type: MITIGATED_BY
+    from: FaultEvent
+    to: CounterfactualIntervention
+    rdf_property: "ind:hasCounterfactualAction"
+  - type: TRIGGERED_WORK_ORDER
+    from: FaultEvent
+    to: WorkOrder
+    rdf_property: "ind:triggeredByFault"
+  - type: HAS_EMISSION
+    from: FacilitySite
+    to: EmissionRecord
+    rdf_property: "esg:hasEmissionRecord"
+  - type: IN_HAZARD_ZONE
+    from: FacilitySite
+    to: GeoHazardZone
+    rdf_property: "esg:inGeoHazardZone"
+
+indexes:
+  - "CREATE CONSTRAINT asset_pk IF NOT EXISTS FOR (a:Asset) REQUIRE a.canonicalAssetId IS UNIQUE"
+  - "CREATE CONSTRAINT site_pk IF NOT EXISTS FOR (s:FacilitySite) REQUIRE s.siteCode IS UNIQUE"
+  - "CREATE CONSTRAINT fault_pk IF NOT EXISTS FOR (f:FaultEvent) REQUIRE f.faultId IS UNIQUE"
+  - "CREATE CONSTRAINT wo_pk IF NOT EXISTS FOR (w:WorkOrder) REQUIRE w.workOrderId IS UNIQUE"
+  - "CREATE INDEX asset_freshness IF NOT EXISTS FOR (a:Asset) ON (a.freshnessTimestamp)"
+  - "CREATE INDEX asset_classification IF NOT EXISTS FOR (a:Asset) ON (a.dataClassification)"

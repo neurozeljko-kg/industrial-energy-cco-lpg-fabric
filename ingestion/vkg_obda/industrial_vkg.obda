@@ -1,0 +1,39 @@
+[PrefixDeclaration]
+ind:    https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/bfo_cco_iof_digital_twin#
+esg:    https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/ontology/ssn_sosa_esg_energy#
+iof:    https://spec.industrialontologies.org/ontology/core/Core/
+sosa:   http://www.w3.org/ns/sosa/
+qudt:   http://qudt.org/schema/qudt/
+ex:     https://neurozeljko-kg.github.io/industrial-energy-cco-lpg-fabric/data#
+rdfs:   http://www.w3.org/2000/01/rdf-schema#
+xsd:    http://www.w3.org/2001/XMLSchema#
+
+[MappingDeclaration] @collection [[
+mappingId   facility-sites-mapping
+target      ex:{site_code} a ind:FacilitySite ; rdfs:label {label}@en ; ind:siteCode {site_code}^^xsd:string ; ind:countryIso {country_iso}^^xsd:string ; ind:freshnessTimestamp {freshness_ts}^^xsd:dateTime .
+source      SELECT site_code, label, country_iso, freshness_ts FROM facility_sites
+
+mappingId   industrial-assets-mapping
+target      ex:{canonical_asset_id} a ind:IndustrialEquipment ; rdfs:label {label}@en ; ind:canonicalAssetId {canonical_asset_id}^^xsd:string ; ind:erpBomCode {erp_bom_code}^^xsd:string ; ind:scadaTagId {scada_tag_id}^^xsd:string ; ind:cadModelId {cad_model_id}^^xsd:string ; ind:criticalityScore {criticality_score}^^xsd:decimal ; ind:mtbfHours {mtbf_hours}^^xsd:decimal ; ind:mttrHours {mttr_hours}^^xsd:decimal ; ind:installationYear {installation_year}^^xsd:integer ; ind:freshnessTimestamp {freshness_ts}^^xsd:dateTime ; ind:schemaVersion {schema_version}^^xsd:string ; ind:locatedAtFacility ex:{site_code} .
+source      SELECT canonical_asset_id, label, site_code, erp_bom_code, scada_tag_id, cad_model_id, criticality_score, mtbf_hours, mttr_hours, installation_year, freshness_ts, schema_version FROM industrial_assets
+
+mappingId   sensors-mapping
+target      ex:{sensor_id} a sosa:Sensor , ind:SensorDevice ; ind:scadaTagId {scada_tag_id}^^xsd:string .
+source      SELECT sensor_id, scada_tag_id FROM sensors
+
+mappingId   observations-mapping
+target      ex:{obs_id} a sosa:Observation ; sosa:madeBySensor ex:{sensor_id} ; sosa:hasFeatureOfInterest ex:{canonical_asset_id} ; sosa:observedProperty esg:{observable_property} ; sosa:hasSimpleResult {numeric_value}^^xsd:decimal ; sosa:resultTime {result_time}^^xsd:dateTime .
+source      SELECT obs_id, sensor_id, canonical_asset_id, observable_property, numeric_value, result_time FROM telemetry_observations
+
+mappingId   suppliers-mapping
+target      ex:{supplier_id} a esg:SupplierEntity ; rdfs:label {label}@en ; esg:hasLEI {lei}^^xsd:string .
+source      SELECT supplier_id, label, lei FROM suppliers
+
+mappingId   emissions-mapping
+target      ex:{emission_id} a esg:EmissionRecord ; esg:co2eTonnes {co2e_tonnes}^^xsd:decimal ; esg:reportingPeriod {reporting_period}^^xsd:string .
+source      SELECT emission_id, co2e_tonnes, reporting_period FROM emissions_records
+
+mappingId   fault-events-mapping
+target      ex:{fault_id} a ind:FaultEvent ; rdfs:label {label}@en ; ind:affectsAsset ex:{canonical_asset_id} ; ind:causalProbability {causal_probability}^^xsd:decimal .
+source      SELECT fault_id, label, canonical_asset_id, causal_probability FROM fault_events
+]]
